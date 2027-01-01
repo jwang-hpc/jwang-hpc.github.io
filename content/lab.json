@@ -15,38 +15,6 @@
     }
   ],
   "recruiting": "We welcome inquiries from students interested in high-performance computing and scientific data management. ",
-  "navigation": [
-    {
-      "label": "Overview",
-      "kind": "local",
-      "target": "lab-overview"
-    },
-    {
-      "label": "Research",
-      "kind": "local",
-      "target": "research"
-    },
-    {
-      "label": "Projects",
-      "kind": "local",
-      "target": "projects"
-    },
-    {
-      "label": "People",
-      "kind": "local",
-      "target": "people"
-    },
-    {
-      "label": "Sponsors",
-      "kind": "local",
-      "target": "sponsors"
-    },
-    {
-      "label": "Personal page",
-      "kind": "page",
-      "target": "index.html"
-    }
-  ],
   "sponsors": [
     {
       "name": "National Science Foundation",

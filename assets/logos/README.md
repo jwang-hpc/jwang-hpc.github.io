@@ -21,4 +21,4 @@ Downloaded October 10, 2026. These originals are displayed without recoloring or
 
 Sponsor alignment uses three equal-width columns, each with a centered 240×96px image box. Preserve this even distribution and equal image dimensions; do not restore a flex group aligned to one side. On phones, use evenly centered rows with the same image-box size.
 
-The current header uses hpdi-header-black.png (personal/light), hpdi-header-green.png (lab/light), and hpdi-header-white.png (dark).
+The current header uses hpdi-header-black.png (light) and hpdi-header-white.png (dark). hpdi-header-green.png is kept but not used on the site.

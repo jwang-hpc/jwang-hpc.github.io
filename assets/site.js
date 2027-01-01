@@ -1,4 +1,8 @@
 document.documentElement.classList.add('js');
+// Sections that became pages: keep old in-page links working.
+const movedSections={index:{papers:'publications.html',teaching:'teaching.html'},lab:{projects:'projects.html',people:'people.html'}};
+const movedTo=movedSections[location.pathname.split('/').pop().replace('.html','')||'index']?.[location.hash.slice(1)];
+if(movedTo)location.replace(movedTo);
 const menu=document.querySelector('.menu-toggle'), nav=document.querySelector('#site-nav');
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open);});
 nav?.addEventListener('click',event=>{if(event.target.closest('a')&&window.matchMedia('(max-width:700px)').matches){menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open');}});
@@ -28,9 +32,4 @@ function applyFont(font){
 }
 applyFont(params.get('font')||document.body.dataset.font);
 document.querySelectorAll('[data-font-choice]').forEach(button=>button.addEventListener('click',()=>{const font=button.dataset.fontChoice;const url=new URL(location.href);url.searchParams.set('font',font);history.replaceState(null,'',url);applyFont(font);}));
-if('IntersectionObserver' in window){
- const sectionLinks=[...document.querySelectorAll('.section-nav')];
- const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;for(const a of sectionLinks){if(a.dataset.section===entry.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}}},{rootMargin:'-100px 0px -65% 0px',threshold:0});
- sectionLinks.forEach(a=>{const s=document.getElementById(a.dataset.section);if(s)observer.observe(s);});
-}
 document.querySelectorAll('.copy-citation').forEach(button=>button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(button.previousElementSibling.textContent);button.textContent='Copied';setTimeout(()=>button.textContent='Copy citation',1800);}catch{button.textContent='Select the citation text to copy';}}));

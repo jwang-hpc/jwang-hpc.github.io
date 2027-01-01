@@ -15,19 +15,27 @@ alternatives, Editorial, Simple or Compact demos, snapshot exports, or legacy pa
 
 ## Design
 
-Preserve the single reading column, portrait/name/position group, Scholar and CV
-buttons, and email/office chips. Main page sections are About, News, Publications,
-and Teaching. News scrolls; it is not folded and is not repeated on Lab.
-The Lab page contains research, projects, students, and sponsors. Do not restore
-Education, Professional Service, redundant PI links or the removed tagline.
+The site is a set of separate pages sharing one header, modelled on a lab site: the
+logo opens lab.html (mission, research, sponsors) and the tabs in content/site.json are
+Projects, Publications, Teaching, Team (people.html) and Jinzhen Wang (index.html).
+Tabs always open pages, never sections of a page. Each kind of content lives on one
+page. assets/site.js redirects the old in-page links (such as index.html#papers).
 
-Use the Charlotte light palette and neutral charcoal dark palette in
-content/design.json. Keep text at least as large as News (16px). Typography
+Preserve the single reading column. The homepage opens with name and position, then
+the biography beside the portrait, with Scholar, CV, email and office as plain text
+under the portrait, then News, which scrolls and is not folded. Team members are
+listed two per row, photo beside text. Do not put text in tinted or bordered boxes
+(chips, callouts, cards); use type, spacing and thin rules. Do not restore Education,
+Professional Service, redundant PI links or the removed tagline.
+
+The palette in content/design.json is black and white, with greys and a neutral dark
+mode; do not reintroduce green or gold. Links are marked by a thin underline. Only
+photos and sponsor logos carry color. Keep text at least as large as News (16px). Typography
 matches the funding tracker: locally hosted Google Sans (weight 400) for h1–h4,
 and the system UI sans-serif stack for body and navigation. The Chinese
 name 王金震 uses 行楷 with its local subset; preserve font licenses. Other local
 fonts remain in use by the design settings and typography preview page.
-Header logos use the black/green HPDi variants in light mode and white in dark.
+The header logo is black in light mode and white in dark.
 Sponsor logos retain proportions, with equal 240×96px boxes in three columns.
 Preserve mobile layouts, theme controls, keyboard access, and team/CV dialogs.
 

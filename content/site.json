@@ -5,29 +5,29 @@
   ],
   "navigation": [
     {
-      "label": "About",
-      "kind": "section",
-      "target": "about"
+      "label": "Projects",
+      "kind": "page",
+      "target": "projects.html"
     },
     {
-      "label": "News",
-      "kind": "section",
-      "target": "news"
-    },
-    {
-      "label": "Papers",
-      "kind": "section",
-      "target": "papers"
+      "label": "Publications",
+      "kind": "page",
+      "target": "publications.html"
     },
     {
       "label": "Teaching",
-      "kind": "section",
-      "target": "teaching"
+      "kind": "page",
+      "target": "teaching.html"
     },
     {
-      "label": "HPDi Lab",
+      "label": "Team",
       "kind": "page",
-      "target": "lab.html"
+      "target": "people.html"
+    },
+    {
+      "label": "Jinzhen Wang",
+      "kind": "page",
+      "target": "index.html"
     }
   ],
   "extra_pages": [
