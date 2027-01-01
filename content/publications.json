@@ -113,6 +113,96 @@
     "bibtex": "@inproceedings{neurlz2025,\n  title = {{NeurLZ: An Online Neural Learning-based Method to Enhance Scientific Lossy Compression}},\n  author = {Jia, Wenqi and Hu, Zhewen and Liu, Youyuan and Zhang, Boyuan and Wang, Jinzhen and Liu, Jinyang and Niu, Wei and Kalafatis, Stavros and Huang, Junzhou and Jin, Sian and Wang, Daoce and Tian, Jiannan and Yin, Miao},\n  booktitle = {Proceedings of the 39th ACM International Conference on Supercomputing},\n  year = {2025},\n  pages = {26--42},\n  publisher = {ACM},\n  doi = {10.1145/3721145.3725763},\n  url = {https://doi.org/10.1145/3721145.3725763}\n}"
   },
   {
+    "id": "investigations2025",
+    "year": 2025,
+    "title": "Investigations on control strategies for multi-stage cold compressors in superfluid helium system",
+    "authors": "Huaiyu Chen, Jin Shang, Lei Yi, Baohua Chao, Sihao Liu, Jinzhen Wang, Cui Lv, Jihao Wu",
+    "venue": "Cryogenics",
+    "short": "Cryogenics",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1016/j.cryogenics.2025.104039"
+      }
+    ],
+    "doi": "10.1016/j.cryogenics.2025.104039",
+    "citation": {
+      "type": "article",
+      "title": "Investigations on control strategies for multi-stage cold compressors in superfluid helium system",
+      "author": "Chen, Huaiyu and Shang, Jin and Yi, Lei and Chao, Baohua and Liu, Sihao and Wang, Jinzhen and Lv, Cui and Wu, Jihao",
+      "venue": "Cryogenics",
+      "year": 2025,
+      "volume": "147",
+      "number": "",
+      "pages": "104039",
+      "publisher": "Elsevier BV",
+      "doi": "10.1016/j.cryogenics.2025.104039",
+      "url": "https://doi.org/10.1016/j.cryogenics.2025.104039"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1016/j.cryogenics.2025.104039"
+  },
+  {
+    "id": "analysis2025",
+    "year": 2025,
+    "title": "Analysis and optimization of helium refrigerator process utilizing the turbo Brayton refrigerator as the pre-cooling stage",
+    "authors": "Jinzhen Wang, Baohua Chao, Sihao Liu, Huaiyu Chen, Lei Yi, Jin Shang, Jihao Wu",
+    "venue": "IOP Conference Series: Materials Science and Engineering",
+    "short": "IOP Conference Series: Materials Science and Engineering",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1088/1757-899x/1327/1/012028"
+      }
+    ],
+    "doi": "10.1088/1757-899x/1327/1/012028",
+    "citation": {
+      "type": "article",
+      "title": "Analysis and optimization of helium refrigerator process utilizing the turbo Brayton refrigerator as the pre-cooling stage",
+      "author": "Wang, Jinzhen and Chao, Baohua and Liu, Sihao and Chen, Huaiyu and Yi, Lei and Shang, Jin and Wu, Jihao",
+      "venue": "IOP Conference Series: Materials Science and Engineering",
+      "year": 2025,
+      "volume": "1327",
+      "number": "1",
+      "pages": "012028",
+      "publisher": "IOP Publishing",
+      "doi": "10.1088/1757-899x/1327/1/012028",
+      "url": "https://doi.org/10.1088/1757-899x/1327/1/012028"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1088/1757-899x/1327/1/012028"
+  },
+  {
+    "id": "novel2025",
+    "year": 2025,
+    "title": "A novel off-design operation optimization method for a reverse Brayton refrigerator for boil-off gas reliquefaction",
+    "authors": "Baohua Chao, Jinzhen Wang, Huaiyu Chen, Jin Shang, Cui Lv, Lei Yi, Yicheng Li, Jihao Wu",
+    "venue": "Cryogenics",
+    "short": "Cryogenics",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1016/j.cryogenics.2025.104225"
+      }
+    ],
+    "doi": "10.1016/j.cryogenics.2025.104225",
+    "citation": {
+      "type": "article",
+      "title": "A novel off-design operation optimization method for a reverse Brayton refrigerator for boil-off gas reliquefaction",
+      "author": "Chao, Baohua and Wang, Jinzhen and Chen, Huaiyu and Shang, Jin and Lv, Cui and Yi, Lei and Li, Yicheng and Wu, Jihao",
+      "venue": "Cryogenics",
+      "year": 2025,
+      "volume": "152",
+      "number": "",
+      "pages": "104225",
+      "publisher": "Elsevier BV",
+      "doi": "10.1016/j.cryogenics.2025.104225",
+      "url": "https://doi.org/10.1016/j.cryogenics.2025.104225"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1016/j.cryogenics.2025.104225"
+  },
+  {
     "id": "qualitynet2024",
     "year": 2024,
     "title": "QualityNet: Error-bounded Lossy Compression Quality Prediction via Deep Surrogate",
@@ -237,6 +327,126 @@
     "citation_source": "https://api.crossref.org/works/10.1145/3659995.3660041"
   },
   {
+    "id": "design2024",
+    "year": 2024,
+    "title": "Design Method of the Hydrogen Liquefaction Process with Catalyst-Filled Heat Exchanger Model",
+    "authors": "Cui Lv, Gang Zhou, Jinzhen Wang, Ming He, Jihao Wu, Linghui Gong",
+    "venue": "Springer Proceedings in Physics",
+    "short": "Springer Proceedings in Physics",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1007/978-981-99-8631-6_15"
+      }
+    ],
+    "doi": "10.1007/978-981-99-8631-6_15",
+    "citation": {
+      "type": "inproceedings",
+      "title": "Design Method of the Hydrogen Liquefaction Process with Catalyst-Filled Heat Exchanger Model",
+      "author": "Lv, Cui and Zhou, Gang and Wang, Jinzhen and He, Ming and Wu, Jihao and Gong, Linghui",
+      "venue": "Springer Proceedings in Physics",
+      "year": 2024,
+      "volume": "",
+      "number": "",
+      "pages": "132--140",
+      "publisher": "Springer Nature Singapore",
+      "doi": "10.1007/978-981-99-8631-6_15",
+      "url": "https://doi.org/10.1007/978-981-99-8631-6_15"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1007/978-981-99-8631-6_15"
+  },
+  {
+    "id": "design2024b",
+    "year": 2024,
+    "title": "Design and development of vehicle cryo-compressed hydrogen storage vessel",
+    "authors": "Ming He, Cui Lv, Jihao Wu, Ziwei Li, Han Zhou, Jinzhen Wang, Meimei Zhang, Linghui Gong",
+    "venue": "IOP Conference Series: Materials Science and Engineering",
+    "short": "IOP Conference Series: Materials Science and Engineering",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1088/1757-899x/1301/1/012056"
+      }
+    ],
+    "doi": "10.1088/1757-899x/1301/1/012056",
+    "citation": {
+      "type": "article",
+      "title": "Design and development of vehicle cryo-compressed hydrogen storage vessel",
+      "author": "He, Ming and Lv, Cui and Wu, Jihao and Li, Ziwei and Zhou, Han and Wang, Jinzhen and Zhang, Meimei and Gong, Linghui",
+      "venue": "IOP Conference Series: Materials Science and Engineering",
+      "year": 2024,
+      "volume": "1301",
+      "number": "1",
+      "pages": "012056",
+      "publisher": "IOP Publishing",
+      "doi": "10.1088/1757-899x/1301/1/012056",
+      "url": "https://doi.org/10.1088/1757-899x/1301/1/012056"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1088/1757-899x/1301/1/012056"
+  },
+  {
+    "id": "design2024c",
+    "year": 2024,
+    "title": "Design of 10 L/s liquid hydrogen pump with integrated inducer and centrifugal impeller",
+    "authors": "Ziwei Li, Cui Lv, Jinzhen Wang, Ming He, Jihao Wu, Linghui Gong",
+    "venue": "IOP Conference Series: Materials Science and Engineering",
+    "short": "IOP Conference Series: Materials Science and Engineering",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1088/1757-899x/1301/1/012030"
+      }
+    ],
+    "doi": "10.1088/1757-899x/1301/1/012030",
+    "citation": {
+      "type": "article",
+      "title": "Design of 10 L/s liquid hydrogen pump with integrated inducer and centrifugal impeller",
+      "author": "Li, Ziwei and Lv, Cui and Wang, Jinzhen and He, Ming and Wu, Jihao and Gong, Linghui",
+      "venue": "IOP Conference Series: Materials Science and Engineering",
+      "year": 2024,
+      "volume": "1301",
+      "number": "1",
+      "pages": "012030",
+      "publisher": "IOP Publishing",
+      "doi": "10.1088/1757-899x/1301/1/012030",
+      "url": "https://doi.org/10.1088/1757-899x/1301/1/012030"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1088/1757-899x/1301/1/012030"
+  },
+  {
+    "id": "design2024d",
+    "year": 2024,
+    "title": "The design and development of the cryogenic compressed gas refueling system",
+    "authors": "Cui Lv, Ming He, Jinzhen Wang, Gang Zhou, Jihao Wu, Linghui Gong",
+    "venue": "IOP Conference Series: Materials Science and Engineering",
+    "short": "IOP Conference Series: Materials Science and Engineering",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1088/1757-899x/1301/1/012055"
+      }
+    ],
+    "doi": "10.1088/1757-899x/1301/1/012055",
+    "citation": {
+      "type": "article",
+      "title": "The design and development of the cryogenic compressed gas refueling system",
+      "author": "Lv, Cui and He, Ming and Wang, Jinzhen and Zhou, Gang and Wu, Jihao and Gong, Linghui",
+      "venue": "IOP Conference Series: Materials Science and Engineering",
+      "year": 2024,
+      "volume": "1301",
+      "number": "1",
+      "pages": "012055",
+      "publisher": "IOP Publishing",
+      "doi": "10.1088/1757-899x/1301/1/012055",
+      "url": "https://doi.org/10.1088/1757-899x/1301/1/012055"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1088/1757-899x/1301/1/012055"
+  },
+  {
     "id": "progressive2023",
     "year": 2023,
     "title": "Improving Progressive Retrieval for HPC Scientific Data using Deep Neural Network",
@@ -295,6 +505,126 @@
       "url": "https://doi.org/10.1109/tc.2023.3257517"
     },
     "citation_source": "https://api.crossref.org/works/10.1109/tc.2023.3257517"
+  },
+  {
+    "id": "study2023",
+    "year": 2023,
+    "title": "Study on ride comfort in post-braking phase based on brake-by-wire system",
+    "authors": "Xiaohui Liu, Jian Song, Liangyao Yu, Zhenghong Lu, Jinzhen Wang, Lanie Abi",
+    "venue": "Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering",
+    "short": "Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1177/09544070221079168"
+      }
+    ],
+    "doi": "10.1177/09544070221079168",
+    "citation": {
+      "type": "article",
+      "title": "Study on ride comfort in post-braking phase based on brake-by-wire system",
+      "author": "Liu, Xiaohui and Song, Jian and Yu, Liangyao and Lu, Zhenghong and Wang, Jinzhen and Abi, Lanie",
+      "venue": "Proceedings of the Institution of Mechanical Engineers, Part D: Journal of Automobile Engineering",
+      "year": 2023,
+      "volume": "237",
+      "number": "2-3",
+      "pages": "381--392",
+      "publisher": "SAGE Publications",
+      "doi": "10.1177/09544070221079168",
+      "url": "https://doi.org/10.1177/09544070221079168"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1177/09544070221079168"
+  },
+  {
+    "id": "development2023",
+    "year": 2023,
+    "title": "Development of cold compressors for a 500 W@2 K superfluid helium refrigeration system",
+    "authors": "Jin Shang, Cui Lv, Jinzhen Wang, Huaiyu Chen, Sihao Liu, Ziwei Li, Linghui Gong, Jihao Wu",
+    "venue": "Cryogenics",
+    "short": "Cryogenics",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1016/j.cryogenics.2023.103692"
+      }
+    ],
+    "doi": "10.1016/j.cryogenics.2023.103692",
+    "citation": {
+      "type": "article",
+      "title": "Development of cold compressors for a 500 W@2 K superfluid helium refrigeration system",
+      "author": "Shang, Jin and Lv, Cui and Wang, Jinzhen and Chen, Huaiyu and Liu, Sihao and Li, Ziwei and Gong, Linghui and Wu, Jihao",
+      "venue": "Cryogenics",
+      "year": 2023,
+      "volume": "132",
+      "number": "",
+      "pages": "103692",
+      "publisher": "Elsevier BV",
+      "doi": "10.1016/j.cryogenics.2023.103692",
+      "url": "https://doi.org/10.1016/j.cryogenics.2023.103692"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1016/j.cryogenics.2023.103692"
+  },
+  {
+    "id": "bibliometric2023",
+    "year": 2023,
+    "title": "Bibliometric Analysis on the Application of Magnetic Bearing in the Field of Cryogenics",
+    "authors": "Sihao Liu, Eric Knauss, Shuyue Zhang, Jin Shang, Jinzhen Wang, He Su, Huaiyu Chen, Jihao Wu",
+    "venue": "Advanced Topics in Science and Technology in China",
+    "short": "Advanced Topics in Science and Technology in China",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1007/978-981-99-6128-3_45"
+      }
+    ],
+    "doi": "10.1007/978-981-99-6128-3_45",
+    "citation": {
+      "type": "inproceedings",
+      "title": "Bibliometric Analysis on the Application of Magnetic Bearing in the Field of Cryogenics",
+      "author": "Liu, Sihao and Knauss, Eric and Zhang, Shuyue and Shang, Jin and Wang, Jinzhen and Su, He and Chen, Huaiyu and Wu, Jihao",
+      "venue": "Advanced Topics in Science and Technology in China",
+      "year": 2023,
+      "volume": "",
+      "number": "",
+      "pages": "357--364",
+      "publisher": "Springer Nature Singapore",
+      "doi": "10.1007/978-981-99-6128-3_45",
+      "url": "https://doi.org/10.1007/978-981-99-6128-3_45"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1007/978-981-99-6128-3_45"
+  },
+  {
+    "id": "study2023b",
+    "year": 2023,
+    "title": "Study on Performance of One High Speed Liquid Hydrogen Submerged Pump",
+    "authors": "Cui Lv, Ziwei Li, Haosu Wang, He Su, Jinzhen Wang, Jin Shang, Jihao Wu",
+    "venue": "Advanced Topics in Science and Technology in China",
+    "short": "Advanced Topics in Science and Technology in China",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1007/978-981-99-6128-3_44"
+      }
+    ],
+    "doi": "10.1007/978-981-99-6128-3_44",
+    "citation": {
+      "type": "inproceedings",
+      "title": "Study on Performance of One High Speed Liquid Hydrogen Submerged Pump",
+      "author": "Lv, Cui and Li, Ziwei and Wang, Haosu and Su, He and Wang, Jinzhen and Shang, Jin and Wu, Jihao",
+      "venue": "Advanced Topics in Science and Technology in China",
+      "year": 2023,
+      "volume": "",
+      "number": "",
+      "pages": "349--356",
+      "publisher": "Springer Nature Singapore",
+      "doi": "10.1007/978-981-99-6128-3_44",
+      "url": "https://doi.org/10.1007/978-981-99-6128-3_44"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1007/978-981-99-6128-3_44"
   },
   {
     "id": "rendering2022",
@@ -442,6 +772,66 @@
     "citation_source": "https://api.crossref.org/works/10.1109/tbdata.2021.3066151"
   },
   {
+    "id": "structural2021",
+    "year": 2021,
+    "title": "Structural study of the effect of SiO2/K2O molar ratio on the stability and transparency of potassium silicate gel",
+    "authors": "Lei Xu, Yaohui Li, Yuanchun Mu, Wei Chen, Fan Zhang, Jinzhen Wang, Chenkui Zu",
+    "venue": "Journal of Sol-Gel Science and Technology",
+    "short": "Journal of Sol-Gel Science and Technology",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1007/s10971-021-05571-5"
+      }
+    ],
+    "doi": "10.1007/s10971-021-05571-5",
+    "citation": {
+      "type": "article",
+      "title": "Structural study of the effect of SiO2/K2O molar ratio on the stability and transparency of potassium silicate gel",
+      "author": "Xu, Lei and Li, Yaohui and Mu, Yuanchun and Chen, Wei and Zhang, Fan and Wang, Jinzhen and Zu, Chenkui",
+      "venue": "Journal of Sol-Gel Science and Technology",
+      "year": 2021,
+      "volume": "99",
+      "number": "2",
+      "pages": "413--419",
+      "publisher": "Springer Science and Business Media LLC",
+      "doi": "10.1007/s10971-021-05571-5",
+      "url": "https://doi.org/10.1007/s10971-021-05571-5"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1007/s10971-021-05571-5"
+  },
+  {
+    "id": "racing2021",
+    "year": 2021,
+    "title": "Racing Driver Modeling Based on Driving Behavior",
+    "authors": "Jinzhen Wang, Yiming Cheng, Liangyao Yu",
+    "venue": "Volume 1: International Conference on Advanced Vehicle Technologies",
+    "short": "AVT",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1115/detc2021-71113"
+      }
+    ],
+    "doi": "10.1115/detc2021-71113",
+    "citation": {
+      "type": "inproceedings",
+      "title": "Racing Driver Modeling Based on Driving Behavior",
+      "author": "Wang, Jinzhen and Cheng, Yiming and Yu, Liangyao",
+      "venue": "Volume 1: 23rd International Conference on Advanced Vehicle Technologies (AVT)",
+      "year": 2021,
+      "volume": "",
+      "number": "",
+      "pages": "",
+      "publisher": "American Society of Mechanical Engineers",
+      "doi": "10.1115/detc2021-71113",
+      "url": "https://doi.org/10.1115/detc2021-71113"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1115/detc2021-71113"
+  },
+  {
     "id": "compressibility2020",
     "year": 2020,
     "title": "Estimating Lossy Compressibility of Scientific Data Using Deep Neural Networks",
@@ -469,6 +859,36 @@
       "url": "https://doi.org/10.1109/locs.2020.2971940"
     },
     "citation_source": "https://api.crossref.org/works/10.1109/locs.2020.2971940"
+  },
+  {
+    "id": "kinetics2020",
+    "year": 2020,
+    "title": "Kinetics of foaming process of potassium silicate gel at high temperature",
+    "authors": "Lei Xu, Yunting Hu, Yuanchun Mu, Fan Zhang, Jinzhen Wang, Wei Chen, Yaohui Li, Chengkui Zu",
+    "venue": "Materials Letters",
+    "short": "Materials Letters",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1016/j.matlet.2020.128614"
+      }
+    ],
+    "doi": "10.1016/j.matlet.2020.128614",
+    "citation": {
+      "type": "article",
+      "title": "Kinetics of foaming process of potassium silicate gel at high temperature",
+      "author": "Xu, Lei and Hu, Yunting and Mu, Yuanchun and Zhang, Fan and Wang, Jinzhen and Chen, Wei and Li, Yaohui and Zu, Chengkui",
+      "venue": "Materials Letters",
+      "year": 2020,
+      "volume": "281",
+      "number": "",
+      "pages": "128614",
+      "publisher": "Elsevier BV",
+      "doi": "10.1016/j.matlet.2020.128614",
+      "url": "https://doi.org/10.1016/j.matlet.2020.128614"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1016/j.matlet.2020.128614"
   },
   {
     "id": "ratio2019",
@@ -558,6 +978,36 @@
     "citation_source": "https://api.crossref.org/works/10.1109/ipdps.2019.00039"
   },
   {
+    "id": "carbon2019",
+    "year": 2019,
+    "title": "Carbon-Coated Mn4N Nanowires with Abundant Internal Voids for Microwave Absorption",
+    "authors": "Xiaoyan Yuan, Wenrui Huang, Xuemeng Zhang, Jinzhen Wang, Yi Liu, Luo Kong, Shouwu Guo",
+    "venue": "ACS Applied Nano Materials",
+    "short": "ACS Applied Nano Materials",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1021/acsanm.9b01863"
+      }
+    ],
+    "doi": "10.1021/acsanm.9b01863",
+    "citation": {
+      "type": "article",
+      "title": "Carbon-Coated Mn<sub>4</sub>N Nanowires with Abundant Internal Voids for Microwave Absorption",
+      "author": "Yuan, Xiaoyan and Huang, Wenrui and Zhang, Xuemeng and Wang, Jinzhen and Liu, Yi and Kong, Luo and Guo, Shouwu",
+      "venue": "ACS Applied Nano Materials",
+      "year": 2019,
+      "volume": "2",
+      "number": "12",
+      "pages": "7848--7855",
+      "publisher": "American Chemical Society (ACS)",
+      "doi": "10.1021/acsanm.9b01863",
+      "url": "https://doi.org/10.1021/acsanm.9b01863"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1021/acsanm.9b01863"
+  },
+  {
     "id": "sirius2018",
     "year": 2018,
     "title": "SIRIUS: Enabling Progressive Data Exploration for Extreme-Scale Scientific Data",
@@ -644,5 +1094,215 @@
       "url": "https://doi.org/10.1109/nysds.2017.8085045"
     },
     "citation_source": "https://api.crossref.org/works/10.1109/nysds.2017.8085045"
+  },
+  {
+    "id": "parameter2015",
+    "year": 2015,
+    "title": "Parameter estimation of chirp signal under low SNR",
+    "authors": "JinZhen Wang, ShaoYing Su, ZengPing Chen",
+    "venue": "Science China Information Sciences",
+    "short": "Science China Information Sciences",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1007/s11432-014-5236-z"
+      }
+    ],
+    "doi": "10.1007/s11432-014-5236-z",
+    "citation": {
+      "type": "article",
+      "title": "Parameter estimation of chirp signal under low SNR",
+      "author": "Wang, JinZhen and Su, ShaoYing and Chen, ZengPing",
+      "venue": "Science China Information Sciences",
+      "year": 2015,
+      "volume": "58",
+      "number": "2",
+      "pages": "1--13",
+      "publisher": "Science China Press., Co. Ltd.",
+      "doi": "10.1007/s11432-014-5236-z",
+      "url": "https://doi.org/10.1007/s11432-014-5236-z"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1007/s11432-014-5236-z"
+  },
+  {
+    "id": "detection2015",
+    "year": 2015,
+    "title": "Detection and parameter estimation for space-borne radar linear frequency modulated pulse signal in low signal-to-noise ratio",
+    "authors": "Jinzhen Wang, Jiangwei Zou, Shaoying Su, Zengping Chen",
+    "venue": "Journal of Applied Remote Sensing",
+    "short": "Journal of Applied Remote Sensing",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1117/1.jrs.9.095057"
+      }
+    ],
+    "doi": "10.1117/1.jrs.9.095057",
+    "citation": {
+      "type": "article",
+      "title": "Detection and parameter estimation for space-borne radar linear frequency modulated pulse signal in low signal-to-noise ratio",
+      "author": "Wang, Jinzhen and Zou, Jiangwei and Su, Shaoying and Chen, Zengping",
+      "venue": "Journal of Applied Remote Sensing",
+      "year": 2015,
+      "volume": "9",
+      "number": "01",
+      "pages": "1--22",
+      "publisher": "SPIE-Intl Soc Optical Eng",
+      "doi": "10.1117/1.jrs.9.095057",
+      "url": "https://doi.org/10.1117/1.jrs.9.095057"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1117/1.jrs.9.095057"
+  },
+  {
+    "id": "fractional2015",
+    "year": 2015,
+    "title": "The fractional energy spectrum integral of the fractional Fourier transform of chirp signal",
+    "authors": "Jiangwei Zou, Jinzhen Wang, Shaoying Su, Zengping Chen",
+    "venue": "SPIE Proceedings",
+    "short": "SPIE Proceedings",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1117/12.2231540"
+      }
+    ],
+    "doi": "10.1117/12.2231540",
+    "citation": {
+      "type": "inproceedings",
+      "title": "The fractional energy spectrum integral of the fractional Fourier transform of chirp signal",
+      "author": "Zou, Jiangwei and Wang, Jinzhen and Su, Shaoying and Chen, Zengping",
+      "venue": "SPIE Proceedings",
+      "year": 2015,
+      "volume": "9811",
+      "number": "",
+      "pages": "98111B",
+      "publisher": "SPIE",
+      "doi": "10.1117/12.2231540",
+      "url": "https://doi.org/10.1117/12.2231540"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1117/12.2231540"
+  },
+  {
+    "id": "accurate2014",
+    "year": 2014,
+    "title": "Accurate parameters estimation of chirp signal in low SNR",
+    "authors": "Jinzhen Wang, Shaoying Su, Zengping Chen",
+    "venue": "International Conference on Audio, Language and Image Processing",
+    "short": "International Conference on Audio, Language and Image Processing",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1109/icalip.2014.7009854"
+      }
+    ],
+    "doi": "10.1109/icalip.2014.7009854",
+    "citation": {
+      "type": "inproceedings",
+      "title": "Accurate parameters estimation of chirp signal in low SNR",
+      "author": "Wang, Jinzhen and Su, Shaoying and Chen, Zengping",
+      "venue": "2014 International Conference on Audio, Language and Image Processing",
+      "year": 2014,
+      "volume": "",
+      "number": "",
+      "pages": "551--555",
+      "publisher": "IEEE",
+      "doi": "10.1109/icalip.2014.7009854",
+      "url": "https://doi.org/10.1109/icalip.2014.7009854"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1109/icalip.2014.7009854"
+  },
+  {
+    "id": "detection2014",
+    "year": 2014,
+    "title": "Detection algorithm of big bandwidth chirp signals based on STFT",
+    "authors": "Jinzhen Wang, Juhong Wu, Shaoying Su, Zengping Chen",
+    "venue": "SPIE Proceedings",
+    "short": "SPIE Proceedings",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1117/12.2066127"
+      }
+    ],
+    "doi": "10.1117/12.2066127",
+    "citation": {
+      "type": "inproceedings",
+      "title": "Detection algorithm of big bandwidth chirp signals based on STFT",
+      "author": "Wang, Jinzhen and Wu, Juhong and Su, Shaoying and Chen, Zengping",
+      "venue": "SPIE Proceedings",
+      "year": 2014,
+      "volume": "9252",
+      "number": "",
+      "pages": "92520M",
+      "publisher": "SPIE",
+      "doi": "10.1117/12.2066127",
+      "url": "https://doi.org/10.1117/12.2066127"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1117/12.2066127"
+  },
+  {
+    "id": "polyhedral2013",
+    "year": 2013,
+    "title": "Polyhedral oligomeric silsesquioxane (POSS)-based multifunctional organic–silica hybrid monoliths",
+    "authors": "Xucong Lin, Na Zheng, Jinzhen Wang, Xiao Wang, Yanqiong Zheng, Zenghong Xie",
+    "venue": "The Analyst",
+    "short": "The Analyst",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1039/c3an01243c"
+      }
+    ],
+    "doi": "10.1039/c3an01243c",
+    "citation": {
+      "type": "article",
+      "title": "Polyhedral oligomeric silsesquioxane (POSS)-based multifunctional organic–silica hybrid monoliths",
+      "author": "Lin, Xucong and Zheng, Na and Wang, Jinzhen and Wang, Xiao and Zheng, Yanqiong and Xie, Zenghong",
+      "venue": "The Analyst",
+      "year": 2013,
+      "volume": "138",
+      "number": "19",
+      "pages": "5555",
+      "publisher": "Royal Society of Chemistry (RSC)",
+      "doi": "10.1039/c3an01243c",
+      "url": "https://doi.org/10.1039/c3an01243c"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1039/c3an01243c"
+  },
+  {
+    "id": "oxidation2013",
+    "year": 2013,
+    "title": "The oxidation state of sulfur detected in Na2O-CaO-SiO2 float glass by X-ray absorption near edge structure spectra",
+    "authors": "Zheng Meng, Hong Jiang, Yourong Huang, Changjiu Li, Jinzhen Wang, Zhu Cui",
+    "venue": "Journal of Wuhan University of Technology-Mater. Sci. Ed.",
+    "short": "Journal of Wuhan University of Technology-Mater. Sci. Ed.",
+    "selected": false,
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.1007/s11595-013-0644-2"
+      }
+    ],
+    "doi": "10.1007/s11595-013-0644-2",
+    "citation": {
+      "type": "article",
+      "title": "The oxidation state of sulfur detected in Na2O-CaO-SiO2 float glass by X-ray absorption near edge structure spectra",
+      "author": "Meng, Zheng and Jiang, Hong and Huang, Yourong and Li, Changjiu and Wang, Jinzhen and Cui, Zhu",
+      "venue": "Journal of Wuhan University of Technology-Mater. Sci. Ed.",
+      "year": 2013,
+      "volume": "28",
+      "number": "1",
+      "pages": "79--81",
+      "publisher": "Springer Science and Business Media LLC",
+      "doi": "10.1007/s11595-013-0644-2",
+      "url": "https://doi.org/10.1007/s11595-013-0644-2"
+    },
+    "citation_source": "https://api.crossref.org/works/10.1007/s11595-013-0644-2"
   }
 ]
