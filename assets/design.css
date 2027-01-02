@@ -28,7 +28,6 @@ body main.wrap>section+section{margin-top:var(--d-section-gap)}
 body main.wrap>section>h2{margin-top:0}
 body .paper{margin-bottom:var(--d-publication-gap)}
 body .pub{padding-block:calc(var(--d-publication-gap)/2)}
-body .news-scroll{max-height:var(--d-news-height)}
 body .portrait{width:var(--d-portrait-size);height:var(--d-portrait-size);object-fit:cover}
 body .intro{grid-template-columns:var(--d-portrait-size) minmax(0,1fr)}
 body .intro-columns{grid-template-columns:minmax(0,1fr) var(--d-portrait-size)}
@@ -40,7 +39,7 @@ html[data-portrait="right"] .intro>.portrait{grid-column:2;grid-row:1}
 html[data-portrait="right"] .intro>div{grid-column:1;grid-row:1}
 @media(max-width:700px){body main h1,body .lab-hero h1{font-size:clamp(32px,6vw,var(--d-heading-size))!important}body .portrait{width:min(var(--d-portrait-size),120px);height:min(var(--d-portrait-size),120px)}body .intro,body .intro-columns,html[data-portrait] .intro,html[data-portrait] .intro-columns{grid-template-columns:1fr}html[data-portrait] .portrait{grid-column:1!important;grid-row:1!important}html[data-portrait] .intro>div,html[data-portrait] .intro-columns>div{grid-column:1;grid-row:2}}
 @media(max-width:700px){body .paper,body .pub,body .news-item,body .news li{grid-template-columns:1fr}}
-@media print{body .news-scroll{max-height:none;overflow:visible}body .portrait{width:120px;height:120px}}
+@media print{body .portrait{width:120px;height:120px}}
 
 /* Shared institutional header and plain-text profile links. */
 body .institution-logos{display:flex;align-items:center;gap:16px;flex:0 0 auto;max-width:100%;padding:0;background:transparent;border-radius:0}

@@ -17,8 +17,7 @@
   "layout": {
     "page_width": 1040,
     "portrait_size": 200,
-    "portrait_position": "original",
-    "news_height": 340
+    "portrait_position": "original"
   },
   "light": {
     "accent": "#111111",

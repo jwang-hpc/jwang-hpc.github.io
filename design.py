@@ -47,7 +47,6 @@ GROUPS = [
         control('page_width', 'Page width', 1040, 800, 1280, 20),
         control('portrait_size', 'Portrait size', 168, 96, 240, 4),
         control('portrait_position', 'Portrait position on desktop', 'original', choices=['original', 'left', 'right'], labels=['Follow the selected layout', 'Left', 'Right']),
-        control('news_height', 'Scrollable news height', 320, 180, 600, 20),
     ]),
 ]
 COLOR_LABELS = dict(accent='Links / accent', gold='Section markers', paper='Background', ink='Body text', muted='Secondary text', line='Borders', **{'accent-soft': 'Secondary surface'})

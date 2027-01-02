@@ -129,7 +129,7 @@ for t in teaching:
 teachbody=intro('Teaching')+course_content
 newsbody=intro('News')
 for y in sorted({n['date'][:4] for n in news},reverse=True): newsbody+=section(y,newslist([n for n in news if n['date'].startswith(y)]))
-news_section=section('News','<div class="news-scroll" role="region" aria-label="News updates" tabindex="0">'+newslist(news)+'</div>',anchor='news')
+news_section=section('News',newslist(news[:settings.get('home_news',5)]),'news.html','All news →',anchor='news')
 fontbody=intro('Typography options','Compare the same academic content in six typeface options. Open a full-page preview to see each font in context.')
 fontbody+='<section id="chinese-fonts"><h2>Chinese name styles</h2><p>Compare 王金震 in 楷体、行楷、草书. These previews do not change the saved design.</p><div class="name-font-grid">'
 for key,label,description in [('kai','楷体','Regular script · LXGW WenKai'),('xingkai','行楷','Running script · Zhi Mang Xing'),('cursive','草书','Grass script · Liu Jian Mao Cao')]:

@@ -25,8 +25,9 @@ version. News and Selected Publications carry only peer-reviewed conference and 
 not short papers. The owner chose not to list the Ph.D. thesis in Publications.
 Selected papers are those marked "selected" in publications.json. Projects
 are hidden for now: set "show_projects" to true in content/site.json to bring back the
-tab and its pages. Tabs always open pages, never sections of a page. News appears on
-the lab home only, where it scrolls and is not folded. assets/site.js redirects the old in-page links (such as index.html#papers).
+tab and its pages. Tabs always open pages, never sections of a page. The lab home
+shows the latest five news items ("home_news" in content/site.json) and links to news.html,
+which lists them all by year and is not a tab. assets/site.js redirects the old in-page links (such as index.html#papers).
 
 Both introductions are justified with hyphenation, except on phones. A group photo beside the lab mission
 is set by "photo" in content/lab.json (a landscape file under assets/); leave it empty
