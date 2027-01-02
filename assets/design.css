@@ -248,3 +248,7 @@ body .slideshow .icon-play,body .slideshow.is-paused .icon-pause{display:none}
 body .slideshow.is-paused .icon-play{display:inline}
 @media(prefers-reduced-motion:reduce){body .slide{transition:none}}
 @media print{body .slide-controls:not([hidden]){display:none}}
+
+/* Photos are for viewing: no selecting, dragging or long-press save menu (site.js blocks the right-click menu). */
+body .slide-frame,body .portrait,body .person-portrait,body .person-dialog-photo{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body .slide,body .portrait,body .person-photo{-webkit-user-drag:none}

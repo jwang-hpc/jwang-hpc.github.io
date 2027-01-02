@@ -82,6 +82,8 @@ assets/slides/ and the team portraits in assets/people/ are published. Paper PDF
 The rotating pictures at the top of the lab home are listed in content/slides.json, in order, as
 {"image": "file.jpg", "alt": "What the picture shows"}; the files go in assets/slides/ (2000 x 1000 px,
 metadata-stripped JPEG). Other shapes are cropped to 2:1 around the center. An empty or missing list hides the slideshow.
+At the owner's request, photos (slideshow, portraits, Team) cannot be dragged, selected or saved from the
+right-click or long-press menu; assets/site.js and assets/design.css hold the rule. It only discourages saving.
 
 ## Citations and Google Scholar
 
