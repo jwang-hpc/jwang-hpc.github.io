@@ -49,7 +49,7 @@ GROUPS = [
         control('portrait_position', 'Portrait position on desktop', 'original', choices=['original', 'left', 'right'], labels=['Follow the selected layout', 'Left', 'Right']),
     ]),
 ]
-COLOR_LABELS = dict(accent='Links / accent', gold='Section markers', paper='Background', ink='Body text', muted='Secondary text', line='Borders', key='Key information', school='Department and school links', **{'accent-soft': 'Secondary surface'})
+COLOR_LABELS = dict(accent='Links / accent', gold='Section markers', paper='Background', ink='Body text', muted='Secondary text', line='Borders', key='Key information', school='UNC Charlotte links', **{'accent-soft': 'Secondary surface'})
 for key, label, palette in [('light', 'Light mode colors', LIGHT), ('dark', 'Dark mode colors', DARK)]:
     GROUPS.append(dict(key=key, label=label, fields=[dict(key=name, label=COLOR_LABELS[name], type='color', required=True, default=value) for name, value in palette.items()]))
 DEFAULTS = {group['key']: {field['key']: field['default'] for field in group['fields']} for group in GROUPS}

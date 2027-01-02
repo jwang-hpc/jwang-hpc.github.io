@@ -216,7 +216,7 @@ html{scroll-behavior:auto}
 
 /* Text roles: each style has one job. Black is running text and gray is secondary facts.
    Color: venue tags, venues and funders, lab members in author lists.
-   Green: a department or school, always a link to its own site.
+   Green: UNC Charlotte and its departments, always a link to the official site.
    Bold: the name of an entry (paper, person, course, position, grant), never an author.
    Italic: a title inside a sentence. Underline: links only. */
 body .key,body .paper-venue,body #people .person-line a[title]{color:var(--key)}
