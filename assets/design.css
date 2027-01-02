@@ -231,3 +231,20 @@ body main .news-item a em,body main .news-item a:not(:has(em)) .key{text-decorat
 body main a.school{color:var(--school);font-weight:700}
 body main a.school:not(:hover){text-decoration:none}
 body .profile-card .school,body #people .person-line .school{white-space:nowrap}
+
+/* Lab home slideshow: one fixed shape, so the page never moves when the picture changes. */
+body .slideshow{margin-bottom:28px}
+body .slide-frame{position:relative;aspect-ratio:2/1;overflow:hidden;border-radius:4px;touch-action:pan-y pinch-zoom}
+body .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+body .slide.is-current{opacity:1}
+body .slide-controls:not([hidden]){display:flex;justify-content:center;align-items:center;margin-top:8px}
+body .slide-controls button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}
+body .slide-controls button:hover,body .slide-dot[aria-current]{color:var(--ink)}
+body .slide-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+body .slide-dot::before{content:"";box-sizing:border-box;width:9px;height:9px;border:1px solid currentColor;border-radius:50%}
+body .slide-dot[aria-current]::before{background:currentColor}
+body .slide-toggle svg{width:18px;height:18px;fill:currentColor}
+body .slideshow .icon-play,body .slideshow.is-paused .icon-pause{display:none}
+body .slideshow.is-paused .icon-play{display:inline}
+@media(prefers-reduced-motion:reduce){body .slide{transition:none}}
+@media print{body .slide-controls:not([hidden]){display:none}}

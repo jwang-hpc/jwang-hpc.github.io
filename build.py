@@ -3,6 +3,7 @@
 from news_format import render_news_text
 from gallery import render_gallery
 from institutions import link_institutions
+from slideshow import render_slideshow
 from person_cards import render_people, render_profile
 from project_portfolio import project_cards, project_detail
 import hashlib
@@ -65,6 +66,7 @@ def page(filename,title,body,design='classic',description=None,lab_page=False,un
     document_title = profile['lab'] if filename == 'lab.html' else (f"{profile['name']} | {profile['role'].capitalize()}, {profile['university']}" if filename == 'index.html' else f"{title} · {profile['lab'] if lab_page else profile['name']}")
     s=head(document_title,description or 'Academic website of Jinzhen Wang at UNC Charlotte. Research, publications, news, and teaching.',design,asset)
     if filename == 'gallery.html': s=s.replace('</head>', '<link rel="stylesheet" href="assets/gallery.css"><script src="assets/gallery.js" defer></script></head>')
+    if 'class="slide-controls"' in body: s=s.replace('</head>', '<script src="assets/slideshow.js" defer></script></head>')
     if filename=='fonts.html': s=s.replace(f'<link rel="stylesheet" href="{asset}design.css">','')
     if filename not in ('fonts.html','teaching.html'): body=link_institutions(body,load('institutions'))
     body+=unlinked
@@ -152,7 +154,7 @@ for words,target in lab.get('mission_links',{}).items():
     lab_about=re.sub(r'\b'+re.escape(e(words))+r'\b',lambda m:link(m[0],target),lab_about,count=1)
 lab_photo=f'<img class="lab-photo" src="assets/{e(lab["photo"])}" alt="{e(lab["photo_alt"])}" width="640" height="480">' if lab.get('photo') else ''
 recruiting=f'''<p class="recruiting-inline"><strong>Prospective students</strong> · {e(lab['recruiting'].strip())} Contact {link(profile['name'],'mailto:'+profile['email'])}.</p>''' if lab.get('recruiting') else ''
-labbody=f'''<section class="lab-hero{' has-photo' if lab_photo else ''}" id="lab-overview"><h1 class="visually-hidden">{e(profile['lab'])}</h1><div class="lab-intro"><p class="lab-mission">{lab_about}</p>{lab_photo}</div>{recruiting}</section>'''
+labbody=render_slideshow(load('slides'))+f'''<section class="lab-hero{' has-photo' if lab_photo else ''}" id="lab-overview"><h1 class="visually-hidden">{e(profile['lab'])}</h1><div class="lab-intro"><p class="lab-mission">{lab_about}</p>{lab_photo}</div>{recruiting}</section>'''
 selected=[p for p in papers if p.get('selected')]
 labbody+=news_section+section('Selected Publications',author_legend+paperlist(selected),'publications.html','All publications →',anchor='selected-publications')
 gallery=load('gallery')

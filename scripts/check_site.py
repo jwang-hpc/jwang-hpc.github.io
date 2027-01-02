@@ -27,6 +27,8 @@ for p in pubs:
 for n in read('news'):
     if not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])',n.get('date','')): fail(f'Invalid news date: {n}')
     if not n.get('text'): fail('Empty news entry')
+for slide in read('slides'):
+    if not slide.get('image') or not slide.get('alt','').strip(): fail(f'Slide needs an image and alt text: {slide}')
 
 class Page(HTMLParser):
     def __init__(self): super().__init__(); self.refs=[]; self.ids=set(); self.h1=0; self.lang=False; self.title=False

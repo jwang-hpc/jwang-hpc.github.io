@@ -78,6 +78,9 @@ generates the design tokens). Styling changes go in assets/*.css.
 
 The CV lives at assets/cv/jinzhen-wang.pdf, paper PDFs at assets/papers/<id>.pdf.
 Gallery photos go in assets/gallery/ as metadata-stripped JPEGs, at most 2000 px.
+The rotating pictures at the top of the lab home are listed in content/slides.json, in order, as
+{"image": "file.jpg", "alt": "What the picture shows"}; the files go in assets/slides/ (2000 x 1000 px,
+metadata-stripped JPEG). Other shapes are cropped to 2:1 around the center. An empty list hides the slideshow.
 
 ## Citations and Google Scholar
 
