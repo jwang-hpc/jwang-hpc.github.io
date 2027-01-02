@@ -6,6 +6,12 @@
     "url": ""
   },
   {
+    "date": "2026-09",
+    "kind": "Paper",
+    "text": "<em>Compressor-Aware Feature Analysis and Learning-Based Performance Prediction for Scientific Data Compression</em> is now published in the Journal of Artificial Intelligence for Automation. Congratulations to Zhenlu Qin and our co-authors!",
+    "url": "https://doi.org/10.53941/jaia.2026.100013"
+  },
+  {
     "date": "2026-08",
     "kind": "Funding",
     "text": "Our NAIRR Pilot project has been funded.",
@@ -19,14 +25,20 @@
   {
     "date": "2026-07",
     "kind": "Funding",
-    "text": "Our team was selected for a DOE Genesis Mission Phase I award.",
-    "url": "https://inside.charlotte.edu/2026/07/27/unc-charlotte-projects-join-the-department-of-energy-genesis-mission-and-student-ai-fellows-put-large-language-models-to-work/"
+    "text": "Our project <em>CASCADE: Composable Assurance for AI-enabled Scientific Computing with Agentic Error Governance</em> was selected for the first cohort of the DOE Genesis Mission. We are building tools that verify when compressed scientific data is safe for AI models to use. Read more at Inside UNC Charlotte.",
+    "url": "https://inside.charlotte.edu/2026/07/22/unc-charlotte-projects-named-in-first-cohort-of-u-s-department-of-energy-genesis-mission/"
   },
   {
     "date": "2026-07",
     "kind": "Paper",
     "text": "<em>DeepCQ: A Two-Stage Deep-Surrogate Framework for Lossy Compression Quality Prediction</em> has been accepted at IEEE Cluster 2026. Congratulations to Khondoker Mirazul Mumenin and our collaborators!",
     "url": "https://arxiv.org/abs/2512.21433"
+  },
+  {
+    "date": "2026-06",
+    "kind": "Paper",
+    "text": "Our work on making layer freezing practical for DNN training, <em>Rethinking the Potential of Layer Freezing for DNN Training Efficiency</em>, appears at GLSVLSI 2026. Congratulations to Chence Yang and all the collaborators!",
+    "url": "https://doi.org/10.1145/3787109.3816394"
   },
   {
     "date": "2026-01",
@@ -52,8 +64,14 @@
   },
   {
     "date": "2024-11",
+    "kind": "Paper",
+    "text": "<em>Tango: A Cross-layer Approach to Managing I/O Interference over Local Ephemeral Storage</em> appears at SC24 in Atlanta. Congratulations to Zhenbo Qiao and the team!",
+    "url": "https://doi.org/10.1109/sc41406.2024.00020"
+  },
+  {
+    "date": "2024-11",
     "kind": "Service",
-    "text": "Serving on the technical program committee of ICDE 2025."
+    "text": "Dr. Wang is serving on the technical program committee of ICDE 2025."
   },
   {
     "date": "2024-10",
@@ -61,19 +79,31 @@
     "text": "QualityNet has been accepted at IEEE BigData 2024. Congratulations to Khondoker Mirazul Mumenin and our collaborators!"
   },
   {
+    "date": "2024-09",
+    "kind": "Paper",
+    "text": "How should we compare compressors fairly? Our short paper, <em>A Generic Performance Metric for Scientific Data Compression</em>, appears at IEEE e-Science 2024.",
+    "url": "https://doi.org/10.1109/e-science62913.2024.10678705"
+  },
+  {
+    "date": "2024-06",
+    "kind": "Paper",
+    "text": "<em>GWLZ: A Group-wise Learning-based Lossy Compression Framework for Scientific Data</em> appears at the FlexScience 2024 workshop. Congratulations to Wenqi Jia and our collaborators!",
+    "url": "https://doi.org/10.1145/3659995.3660041"
+  },
+  {
     "date": "2024-06",
     "kind": "Service",
-    "text": "Organizing NRDPISI-1 in conjunction with eScience 2024."
+    "text": "Dr. Wang is organizing NRDPISI-1 in conjunction with eScience 2024."
   },
   {
     "date": "2024-04",
     "kind": "Career",
-    "text": "Joining UNC Charlotte as a tenure-track Assistant Professor."
+    "text": "Dr. Wang joined UNC Charlotte as a tenure-track Assistant Professor."
   },
   {
     "date": "2023-09",
     "kind": "Service",
-    "text": "Serving on the technical program committees of SDM 2024 and CCGrid 2024."
+    "text": "Dr. Wang is serving on the technical program committees of SDM 2024 and CCGrid 2024."
   },
   {
     "date": "2023-03",
@@ -91,9 +121,15 @@
     "text": "Our study of lossy data reduction and cosmology volume rendering has been accepted at DRBSD-8."
   },
   {
+    "date": "2022-09",
+    "kind": "Paper",
+    "text": "Our study of locality-based transfer learning for compression autoencoders is published in the Journal of Network and Computer Applications.",
+    "url": "https://doi.org/10.1016/j.jnca.2022.103452"
+  },
+  {
     "date": "2022-05",
     "kind": "Career",
-    "text": "Joining Los Alamos National Laboratory as a summer research intern."
+    "text": "Jinzhen Wang joined Los Alamos National Laboratory as a summer research intern."
   },
   {
     "date": "2019-08",
@@ -103,6 +139,6 @@
   {
     "date": "2019-05",
     "kind": "Talk",
-    "text": "Presenting our work at IPDPS 2019."
+    "text": "We presented our work at IPDPS 2019."
   }
 ]

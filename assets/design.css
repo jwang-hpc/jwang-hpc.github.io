@@ -66,8 +66,9 @@ body .site-footer .last-update{display:inline}
 /* Lab directory: photo beside plain text, two people per row; grouped under section headings. */
 body #people .people-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px;align-items:start}
 body #people .person-card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:start;padding:0;border:0;min-width:0}
-body #people .person-text h3{margin:0 0 2px;line-height:1.4}
-body #people .person p{margin:0;overflow-wrap:anywhere}
+/* Personal details are single-spaced here and beside the homepage portrait. */
+body #people .person-text h3{margin:0 0 2px;line-height:1.2!important}
+body #people .person p{margin:0;line-height:1.2!important;overflow-wrap:anywhere}
 body #people .person-line{color:var(--muted)}
 body #people .person-portrait{position:relative;width:132px;height:132px}
 body #people .person-photo,body #people .person-photo-placeholder{display:block;width:132px;height:132px;object-fit:cover;border-radius:4px;background:var(--accent-soft)}
@@ -106,19 +107,19 @@ body .lab-hero.has-photo .lab-intro{display:grid;grid-template-columns:minmax(0,
 body .lab-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin-top:6px}
 @media(max-width:800px){body .lab-hero.has-photo .lab-intro{grid-template-columns:1fr;gap:20px}}
 
-/* Homepage introduction: text beside the portrait, with the links under it. */
-body .home-columns{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:40px;align-items:start}
-body .home-side{grid-column:2;grid-row:1}
-body .home-text{grid-column:1;grid-row:1;min-width:0}
-html[data-portrait="left"] .home-columns{grid-template-columns:250px minmax(0,1fr)}
-html[data-portrait="left"] .home-side{grid-column:1}
-html[data-portrait="left"] .home-text{grid-column:2}
-body .home-side .portrait{margin:0 0 12px}
-body .profile-card{font-style:normal;min-width:0}
-body .profile-card p{text-wrap:balance;margin:0 0 4px;line-height:1.4;color:var(--muted);text-align:start;hyphens:manual;overflow-wrap:anywhere}
-body .profile-card .profile-title{color:var(--ink);font-weight:700}
-body .profile-card .profile-contact{margin-top:14px}
-@media(max-width:700px){body .home-columns,html[data-portrait] .home-columns{grid-template-columns:1fr;gap:20px}html[data-portrait] .home-side,html[data-portrait] .home-text,body .home-side,body .home-text{grid-column:1;grid-row:auto}body .home-side{display:flex;gap:18px;align-items:flex-start}body .home-side .portrait{flex:none}body .home-side .portrait{margin:0}}
+/* Homepage introduction: portrait with the contact details beside it, then the biography at full width. */
+body .home-side{display:flex;gap:32px;align-items:center;margin-bottom:24px}
+html[data-portrait="right"] .home-side{flex-direction:row-reverse;justify-content:space-between}
+body .home-side .portrait{flex:none;margin:0}
+body .profile-card{min-width:0}
+body .profile-card address{font-style:normal}
+body .home-intro .profile-card h1{font-size:30px!important;line-height:1.2;margin:0 0 8px}
+body .home-intro .profile-card .chinese-name{font-size:24px!important;margin-left:10px;white-space:nowrap}
+body .profile-card p{margin:0;line-height:1.2!important;text-align:start;text-wrap:balance;hyphens:manual;overflow-wrap:anywhere}
+/* Every detail line shares one size, weight and color; only the name is larger. */
+body .profile-card p,body .profile-card p a{color:var(--ink);font-weight:400}
+@media(max-width:700px){body .home-side{gap:18px;align-items:flex-start}body .home-intro .profile-card h1{font-size:26px!important}}
+@media(max-width:460px){body .home-intro .profile-card .chinese-name{display:block;margin-left:0}}
 
 body .profile-controls>a,body .profile-controls>span{font-weight:400}
 

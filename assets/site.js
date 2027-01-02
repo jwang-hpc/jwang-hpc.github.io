@@ -1,6 +1,6 @@
 document.documentElement.classList.add('js');
 // Sections that became pages: keep old in-page links working.
-const movedSections={index:{papers:'publications.html',teaching:'teaching.html'},lab:{people:'people.html'}};
+const movedSections={index:{news:'lab.html#news',papers:'publications.html',teaching:'teaching.html'},lab:{people:'people.html'}};
 const movedTo=movedSections[location.pathname.split('/').pop().replace('.html','')||'index']?.[location.hash.slice(1)];
 if(movedTo)location.replace(movedTo);
 const menu=document.querySelector('.menu-toggle'), nav=document.querySelector('#site-nav');

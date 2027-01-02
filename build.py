@@ -109,8 +109,8 @@ def intro(title,desc=''): return f'<div class="page-intro"><h1>{e(title)}</h1>'+
 bio=''.join('<p>'+e(p)+'</p>' for p in profile['bio'])
 bio=bio.replace('High-Performance Data Intensive (HPDi) Lab','<a class="bio-lab-link" href="lab.html">High-Performance Data Intensive (HPDi) Lab</a>')
 research='<ul class="research-list">'+''.join('<li>'+e(x)+'</li>' for x in profile['interests'])+'</ul>'
-profile_card=f'''<address class="profile-card"><p class="profile-title">{e(profile['role'])}</p><p>{e(profile['department'])}</p><p>{e(profile['university'])}</p><p class="profile-contact">{link(profile['email'],'mailto:'+profile['email'])}</p><p>{e(profile['office'])}</p><p>{link('Google Scholar',profile['scholar'])}</p></address>'''
-main_intro=f'''<section class="home-intro" id="about"><h1>{name_heading}</h1><div class="home-columns"><div class="home-side"><img class="portrait" src="assets/jinzhen-wang.jpg" alt="Jinzhen Wang" width="520" height="440">{profile_card}</div><div class="home-text"><div class="bio">{bio}</div>{research}<p class="recruiting-inline"><strong>Prospective students</strong> · Explore {link('HPDi Lab','lab.html')} for research opportunities.</p></div></div></section>'''
+profile_card=f'''<div class="profile-card"><h1>{name_heading}</h1><address><p>{e(profile['role'])}</p><p>{e(profile['department'])}</p><p>{e(profile['university'])}</p><p>{link(profile['email'],'mailto:'+profile['email'])}</p><p>{e(profile['office'])}</p><p>{link('Google Scholar',profile['scholar'])}</p></address></div>'''
+main_intro=f'''<section class="home-intro" id="about"><div class="home-side"><img class="portrait" src="assets/jinzhen-wang.jpg" alt="Jinzhen Wang" width="520" height="440">{profile_card}</div><div class="home-text"><div class="bio">{bio}</div>{research}<p class="recruiting-inline"><strong>Prospective students</strong> · Explore {link('HPDi Lab','lab.html')} for research opportunities.</p></div></section>'''
 
 author_legend=f'<p class="author-legend"><span class="student-author">Underlined</span> names are HPDi Lab students.</p>'
 pubbody=intro('Publications')+f'<div class="page-note">{author_legend}{link("Google Scholar →",profile["scholar"])}</div>'
@@ -123,7 +123,6 @@ teachbody=intro('Teaching')+course_content
 newsbody=intro('News')
 for y in sorted({n['date'][:4] for n in news},reverse=True): newsbody+=section(y,newslist([n for n in news if n['date'].startswith(y)]))
 news_section=section('News','<div class="news-scroll" role="region" aria-label="News updates" tabindex="0">'+newslist(news)+'</div>',anchor='news')
-home_sections=news_section
 fontbody=intro('Typography options','Compare the same academic content in six typeface options. Open a full-page preview to see each font in context.')
 fontbody+='<section id="chinese-fonts"><h2>Chinese name styles</h2><p>Compare 王金震 in 楷体、行楷、草书. These previews do not change the saved design.</p><div class="name-font-grid">'
 for key,label,description in [('kai','楷体','Regular script · LXGW WenKai'),('xingkai','行楷','Running script · Zhi Mang Xing'),('cursive','草书','Grass script · Liu Jian Mao Cao')]:
@@ -144,7 +143,7 @@ def sponsor_logo(sponsor,asset=None):
     return f'<a class="sponsor-logo-panel" href="{e(sponsor["url"])}"><img src="{prefix}{e(sponsor["logo"])}" alt="{e(sponsor["name"])} logo" width="240" height="96" loading="lazy"></a>'
 sponsor_cards=''.join(sponsor_logo(sponsor,asset=None) for sponsor in lab.get('sponsors',[]))
 labbody+=section('Sponsors','<p class="sponsor-thanks">'+e(lab['sponsor_thanks'])+'</p><div class="sponsor-grid">'+sponsor_cards+'</div>',anchor='sponsors')
-page('index.html','Home',main_intro+home_sections)
+page('index.html','Home',main_intro)
 page('news.html','News',newsbody)
 page('publications.html','Publications',pubbody)
 if show_projects:

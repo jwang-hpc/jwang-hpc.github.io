@@ -20,16 +20,16 @@ logo opens lab.html (mission, News, Selected Publications, Sponsors) and the tab
 content/site.json are Publications, Teaching, Team (people.html) and Jinzhen Wang
 (index.html). Selected papers are those marked "selected" in publications.json. Projects
 are hidden for now: set "show_projects" to true in content/site.json to bring back the
-tab and its pages. Tabs always open pages, never sections of a page. News appears on both
-the lab and the personal page. assets/site.js redirects the old in-page links (such as index.html#papers).
+tab and its pages. Tabs always open pages, never sections of a page. News appears on
+the lab home only, where it scrolls and is not folded. assets/site.js redirects the old in-page links (such as index.html#papers).
 
 Both introductions are justified with hyphenation, except on phones. A group photo beside the lab mission
 is set by "photo" in content/lab.json (a landscape file under assets/); leave it empty
 for full-width text, and never use stock or generated people.
 
-Preserve the single reading column. The homepage opens with the name, then
-the biography beside the portrait, with title, department, university, email, office
-and Scholar as plain text under the portrait (no CV link; the PDF stays in assets/cv/), then News, which scrolls and is not folded. Team members are
+Preserve the single reading column. The homepage opens with
+the portrait, with the name (the h1, at 30px), title, department, university, email, office and Scholar as plain text
+beside it (no CV link; the PDF stays in assets/cv/), then the biography at full width; it has no News. Team members are
 listed two per row, photo beside text. Do not put text in tinted or bordered boxes
 (chips, callouts, cards); use type, spacing and thin rules. Do not restore Education,
 Professional Service, redundant PI links or the removed tagline.
