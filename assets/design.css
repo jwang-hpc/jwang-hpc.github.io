@@ -225,6 +225,7 @@ body .authors .key,body .author-legend .key{font-weight:400}
 body .news-item time{color:var(--ink);font-weight:700}
 body .venue-full{font-style:normal}
 body .bio-lab-link{font-weight:400}
+body .lab-mission a[href="publications.html"]{font-weight:700}
 body .course h2{font-size:var(--d-body-size)!important;font-weight:700;margin:0 0 4px}
 body .cv-list p:first-child:not(:last-child){font-weight:700}
 body main .news-item a em,body main .news-item a:not(:has(em)) .key{text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1px;text-underline-offset:4px}
