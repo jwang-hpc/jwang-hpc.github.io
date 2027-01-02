@@ -34,15 +34,15 @@ for full-width text, and never use stock or generated people.
 
 Preserve the single reading column. The homepage opens with
 the portrait, with the name (the h1, at 30px), title, department, university, email, office and Scholar as plain text
-beside it (no CV link; the PDF stays in assets/cv/), then the biography at full width; it has no News. The Team page
+beside it (no CV link; the PDF stays in assets/cv/), then the biography at full width, then Experience, Education, Grants and Service
+from content/profile.json, taken from the owner's CV (no dollar amounts, phone, talks or student committees); it has no News and no list of research areas. The Team page
 (h1 visually hidden) opens with Principal Investigator, in the same format
 as the students and with the homepage's contact lines (profile_lines) but no Google Scholar or Chinese name, then PhD Students and Alumni, two per row, photo beside text. Each student
 lists, in order: name, term joined, representative work (publication ids in "representative",
 shown as tags such as [Cluster'26]), topic, then schools only, as
 "M.S. School" and "B.S. School"; empty fields are left out. Alumni use the same lines after
 their role in the lab. Topics are hidden for now by "show_student_topics" in content/site.json. The lab mark stands in for a missing photo. Personal details on both pages use the body line height (line_height in content/design.json). Do not put text in tinted or bordered boxes
-(chips, callouts, cards); use type, spacing and thin rules. Do not restore Education,
-Professional Service, redundant PI links or the removed tagline.
+(chips, callouts, cards); use type, spacing and thin rules. Do not restore redundant PI links or the removed tagline.
 
 The palette in content/design.json is black and white, with greys and a neutral dark
 mode; do not reintroduce green or gold. Links are marked by a thin underline. Only

@@ -24,33 +24,82 @@
   ],
   "education": [
     {
-      "degree": "Ph.D., Electrical Engineering",
-      "school": "New Jersey Institute of Technology",
+      "title": "Ph.D., Electrical Engineering",
+      "detail": "New Jersey Institute of Technology",
       "year": "2018–2023"
     },
     {
-      "degree": "M.S., Electrical Engineering",
-      "school": "New Jersey Institute of Technology",
+      "title": "M.S., Electrical Engineering",
+      "detail": "New Jersey Institute of Technology",
       "year": "2015–2017"
     },
     {
-      "degree": "B.S., Internet of Things",
-      "school": "Shandong University",
+      "title": "B.S., Internet of Things",
+      "detail": "Shandong University",
       "year": "2011–2015"
     }
   ],
   "service": [
     {
-      "heading": "Organization and panels",
-      "text": "NRDPISI workshop organizer, 2024–2025. NSF and DOE panelist, 2024."
+      "title": "Workshop organization",
+      "detail": "International Workshop on Near Real-time Data Processing for Interconnected Scientific Instruments (NRDPISI), 2024–2025"
     },
     {
-      "heading": "Conference reviewing",
-      "text": "ICDE, 2022–2025. SDM, 2024. CCGrid, 2024. ICPP poster track, 2024."
+      "title": "Panels",
+      "detail": "NSF, 2024; DOE, 2024"
     },
     {
-      "heading": "Journal reviewing",
-      "text": "Journal of Parallel and Distributed Computing, The Journal of Supercomputing, IEEE Internet of Things Journal, and IEEE Transactions on Smart Grid."
+      "title": "Conference reviewing",
+      "detail": "MLSys 2026, SCA/HPCAsia 2026, ICC 2026 (workshop), ICDE 2022–2025, SDM 2024, CCGrid 2024, ICPP 2024 (posters)"
+    },
+    {
+      "title": "Journal reviewing",
+      "detail": "Nature Machine Intelligence, IEEE Transactions on Mobile Computing, IEEE Transactions on Smart Grid, IEEE Internet of Things Journal, Journal of Parallel and Distributed Computing, The Journal of Supercomputing"
+    }
+  ],
+  "grants": [
+    {
+      "title": "CASCADE: Composable Assurance for AI-enabled Scientific Computing with Agentic Error Governance",
+      "detail": "Department of Energy, Genesis Mission · PI",
+      "year": "2026–2027",
+      "url": "https://inside.charlotte.edu/2026/07/22/unc-charlotte-projects-named-in-first-cohort-of-u-s-department-of-energy-genesis-mission/"
+    },
+    {
+      "title": "An LLM-Driven Framework for Agentic Lossy Compression of Scientific Data",
+      "detail": "NAIRR Pilot · PI",
+      "year": "2026–2027"
+    },
+    {
+      "title": "GPU Compute Resources for Graduate Parallel Computing Course",
+      "detail": "NAIRR Pilot Classroom · PI",
+      "year": "2026"
+    },
+    {
+      "title": "CRII: OAC: Intelligent Error Control for Multi-tier Progressive Data Management",
+      "detail": "National Science Foundation · PI",
+      "year": "2025–2027"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Assistant Professor",
+      "detail": "University of North Carolina at Charlotte",
+      "year": "2024–present"
+    },
+    {
+      "title": "Assistant Professor",
+      "detail": "Brooklyn College, City University of New York",
+      "year": "2023–2024"
+    },
+    {
+      "title": "Graduate Research Intern",
+      "detail": "Los Alamos National Laboratory",
+      "year": "2022–2023"
+    },
+    {
+      "title": "Summer Research Intern",
+      "detail": "Los Alamos National Laboratory",
+      "year": "2022"
     }
   ]
 }

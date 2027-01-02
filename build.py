@@ -108,8 +108,16 @@ def intro(title,desc=''): return f'<div class="page-intro"><h1>{e(title)}</h1>'+
 
 bio=''.join('<p>'+e(p)+'</p>' for p in profile['bio'])
 bio=bio.replace('High-Performance Data-Intensive (HPDi) Lab','<a class="bio-lab-link" href="lab.html">High-Performance Data-Intensive (HPDi) Lab</a>')
-research='<ul class="research-list">'+''.join('<li>'+e(x)+'</li>' for x in profile['interests'])+'</ul>'
-main_intro=f'''<section class="home-intro" id="about">{render_profile(profile,name_heading,'assets/')}<div class="home-text"><div class="bio">{bio}</div>{research}</div></section>'''
+main_intro=f'''<section class="home-intro" id="about">{render_profile(profile,name_heading,'assets/')}<div class="home-text"><div class="bio">{bio}</div></div></section>'''
+
+def cv_rows(items):
+    # Same row pattern as News: years (or the kind of service) on the left, text on the right.
+    rows=''
+    for x in items:
+        label,main,detail=(x['year'],link(x['title'],x['url']) if x.get('url') else e(x['title']),e(x['detail'])) if x.get('year') else (x['title'],e(x['detail']),'')
+        rows+=f'<li><span class="cv-label">{e(label)}</span><div><p>{main}</p>{f"<p>{detail}</p>" if detail else ""}</div></li>'
+    return f'<ul class="cv-list{"" if items[0].get("year") else " cv-wide"}">{rows}</ul>'
+cv_sections=''.join(section(title,cv_rows(profile[key]),anchor=key) for title,key in [('Experience','experience'),('Education','education'),('Grants','grants'),('Service','service')] if profile.get(key))
 
 author_legend=f'<p class="author-legend"><span class="student-author">Underlined</span> names are HPDi Lab students.</p>'
 pubbody=intro('Publications')+f'<div class="page-note">{author_legend}{link("Google Scholar →",profile["scholar"])}</div>'
@@ -143,7 +151,7 @@ def sponsor_logo(sponsor,asset=None):
     return f'<a class="sponsor-logo-panel" href="{e(sponsor["url"])}"><img src="{prefix}{e(sponsor["logo"])}" alt="{e(sponsor["name"])} logo" width="240" height="96" loading="lazy"></a>'
 sponsor_cards=''.join(sponsor_logo(sponsor,asset=None) for sponsor in lab.get('sponsors',[]))
 labbody+=section('Sponsors','<p class="sponsor-thanks">'+e(lab['sponsor_thanks'])+'</p><div class="sponsor-grid">'+sponsor_cards+'</div>',anchor='sponsors')
-page('index.html','Home',main_intro)
+page('index.html','Home',main_intro+cv_sections)
 page('news.html','News',newsbody)
 page('publications.html','Publications',pubbody)
 if show_projects:
