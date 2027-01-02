@@ -34,3 +34,7 @@ Desktop.ini
 
 # Local logs
 *.log
+
+# Original photos stay on the owner's computer: this repository is public.
+# Only the cropped web copies in assets/images/slides/ are published.
+/assets/images/originals/

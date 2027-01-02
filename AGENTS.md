@@ -15,21 +15,50 @@ alternatives, Editorial, Simple or Compact demos, snapshot exports, or legacy pa
 
 ## Design
 
-Preserve the single reading column, portrait/name/position group, Scholar and CV
-buttons, and email/office chips. Main page sections are About, News, Publications,
-and Teaching. News scrolls; it is not folded and is not repeated on Lab.
-The Lab page contains research, projects, students, and sponsors. Do not restore
-Education, Professional Service, redundant PI links or the removed tagline.
+The site is a set of separate pages sharing one header, modelled on a lab site: the
+logo opens lab.html (mission, News, Selected Publications, Sponsors) and the tabs in
+content/site.json are Publications, Teaching, Team (people.html) and Jinzhen Wang
+(index.html). The lab home has no visible
+heading (its h1 is visually hidden); it opens with the mission, then the prospective-student note.
+The Publications page lists every paper, including workshops and arXiv preprints without a published
+version. News carries only peer-reviewed conference and journal papers,
+not short papers. The owner chose not to list the Ph.D. thesis in Publications.
+Selected papers are the owner's picks, marked "selected" in publications.json, and may include a workshop paper. Projects
+are hidden for now: set "show_projects" to true in content/site.json to bring back the
+tab and its pages. Tabs always open pages, never sections of a page. The lab home
+shows the latest five news items ("home_news" in content/site.json) and links to news.html,
+which lists them all by year and is not a tab. assets/js/site.js redirects the old in-page links (such as index.html#papers).
 
-Use the Charlotte light palette and neutral charcoal dark palette in
-content/design.json. Keep text at least as large as News (16px). Typography
-matches the funding tracker: locally hosted Google Sans (weight 400) for h1–h4,
-and the system UI sans-serif stack for body and navigation. The Chinese
-name 王金震 uses 行楷 with its local subset; preserve font licenses. Other local
-fonts remain in use by the design settings and typography preview page.
-Header logos use the black/green HPDi variants in light mode and white in dark.
+Both introductions are justified with hyphenation, except on phones. Never use stock or generated people.
+
+Preserve the single reading column. The homepage opens with
+the portrait, with the name (the h1, at 30px), headline, then Email, Phone and Office lines as plain text (Scholar is hidden by "show_scholar" in profile.json)
+beside it (no CV link), then the biography at full width, then Experience, Education, Grants and Service
+from content/profile.json, taken from the owner's CV (no dollar amounts, talks or student committees); it has no News and no list of research areas. The Team page
+(h1 visually hidden) opens with Principal Investigator, in the same format
+as the students and with the homepage's contact lines (profile_lines) but no Google Scholar or Chinese name, then PhD Students and Alumni, two per row, photo beside text. Each student
+lists, in order: name, term joined, representative work (publication ids in "representative",
+shown as tags such as [Cluster'26]), topic, then schools only, as
+"M.S. School" and "B.S. School"; empty fields are left out. Alumni use the same lines after
+their role in the lab. Topics are hidden for now by "show_student_topics" in content/site.json. Courses on the Teaching page show a title and one line (code, school, every term); descriptions stay in the data, hidden by "show_course_descriptions". The lab mark stands in for a missing photo. Personal details on both pages use the body line height (line_height in content/design.json). Text styles each have one job: gray for secondary facts, bold for
+everything in color except authors, news dates, venue tags and entry names, italic for a title inside a sentence, underline for links, and the "key" color in
+content/design.json for venues, funders and lab members, not research terms in the introductions. Mark venues and funders in
+news with "keywords" in news.json; Only UNC Charlotte and its departments link to their official sites, in the green "school" color without an underline; the names and
+addresses are in content/institutions.json. Other schools, and every school on the Teaching page and in the homepage's CV sections, stay plain text. Lab members' names are colored from people.json in author lists only, not in news. Do not put text in tinted or bordered boxes
+(chips, callouts, cards); use type, spacing and thin rules. Do not restore redundant PI links or the removed tagline.
+
+The palette in content/design.json is black and white, with greys and a neutral dark
+mode; do not reintroduce a green or gold theme. Links are marked by a thin underline. Besides
+photos and sponsor logos, the only colors are the brick-red "key" and the green "school" links. Keep all text at least at body size. All text,
+headings and navigation use locally hosted Roboto, so every visitor sees the same face:
+18px regular (400) body text and navigation, Light (300) page and section headings, and
+bold (700) entry names. The Chinese
+name 王金震 uses 行楷 with its local subset; preserve font licenses.
+The header logo is black in light mode and white in dark.
+The footer reads "© <year> Jinzhen Wang"; the year comes from "updated" in profile.json.
+Every page uses assets/images/logos/hpdi-favicon.svg, black in light mode and near-white in dark.
 Sponsor logos retain proportions, with equal 240×96px boxes in three columns.
-Preserve mobile layouts, theme controls, keyboard access, and team/CV dialogs.
+Preserve mobile layouts, theme controls, keyboard access, and plain portraits on the Team page (no profile pop-ups).
 
 ## Workflow and Git
 
@@ -42,10 +71,17 @@ Git exit status. stamp-updated.yml stamps the update date on local-design pushes
 (a bot commit follows yours); it must never write main.
 
 Design settings live in content/design.json (validated by design.py, which also
-generates the design tokens). Styling changes go in assets/*.css.
+generates the design tokens). Styling changes go in assets/css/.
 
-The CV lives at assets/cv/jinzhen-wang.pdf, paper PDFs at assets/papers/<id>.pdf.
-Gallery photos go in assets/gallery/ as metadata-stripped JPEGs, at most 2000 px.
+assets/ has one folder per kind: css/, js/, fonts/, images/ (logos/, people/, slides/), cv/ and papers/.
+Keep the PDF addresses in cv/ and papers/ stable, because other sites may link to them. Original photos stay in
+assets/images/originals/ on the owner's computer: .gitignore covers it and the build skips it; never force-add them.
+The cropped slideshow pictures and the team portraits are published. The CV is in the repository but no page links to it. Paper PDFs go in assets/papers/<id>.pdf.
+The rotating pictures at the top of the lab home are listed in content/slides.json, in order, as
+{"image": "file.jpg", "alt": "What the picture shows"}; the files go in assets/images/slides/ (2000 x 1000 px,
+metadata-stripped JPEG). Other shapes are cropped to 2:1 around the center. An empty or missing list hides the slideshow.
+At the owner's request, photos (slideshow, portraits, Team) cannot be dragged, selected or saved from the
+right-click or long-press menu; assets/js/site.js and assets/css/design.css hold the rule. It only discourages saving.
 
 ## Citations and Google Scholar
 

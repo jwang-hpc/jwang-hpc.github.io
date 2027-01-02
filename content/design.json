@@ -1,12 +1,12 @@
 {
   "typography": {
-    "body_font": "system",
-    "heading_font": "google-sans",
-    "nav_font": "system",
-    "body_size": 16,
-    "heading_size": 44,
-    "section_size": 26,
-    "chinese_size": 28,
+    "body_font": "roboto",
+    "heading_font": "roboto",
+    "nav_font": "roboto",
+    "body_size": 18,
+    "heading_size": 48,
+    "section_size": 28,
+    "chinese_size": 30,
     "line_height": 1.6
   },
   "spacing": {
@@ -16,26 +16,29 @@
   },
   "layout": {
     "page_width": 1040,
-    "portrait_size": 168,
-    "portrait_position": "original",
-    "news_height": 320
+    "portrait_size": 200,
+    "portrait_position": "original"
   },
   "light": {
-    "accent": "#005035",
-    "gold": "#A49665",
+    "accent": "#111111",
+    "gold": "#111111",
     "paper": "#FFFFFF",
-    "ink": "#252B2A",
-    "muted": "#626D68",
-    "line": "#DCE2DE",
-    "accent-soft": "#EEF4F1"
+    "ink": "#1A1A1A",
+    "muted": "#5F5F5F",
+    "line": "#E2E2E2",
+    "accent-soft": "#F5F5F5",
+    "key": "#85161C",
+    "school": "#2E5E3E"
   },
   "dark": {
-    "accent": "#8FB9A0",
-    "gold": "#C3B387",
-    "paper": "#1B1B1B",
-    "ink": "#E8E4DC",
-    "muted": "#B2AEA6",
-    "line": "#3B3B3B",
-    "accent-soft": "#262626"
+    "accent": "#F2F2F2",
+    "gold": "#F2F2F2",
+    "paper": "#161616",
+    "ink": "#E6E6E6",
+    "muted": "#A8A8A8",
+    "line": "#363636",
+    "accent-soft": "#242424",
+    "key": "#FFB3AB",
+    "school": "#9CCBA5"
   }
 }

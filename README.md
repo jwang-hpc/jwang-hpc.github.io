@@ -8,7 +8,7 @@ to the `local-design` review branch.
 ## How changes reach the live site
 
 1. Edit `content/*.json` (profile, news, papers, teaching, projects, people,
-   lab, gallery, sponsors) or the design sources below.
+   lab, slides) or the design sources below.
 2. Check the build:
 
    ```bash
@@ -29,11 +29,10 @@ Never edit generated `dist/` files; the build deletes and regenerates them.
 
 - `content/*.json` — authoritative content. `content/design.json` holds design
   settings (fonts, sizes, spacing, layout, light/dark palettes), validated by `design.py`.
-- `build.py` and the renderer modules (`gallery.py`, `person_cards.py`,
-  `project_portfolio.py`, `news_format.py`, `publication_format.py`) generate the pages.
-- `assets/` — styles, scripts, self-hosted fonts (see `assets/fonts/README.md`),
-  images, CV (`assets/cv/jinzhen-wang.pdf`), paper PDFs (`assets/papers/<id>.pdf`)
-  and gallery photos (`assets/gallery/`).
+- `build.py` and the renderer modules (`person_cards.py`, `slideshow.py`,
+  `institutions.py`, `project_portfolio.py`, `news_format.py`, `publication_format.py`) generate the pages.
+- `assets/` — `css/`, `js/`, `fonts/` (self-hosted, see its README), `images/`
+  (`logos/`, `people/`, `slides/`), `cv/` and `papers/` (`<id>.pdf`).
 
 ## Papers and citations
 
@@ -57,6 +56,8 @@ workflow. It only runs on a schedule once it is on `main`.
   `local-design` is opened, assigned to `jwang-hpc` with a review request, so
   GitHub emails you. **Merge to approve, close to reject.** Check the ID and
   venue abbreviation before merging.
+- Each run first deletes `scholar/…` branches whose pull request is no longer open
+  (merged or closed), so they don't pile up.
 - Papers that could not be verified are listed (in the PR or in an issue) for
   manual entry. Add titles to `.github/scholar-ignore.txt` to stop proposing them.
 - Google Scholar blocks requests from GitHub's servers (HTTP 403). The script then
@@ -71,6 +72,6 @@ workflow. It only runs on a schedule once it is on `main`.
 
 ## Photos and PDFs
 
-Gallery photos should be JPEG, metadata-stripped and at most 2000 px on the
-longest side before committing. Paper PDFs and the CV are plain files in
-`assets/`; keep each under 10 MB.
+Original photos go in `assets/images/originals/`, which is never committed or published.
+Only cropped, metadata-stripped copies in `assets/images/slides/` are. The CV and paper
+PDFs are plain files in `assets/cv/` and `assets/papers/`; keep each under 10 MB.

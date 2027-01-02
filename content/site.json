@@ -1,47 +1,33 @@
 {
-  "font": "google-sans",
-  "student_authors": [
-    "Khondoker Mirazul Mumenin"
-  ],
+  "show_projects": false,
+  "home_news": 5,
+  "show_student_topics": false,
+  "show_course_descriptions": false,
   "navigation": [
     {
-      "label": "About",
-      "kind": "section",
-      "target": "about"
+      "label": "Projects",
+      "kind": "page",
+      "target": "projects.html"
     },
     {
-      "label": "News",
-      "kind": "section",
-      "target": "news"
-    },
-    {
-      "label": "Papers",
-      "kind": "section",
-      "target": "papers"
+      "label": "Publications",
+      "kind": "page",
+      "target": "publications.html"
     },
     {
       "label": "Teaching",
-      "kind": "section",
-      "target": "teaching"
-    },
-    {
-      "label": "HPDi Lab",
       "kind": "page",
-      "target": "lab.html"
-    }
-  ],
-  "extra_pages": [
-    {
-      "file": "demos.html",
-      "title": "Research demos",
-      "description": "Interactive research demonstrations and software examples will appear here.",
-      "items": []
+      "target": "teaching.html"
     },
     {
-      "file": "seminars.html",
-      "title": "Seminars",
-      "description": "Upcoming seminars and past talks will appear here.",
-      "items": []
+      "label": "Team",
+      "kind": "page",
+      "target": "people.html"
+    },
+    {
+      "label": "Jinzhen Wang",
+      "kind": "page",
+      "target": "index.html"
     }
   ]
 }

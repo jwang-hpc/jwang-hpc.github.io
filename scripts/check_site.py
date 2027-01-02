@@ -15,7 +15,6 @@ def read(name):
 
 pubs=read('publications'); seen=set()
 settings=read('site')
-if settings.get('font') not in ['google-sans','optima','source-sans','inter','plex','serif','palatino']: fail('Unknown default font preset')
 for item in settings.get('navigation',[]):
     if item.get('kind') not in ['section','page'] or not item.get('label') or not item.get('target'): fail(f'Invalid navigation item: {item}')
 for p in pubs:
@@ -27,6 +26,8 @@ for p in pubs:
 for n in read('news'):
     if not re.fullmatch(r'\d{4}-(0[1-9]|1[0-2])',n.get('date','')): fail(f'Invalid news date: {n}')
     if not n.get('text'): fail('Empty news entry')
+for slide in read('slides') if (ROOT/'content'/'slides.json').exists() else []:
+    if not slide.get('image') or not slide.get('alt','').strip(): fail(f'Slide needs an image and alt text: {slide}')
 
 class Page(HTMLParser):
     def __init__(self): super().__init__(); self.refs=[]; self.ids=set(); self.h1=0; self.lang=False; self.title=False
@@ -57,7 +58,7 @@ for path,parser in pages.items():
         if u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
             fail(f'{path.relative_to(ROOT)}: missing anchor {ref}')
 if not pages: fail('No built pages. Run python3 build.py first.')
-for css in (ROOT/'dist'/'assets').glob('*.css'):
+for css in (ROOT/'dist'/'assets'/'css').glob('*.css'):
     for ref in re.findall(r'url\([\'\"]?([^\)\'\"]+)',css.read_text()):
         if not urlparse(ref).scheme and not (css.parent/ref).exists(): fail(f'Missing CSS asset: {ref}')
 if errors:

@@ -1,0 +1,191 @@
+/* Shared, bounded design controls. Loaded after each layout's stylesheet. */
+:root{--measure:var(--d-page-width)}
+body{font-family:var(--d-body-font)!important;font-size:var(--d-body-size)!important;line-height:var(--d-line-height)!important}
+body .page-shell,body .header-inner,body .site-footer{max-width:var(--d-page-width)!important}
+body .lab-shell main{max-width:none}
+body .lab-mission,body main>p{max-width:none}
+body main p,body .bio p,body main li,body main time{line-height:var(--d-line-height)!important}
+body p{margin-bottom:var(--d-paragraph-gap)}
+body main p,body main li,body main time,body nav a,body .paper-links,body .paper-links a,body .citation summary,body .citation pre,body .copy-citation,body .paper-venue,body .role,body .theme-toggle,body .menu-toggle,body .site-footer,body .site-footer p,body .site-footer address{font-size:var(--d-body-size)!important}
+body .paper-venue{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+/* Safety net: an unusually long venue label wraps within ~10em instead of squeezing the paper column. */
+body .paper-venue{max-width:calc(var(--d-body-size)*10);white-space:normal;overflow-wrap:normal;word-break:normal}
+body .paper{grid-template-columns:minmax(calc(var(--d-body-size)*8),max-content) minmax(0,1fr)}
+body .news-item,body .news li{grid-template-columns:calc(var(--d-body-size)*5.6) minmax(0,1fr)}
+body main span,body main small,body main label,body main input,body main select,body main button,body main figcaption{font-size:var(--d-body-size)!important}
+body main h1,body .lab-hero h1{font-family:var(--d-heading-font)!important;font-size:var(--d-heading-size)!important}
+body main h2,body .section-heading h2{font-family:var(--d-heading-font)!important;font-size:var(--d-section-size)!important}
+body main h3,body main h4{font-family:var(--d-heading-font)!important;font-size:calc(var(--d-body-size)*1.1)!important}
+body .paper h3{font-size:var(--d-body-size)!important}
+body .chinese-name{font-size:var(--d-chinese-size)!important}
+body nav,body nav a{font-family:var(--d-nav-font)!important}
+body .section{margin-top:calc(var(--d-section-gap)*1.25)}
+
+body .paper{margin-bottom:var(--d-publication-gap)}
+
+body .portrait{width:var(--d-portrait-size);height:var(--d-portrait-size);object-fit:cover}
+
+@media(max-width:700px){body main h1,body .lab-hero h1{font-size:clamp(32px,6vw,var(--d-heading-size))!important}body .portrait{width:min(var(--d-portrait-size),120px);height:min(var(--d-portrait-size),120px)}html[data-portrait] .portrait{grid-column:1!important;grid-row:1!important}}
+@media(max-width:700px){body .paper,body .news-item,body .news li{grid-template-columns:1fr}}
+@media print{body .portrait{width:120px;height:120px}}
+
+/* Shared institutional header and plain-text profile links. */
+body .institution-logos{display:flex;align-items:center;gap:16px;flex:0 0 auto;max-width:100%;padding:0;background:transparent;border-radius:0}
+
+body .site-header .header-inner{justify-content:flex-end;flex-wrap:wrap;gap:12px 18px;padding-block:10px}
+body .site-header nav{justify-content:flex-end;justify-content:safe flex-end;flex-wrap:wrap;gap:12px 18px}
+
+@media(max-width:700px){body .institution-logos{gap:12px;padding:0}body .site-header #site-nav{order:4;width:100%}}
+
+body .site-header .menu-toggle,body .site-header .theme-toggle{margin-left:0;margin-inline-start:0}
+
+/* Institutional logos stay left; navigation and theme control stay right. */
+body .site-header .institution-logos{margin-inline-end:auto}
+body .site-footer .last-update{display:inline}
+
+/* Lab directory: photo beside plain text, two people per row; grouped under section headings. */
+body #people .people-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px;align-items:start}
+body #people .person-card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:start;padding:0;border:0;min-width:0}
+/* Personal details are single-spaced here and beside the homepage portrait. */
+body #people .person-wide{grid-column:1/-1}
+body #people .person-text h3{margin:0 0 2px;line-height:var(--d-line-height)!important}
+body #people .person p{margin:0;line-height:var(--d-line-height)!important;overflow-wrap:anywhere}
+body #people .person-line{color:var(--muted)}
+body #people .person-wide .person-line{color:var(--ink)}
+body #people .section:first-child{margin-top:0}
+body #people .person-portrait{position:relative;width:132px;height:132px}
+body #people .person-photo,body #people .person-photo-placeholder{display:block;width:132px;height:132px;object-fit:cover;border-radius:4px;background:var(--accent-soft)}
+body #people .person-photo-placeholder{display:flex;justify-content:center;align-items:center;color:var(--muted)}
+body .person-photo-placeholder .lab-mark{display:block;width:58%;color:var(--ink)}
+body .person-photo-placeholder svg{display:block;width:100%;height:auto}
+body #people .person-keywords{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;padding:0;margin:4px 0;color:var(--accent)}
+body #people .person-keywords li{font-size:var(--d-body-size)!important}
+@media(max-width:800px){body #people .people-grid{grid-template-columns:1fr}}
+@media(max-width:460px){body #people .person-card{grid-template-columns:96px minmax(0,1fr);gap:16px}body #people .person-card>.person-portrait,body #people .person-portrait .person-photo,body #people .person-portrait .person-photo-placeholder{width:96px;height:96px}}
+
+/* Black-and-white pages: links are marked by a thin underline, sections by one rule under the heading. */
+body main a,body main .citation summary,body main .portfolio-more{text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1px;text-underline-offset:4px}
+body main a:hover,body main .citation summary:hover,body main .portfolio-card:hover .portfolio-more{text-decoration-color:currentColor}
+body main a.portfolio-card,body main a.sponsor-logo-panel{text-decoration:none}
+:root{--link-line:color-mix(in srgb,var(--ink) 35%,transparent)}
+body main .news-item a:not(:hover){text-decoration:none}
+/* The visible gap from the header to the first content is the same on every page: the shell sets it, and
+   text pulls up by the blank space above its capitals so it lines up with a photo's top edge. */
+body .page-shell{padding-top:60px}
+body .page-intro h1,body #people .section:first-child .section-heading h2{margin-top:-.28em}
+body .lab-hero .lab-mission{margin-top:calc((.35 - var(--d-line-height)*.5)*1em)}
+body .page-intro{margin-bottom:24px}
+body .lab-hero h1,body .home-intro h1{margin-top:0}
+@media(max-width:700px){body .page-shell{padding-top:40px}body .site-header nav{justify-content:flex-start;gap:2px 20px}}
+body .page-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
+body .page-note .author-legend{margin:0}
+body .course{padding:0;border:0;margin-bottom:28px}
+body .portfolio-card h2{font-size:calc(var(--d-body-size)*1.2)!important;margin:0 0 4px}
+body .course p{margin:0 0 4px}
+
+/* Both introductions are justified; hyphenation keeps the word gaps even. Phone columns are too narrow for it. */
+@media(min-width:601px){body .bio p,body .lab-mission{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+body .lab-hero{max-width:none}
+body main .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body .lab-hero .recruiting-inline{margin:20px 0 0}
+body .lab-mission{margin:0}
+
+/* Homepage introduction: portrait with the contact details beside it, then the biography at full width. */
+body .home-side{display:flex;gap:32px;align-items:flex-start;margin-bottom:24px}
+html[data-portrait="right"] .home-side{flex-direction:row-reverse;justify-content:space-between}
+body .home-side .portrait{flex:none;margin:0}
+body .profile-card{min-width:0}
+body .profile-card address{font-style:normal}
+body .profile-card .profile-name{font-family:var(--d-heading-font);font-size:30px!important;font-weight:300;line-height:1.2;margin:0 0 8px}
+body .profile-card .chinese-name{font-size:24px!important;margin-left:10px;white-space:nowrap}
+body .profile-card p{margin:0;line-height:var(--d-line-height)!important;text-align:start;text-wrap:balance;hyphens:manual;overflow-wrap:anywhere}
+/* Every detail line shares one size, weight and color; only the name is larger. */
+body .profile-card p,body .profile-card p a{color:var(--ink);font-weight:400}
+@media(max-width:700px){body .home-side{gap:18px;align-items:flex-start}body .profile-card .profile-name{font-size:26px!important}}
+@media(max-width:460px){body .profile-card .chinese-name{display:block;margin-left:0}}
+
+body .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+body .portfolio-card{display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none}
+body .portfolio-card p{margin:0}
+body .portfolio-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+body .portfolio-more{margin-top:auto;color:var(--accent);font-size:var(--d-body-size)}
+html[data-theme="dark"] body .sponsor-logo-panel{background:#fff;border-radius:8px}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) body .sponsor-logo-panel{background:#fff;border-radius:8px}}
+@media(max-width:640px){body .portfolio-grid{grid-template-columns:1fr}}
+
+body .project-paper{padding:12px 0;border-bottom:1px solid var(--line)}
+body .project-paper h3{margin:0 0 4px;font-size:var(--d-body-size);line-height:1.5}
+body .project-paper .project-paper-meta{margin:0 0 4px;line-height:1.5}
+body .project-paper-venue{color:var(--muted)}
+body .project-paper>a{font-size:var(--d-body-size)}
+
+body .project-detail-section{margin-top:28px;margin-bottom:28px}
+body .project-detail-section+ .project-detail-section{margin-top:36px}
+body .project-detail-section>h2{margin-bottom:12px}
+/* The footer lines up with the page text, which has 30px side padding (22px on phones). */
+body .site-footer{width:calc(100% - 60px);max-width:calc(var(--d-page-width) - 60px)!important;margin:0 auto;padding-block:10px}
+@media(max-width:700px){body .site-footer{width:calc(100% - 44px)}}
+
+body .site-footer p,body .site-footer address{margin-block:0}
+
+body .hpdi-header-logo{display:block;line-height:0}
+body .hpdi-header-logo img{width:240px;max-width:100%;height:auto}
+body .hpdi-header-logo .hpdi-logo-dark{display:none}
+html[data-theme="dark"] body .hpdi-header-logo .hpdi-logo-light{display:none}
+html[data-theme="dark"] body .hpdi-header-logo .hpdi-logo-dark{display:block}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]) body .hpdi-header-logo .hpdi-logo-light{display:none}html:not([data-theme="light"]) body .hpdi-header-logo .hpdi-logo-dark{display:block}}
+@media(max-width:700px){body .hpdi-header-logo img{width:170px}}
+
+body .site-header nav a{padding-block:4px 3px;line-height:1.5}
+/* The line under a tab marks only the current page; hover darkens the text instead. */
+body .site-header nav a{transition:color .15s}
+body .site-header nav a:hover{color:var(--accent);text-decoration:none}
+
+/* Homepage sections from the CV. */
+body .cv-list{list-style:none;padding:0;margin:0}
+body .cv-list li{display:grid;grid-template-columns:calc(var(--d-body-size)*7.6) minmax(0,1fr);gap:0 9px;margin:0 0 var(--d-paragraph-gap)}
+body .cv-list p{margin:0}
+body .cv-list .cv-label,body .cv-list p+p{color:var(--muted)}
+@media(max-width:700px){body .cv-list li{grid-template-columns:1fr}}
+/* Smooth scrolling cancelled the jump to an in-page link such as lab.html#news on load. */
+html{scroll-behavior:auto}
+
+/* Text roles: each style has one job. Black is running text and gray is secondary facts.
+   Color: venue tags, venues and funders, lab members in author lists.
+   Green: UNC Charlotte and its departments, always a link to the official site.
+   Bold: everything in color except authors, the label of a news item or paper, and the name of an entry (paper, person,
+   course, position, grant). Authors are never bold.
+   Italic: a title inside a sentence. Underline: links only; the green links show it on hover. */
+body .key,body .paper-venue,body #people .person-line a[title]{color:var(--key);font-weight:700}
+body .authors .key,body .author-legend .key{font-weight:400}
+body .news-item time{color:var(--ink);font-weight:700}
+body .venue-full{font-style:normal}
+body .bio-lab-link{font-weight:400}
+body .lab-mission a[href="publications.html"]{font-weight:700}
+body .course h2{font-size:var(--d-body-size)!important;font-weight:700;margin:0 0 4px}
+body .cv-list p:first-child:not(:last-child){font-weight:700}
+body main .news-item a em,body main .news-item a:not(:has(em)) .key{text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1px;text-underline-offset:4px}
+body main a.school{color:var(--school);font-weight:700}
+body main a.school:not(:hover){text-decoration:none}
+body .profile-card .school,body #people .person-line .school{white-space:nowrap}
+
+/* Lab home slideshow: one fixed shape, so the page never moves when the picture changes. */
+body .slideshow{margin-bottom:28px}
+body .slide-frame{position:relative;aspect-ratio:2/1;overflow:hidden;border-radius:4px;touch-action:pan-y pinch-zoom}
+body .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+body .slide.is-current{opacity:1}
+body .slide-controls:not([hidden]){display:flex;justify-content:center;align-items:center;margin-top:8px}
+body .slide-controls button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;background:none;color:var(--muted);cursor:pointer}
+body .slide-controls button:hover,body .slide-dot[aria-current]{color:var(--ink)}
+body .slide-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+body .slide-dot::before{content:"";box-sizing:border-box;width:9px;height:9px;border:1px solid currentColor;border-radius:50%}
+body .slide-dot[aria-current]::before{background:currentColor}
+body .slide-toggle svg{width:18px;height:18px;fill:currentColor}
+body .slideshow .icon-play,body .slideshow.is-paused .icon-pause{display:none}
+body .slideshow.is-paused .icon-play{display:inline}
+@media(prefers-reduced-motion:reduce){body .slide{transition:none}}
+@media print{body .slide-controls:not([hidden]){display:none}}
+
+/* Photos are for viewing: no selecting, dragging or long-press save menu (site.js blocks the right-click menu). */
+body .slide-frame,body .portrait,body .person-portrait{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body .slide,body .portrait,body .person-photo{-webkit-user-drag:none}

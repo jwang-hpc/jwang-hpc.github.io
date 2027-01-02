@@ -1,5 +1,5 @@
 {
-  "mission": "HPDi Lab is led by Jinzhen Wang in the Department of Computer Science at the University of North Carolina at Charlotte. We study high-performance computing and scientific data management, developing efficient methods for data reduction, compression, and data access in parallel and distributed systems. Our research combines system design, performance modeling, and machine learning to manage large scientific datasets and guide compression decisions. Our mission is to reduce the cost of storing, moving, and processing scientific data while preserving the information needed for analysis and discovery.",
+  "mission": "The High-Performance Data-Intensive Lab is led by Jinzhen Wang in the Department of Computer Science at the University of North Carolina at Charlotte. We design methods and systems that make scientific data from simulations and instruments smaller and faster to use while preserving the information that science depends on. Our work spans lossy compression, progressive retrieval, and parallel I/O. Check out our work here.",
   "research": [
     {
       "title": "Data reduction & compression",
@@ -15,38 +15,6 @@
     }
   ],
   "recruiting": "We welcome inquiries from students interested in high-performance computing and scientific data management. ",
-  "navigation": [
-    {
-      "label": "Overview",
-      "kind": "local",
-      "target": "lab-overview"
-    },
-    {
-      "label": "Research",
-      "kind": "local",
-      "target": "research"
-    },
-    {
-      "label": "Projects",
-      "kind": "local",
-      "target": "projects"
-    },
-    {
-      "label": "People",
-      "kind": "local",
-      "target": "people"
-    },
-    {
-      "label": "Sponsors",
-      "kind": "local",
-      "target": "sponsors"
-    },
-    {
-      "label": "Personal page",
-      "kind": "page",
-      "target": "index.html"
-    }
-  ],
   "sponsors": [
     {
       "name": "National Science Foundation",
@@ -70,5 +38,9 @@
       "programs": []
     }
   ],
-  "sponsor_thanks": ""
+  "sponsor_thanks": "",
+  "mission_links": {
+    "Jinzhen Wang": "index.html",
+    "here": "publications.html"
+  }
 }
