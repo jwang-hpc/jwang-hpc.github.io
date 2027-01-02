@@ -1,5 +1,4 @@
 {
-  "font": "roboto",
   "show_projects": false,
   "home_news": 5,
   "show_student_topics": false,
@@ -29,20 +28,6 @@
       "label": "Jinzhen Wang",
       "kind": "page",
       "target": "index.html"
-    }
-  ],
-  "extra_pages": [
-    {
-      "file": "demos.html",
-      "title": "Research demos",
-      "description": "Interactive research demonstrations and software examples will appear here.",
-      "items": []
-    },
-    {
-      "file": "seminars.html",
-      "title": "Seminars",
-      "description": "Upcoming seminars and past talks will appear here.",
-      "items": []
     }
   ]
 }

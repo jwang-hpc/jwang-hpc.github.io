@@ -29,9 +29,7 @@ tab and its pages. Tabs always open pages, never sections of a page. The lab hom
 shows the latest five news items ("home_news" in content/site.json) and links to news.html,
 which lists them all by year and is not a tab. assets/js/site.js redirects the old in-page links (such as index.html#papers).
 
-Both introductions are justified with hyphenation, except on phones. A group photo beside the lab mission
-is set by "photo" in content/lab.json (a landscape file under assets/images/); leave it empty
-for full-width text, and never use stock or generated people.
+Both introductions are justified with hyphenation, except on phones. Never use stock or generated people.
 
 Preserve the single reading column. The homepage opens with
 the portrait, with the name (the h1, at 30px), headline, then Email, Phone and Office lines as plain text (Scholar is hidden by "show_scholar" in profile.json)
@@ -55,8 +53,7 @@ photos and sponsor logos, the only colors are the brick-red "key" and the green 
 headings and navigation use locally hosted Roboto, so every visitor sees the same face:
 18px regular (400) body text and navigation, Light (300) page and section headings, and
 bold (700) entry names. The Chinese
-name 王金震 uses 行楷 with its local subset; preserve font licenses. Other local
-fonts remain in use by the design settings and typography preview page.
+name 王金震 uses 行楷 with its local subset; preserve font licenses.
 The header logo is black in light mode and white in dark.
 The footer reads "© <year> Jinzhen Wang"; the year comes from "updated" in profile.json.
 Every page uses assets/images/logos/hpdi-favicon.svg, black in light mode and near-white in dark.

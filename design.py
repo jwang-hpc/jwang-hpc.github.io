@@ -7,13 +7,6 @@ LIGHT = dict(accent='#111111', gold='#111111', paper='#FFFFFF', ink='#1A1A1A', m
 DARK = dict(accent='#F2F2F2', gold='#F2F2F2', paper='#161616', ink='#E6E6E6', muted='#A8A8A8', line='#363636', key='#FFB3AB', school='#9CCBA5', **{'accent-soft': '#242424'})
 FONTS = {
     'roboto': "Roboto,Arial,sans-serif",
-    'optima': "Optima,Candara,'Source Sans 3',Arial,sans-serif",
-    'palatino': "'TeX Gyre Pagella',Palatino,'Palatino Linotype',serif",
-    'source-sans': "'Source Sans 3',Arial,sans-serif",
-    'inter': 'Inter,Arial,sans-serif',
-    'plex': "'IBM Plex Sans',Arial,sans-serif",
-    'source-serif': "'Source Serif 4',Georgia,serif",
-    'google-sans': "'Google Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif",
     'system': "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif",
 }
 
@@ -26,7 +19,7 @@ def control(key, label, default, minimum=None, maximum=None, step=1, choices=Non
     return result
 
 FONT_CHOICES = list(FONTS)
-FONT_LABELS = ['Roboto', 'Optima (system font)', 'TeX Gyre Pagella / Palatino', 'Source Sans 3', 'Inter', 'IBM Plex Sans', 'Source Serif 4', 'Google Sans (display)', 'System UI sans-serif']
+FONT_LABELS = ['Roboto', 'System UI sans-serif']
 GROUPS = [
     dict(key='typography', label='Typography', fields=[
         control('body_font', 'Body typeface', 'roboto', choices=FONT_CHOICES, labels=FONT_LABELS),

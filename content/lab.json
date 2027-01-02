@@ -1,7 +1,5 @@
 {
   "mission": "The High-Performance Data-Intensive Lab is led by Jinzhen Wang in the Department of Computer Science at the University of North Carolina at Charlotte. We design methods and systems that make scientific data from simulations and instruments smaller and faster to use while preserving the information that science depends on. Our work spans lossy compression, progressive retrieval, and parallel I/O. Check out our work here.",
-  "photo": "",
-  "photo_alt": "Members of HPDi Lab",
   "research": [
     {
       "title": "Data reduction & compression",

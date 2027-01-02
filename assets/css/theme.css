@@ -22,10 +22,7 @@
   .header-inner .theme-toggle { order: 0; margin-left: 10px; }
   .header-inner #site-nav { order: 1; }
 }
-@media (max-width: 640px) {
-  .header-row .theme-toggle { margin-left: auto; }
-  .header-row .nav { order: 1; }
-}
+
 @media print {
   .theme-toggle { display: none; }
   :root { --paper: #fff !important; --ink: #1a1a1a !important; --muted: #5f5f5f !important; --line: #e2e2e2 !important; --accent: #111111 !important; --gold: #111111 !important; --accent-soft: #f5f5f5 !important; color-scheme: light !important; }

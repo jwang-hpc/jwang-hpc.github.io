@@ -1,20 +1,16 @@
 /* Shared, bounded design controls. Loaded after each layout's stylesheet. */
-@font-face{font-family:'Source Sans 3';src:url('../fonts/sourcesans3.woff') format('woff');font-weight:200 900;font-display:swap}
-@font-face{font-family:Inter;src:url('../fonts/inter.woff') format('woff');font-weight:100 900;font-display:swap}
-@font-face{font-family:'IBM Plex Sans';src:url('../fonts/ibmplexsans.woff') format('woff');font-weight:100 700;font-display:swap}
-@font-face{font-family:'Source Serif 4';src:url('../fonts/sourceserif4.woff2') format('woff2');font-weight:200 900;font-display:swap}
 :root{--measure:var(--d-page-width)}
 body{font-family:var(--d-body-font)!important;font-size:var(--d-body-size)!important;line-height:var(--d-line-height)!important}
-body .wrap,body .page-shell,body .header-inner,body .site-footer{max-width:var(--d-page-width)!important}
+body .page-shell,body .header-inner,body .site-footer{max-width:var(--d-page-width)!important}
 body .lab-shell main{max-width:none}
-body .prose,body .lab-mission,body .lede,body main>p{max-width:none}
+body .lab-mission,body main>p{max-width:none}
 body main p,body .bio p,body main li,body main time{line-height:var(--d-line-height)!important}
 body p{margin-bottom:var(--d-paragraph-gap)}
-body main p,body main li,body main time,body nav a,body .paper-links,body .paper-links a,body .citation summary,body .citation pre,body .copy-citation,body .profile-button,body .contact-chip,body .contact-chips a,body .contact-chips span,body .resource-buttons a,body .venue,body .paper-venue,body .profile-links,body .contact,body .affiliation,body .role,body .identity span,body .theme-toggle,body .menu-toggle,body .site-footer,body .site-footer p,body .site-footer address{font-size:var(--d-body-size)!important}
-body .paper-venue,body .venue{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+body main p,body main li,body main time,body nav a,body .paper-links,body .paper-links a,body .citation summary,body .citation pre,body .copy-citation,body .paper-venue,body .role,body .theme-toggle,body .menu-toggle,body .site-footer,body .site-footer p,body .site-footer address{font-size:var(--d-body-size)!important}
+body .paper-venue{white-space:nowrap;overflow-wrap:normal;word-break:normal}
 /* Safety net: an unusually long venue label wraps within ~10em instead of squeezing the paper column. */
-body .paper-venue,body .venue{max-width:calc(var(--d-body-size)*10);white-space:normal;overflow-wrap:normal;word-break:normal}
-body .paper,body .pub{grid-template-columns:minmax(calc(var(--d-body-size)*8),max-content) minmax(0,1fr)}
+body .paper-venue{max-width:calc(var(--d-body-size)*10);white-space:normal;overflow-wrap:normal;word-break:normal}
+body .paper{grid-template-columns:minmax(calc(var(--d-body-size)*8),max-content) minmax(0,1fr)}
 body .news-item,body .news li{grid-template-columns:calc(var(--d-body-size)*5.6) minmax(0,1fr)}
 body main span,body main small,body main label,body main input,body main select,body main button,body main figcaption{font-size:var(--d-body-size)!important}
 body main h1,body .lab-hero h1{font-family:var(--d-heading-font)!important;font-size:var(--d-heading-size)!important}
@@ -22,39 +18,24 @@ body main h2,body .section-heading h2{font-family:var(--d-heading-font)!importan
 body main h3,body main h4{font-family:var(--d-heading-font)!important;font-size:calc(var(--d-body-size)*1.1)!important}
 body .paper h3{font-size:var(--d-body-size)!important}
 body .chinese-name{font-size:var(--d-chinese-size)!important}
-body nav,body nav a,body .identity,body .brand,body .profile-button,body .resource-buttons{font-family:var(--d-nav-font)!important}
+body nav,body nav a{font-family:var(--d-nav-font)!important}
 body .section{margin-top:calc(var(--d-section-gap)*1.25)}
-body main.wrap>section+section{margin-top:var(--d-section-gap)}
-body main.wrap>section>h2{margin-top:0}
+
 body .paper{margin-bottom:var(--d-publication-gap)}
-body .pub{padding-block:calc(var(--d-publication-gap)/2)}
+
 body .portrait{width:var(--d-portrait-size);height:var(--d-portrait-size);object-fit:cover}
-body .intro{grid-template-columns:var(--d-portrait-size) minmax(0,1fr)}
-body .intro-columns{grid-template-columns:minmax(0,1fr) var(--d-portrait-size)}
-html[data-portrait="left"] .intro-columns{grid-template-columns:var(--d-portrait-size) minmax(0,1fr)}
-html[data-portrait="left"] .intro-columns>.portrait{grid-column:1;grid-row:1}
-html[data-portrait="left"] .intro-columns>div{grid-column:2;grid-row:1}
-html[data-portrait="right"] .intro{grid-template-columns:minmax(0,1fr) var(--d-portrait-size)}
-html[data-portrait="right"] .intro>.portrait{grid-column:2;grid-row:1}
-html[data-portrait="right"] .intro>div{grid-column:1;grid-row:1}
-@media(max-width:700px){body main h1,body .lab-hero h1{font-size:clamp(32px,6vw,var(--d-heading-size))!important}body .portrait{width:min(var(--d-portrait-size),120px);height:min(var(--d-portrait-size),120px)}body .intro,body .intro-columns,html[data-portrait] .intro,html[data-portrait] .intro-columns{grid-template-columns:1fr}html[data-portrait] .portrait{grid-column:1!important;grid-row:1!important}html[data-portrait] .intro>div,html[data-portrait] .intro-columns>div{grid-column:1;grid-row:2}}
-@media(max-width:700px){body .paper,body .pub,body .news-item,body .news li{grid-template-columns:1fr}}
+
+@media(max-width:700px){body main h1,body .lab-hero h1{font-size:clamp(32px,6vw,var(--d-heading-size))!important}body .portrait{width:min(var(--d-portrait-size),120px);height:min(var(--d-portrait-size),120px)}html[data-portrait] .portrait{grid-column:1!important;grid-row:1!important}}
+@media(max-width:700px){body .paper,body .news-item,body .news li{grid-template-columns:1fr}}
 @media print{body .portrait{width:120px;height:120px}}
 
 /* Shared institutional header and plain-text profile links. */
 body .institution-logos{display:flex;align-items:center;gap:16px;flex:0 0 auto;max-width:100%;padding:0;background:transparent;border-radius:0}
-body .institution-logo{display:flex;align-items:center;flex:0 0 auto;text-decoration:none}
-body .institution-logo img{display:block;object-fit:contain;width:auto;height:auto;max-width:100%}
-body .university-logo img{width:128px}
-body .college-logo img{width:160px}
-body .site-header .header-inner,body .site-header .header-row{justify-content:flex-end;flex-wrap:wrap;gap:12px 18px;padding-block:10px}
+
+body .site-header .header-inner{justify-content:flex-end;flex-wrap:wrap;gap:12px 18px;padding-block:10px}
 body .site-header nav{justify-content:flex-end;justify-content:safe flex-end;flex-wrap:wrap;gap:12px 18px}
-body .intro-text,body .intro-columns>div{min-width:0}
-body .profile-controls{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;min-width:0;max-width:100%;margin:6px 0 10px}
-body .profile-controls:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-body .profile-controls>a,body .profile-controls>span{display:inline-flex;align-items:center;flex:0 0 auto;white-space:nowrap;overflow-wrap:normal;font-family:var(--d-nav-font);font-size:var(--d-body-size)!important;line-height:1.5;min-height:32px;color:var(--muted)}
-body .profile-controls>a{color:var(--accent)}
-@media(max-width:700px){body .institution-logos{gap:12px;padding:0}body .university-logo img{width:112px}body .college-logo img{width:144px}body .site-header #site-nav{order:4;width:100%}body .site-header .nav{order:4;width:100%;overflow-x:auto;flex-wrap:nowrap}}
+
+@media(max-width:700px){body .institution-logos{gap:12px;padding:0}body .site-header #site-nav{order:4;width:100%}}
 
 body .site-header .menu-toggle,body .site-header .theme-toggle{margin-left:0;margin-inline-start:0}
 
@@ -85,7 +66,7 @@ body #people .person-keywords li{font-size:var(--d-body-size)!important}
 /* Black-and-white pages: links are marked by a thin underline, sections by one rule under the heading. */
 body main a,body main .citation summary,body main .portfolio-more{text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1px;text-underline-offset:4px}
 body main a:hover,body main .citation summary:hover,body main .portfolio-card:hover .portfolio-more{text-decoration-color:currentColor}
-body main a.portfolio-card,body main a.sponsor-logo-panel,body main a.gallery-open{text-decoration:none}
+body main a.portfolio-card,body main a.sponsor-logo-panel{text-decoration:none}
 :root{--link-line:color-mix(in srgb,var(--ink) 35%,transparent)}
 body main .news-item a:not(:hover){text-decoration:none}
 /* The visible gap from the header to the first content is the same on every page: the shell sets it, and
@@ -108,9 +89,6 @@ body .lab-hero{max-width:none}
 body main .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 body .lab-hero .recruiting-inline{margin:20px 0 0}
 body .lab-mission{margin:0}
-body .lab-hero.has-photo .lab-intro{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
-body .lab-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin-top:6px}
-@media(max-width:800px){body .lab-hero.has-photo .lab-intro{grid-template-columns:1fr;gap:20px}}
 
 /* Homepage introduction: portrait with the contact details beside it, then the biography at full width. */
 body .home-side{display:flex;gap:32px;align-items:flex-start;margin-bottom:24px}
@@ -125,9 +103,6 @@ body .profile-card p{margin:0;line-height:var(--d-line-height)!important;text-al
 body .profile-card p,body .profile-card p a{color:var(--ink);font-weight:400}
 @media(max-width:700px){body .home-side{gap:18px;align-items:flex-start}body .profile-card .profile-name{font-size:26px!important}}
 @media(max-width:460px){body .profile-card .chinese-name{display:block;margin-left:0}}
-
-body .profile-controls>a,body .profile-controls>span{font-weight:400}
-
 
 body .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 body .portfolio-card{display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none}
@@ -150,7 +125,7 @@ body .project-detail-section>h2{margin-bottom:12px}
 /* The footer lines up with the page text, which has 30px side padding (22px on phones). */
 body .site-footer{width:calc(100% - 60px);max-width:calc(var(--d-page-width) - 60px)!important;margin:0 auto;padding-block:10px}
 @media(max-width:700px){body .site-footer{width:calc(100% - 44px)}}
-body .site-footer .footer-row{padding-block:0}
+
 body .site-footer p,body .site-footer address{margin-block:0}
 
 body .hpdi-header-logo{display:block;line-height:0}
@@ -166,28 +141,6 @@ body .site-header nav a{padding-block:4px 3px;line-height:1.5}
 body .site-header nav a{transition:color .15s}
 body .site-header nav a:hover{color:var(--accent);text-decoration:none}
 
-body .cv-dialog{position:fixed;inset:0;margin:auto;width:min(960px,calc(100% - 24px));height:90vh;max-height:90vh;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
-body .cv-dialog[open]{display:flex;flex-direction:column}
-body .cv-dialog::backdrop{background:#0009}
-body .cv-dialog-header{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;gap:16px}
-body .cv-dialog-header h2{margin:0;font-size:var(--d-body-size)}
-body .cv-dialog-header button{background:transparent;border:0;color:var(--ink);font-size:28px;cursor:pointer;width:40px;height:40px}
-body .cv-dialog iframe{width:100%;flex:1;border:0;min-height:0;background:#fff}
-
-/* Lab page: hide project collaborators and context lines (formerly assistant-design.css). */
-.project .collaborators,
-.portfolio-card .collaborators,
-.project-card .collaborators,
-[class*="project"] .collaborators{
-  display:none !important;
-}
-.portfolio-card .portfolio-context,
-.project .project-subtitle,
-.project .project-context,
-.project-card .project-context,
-[class*="project"] .project-context{
-  display:none !important;
-}
 /* Homepage sections from the CV. */
 body .cv-list{list-style:none;padding:0;margin:0}
 body .cv-list li{display:grid;grid-template-columns:calc(var(--d-body-size)*7.6) minmax(0,1fr);gap:0 9px;margin:0 0 var(--d-paragraph-gap)}

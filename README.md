@@ -8,7 +8,7 @@ to the `local-design` review branch.
 ## How changes reach the live site
 
 1. Edit `content/*.json` (profile, news, papers, teaching, projects, people,
-   lab, gallery, sponsors) or the design sources below.
+   lab, slides) or the design sources below.
 2. Check the build:
 
    ```bash
@@ -29,8 +29,8 @@ Never edit generated `dist/` files; the build deletes and regenerates them.
 
 - `content/*.json` — authoritative content. `content/design.json` holds design
   settings (fonts, sizes, spacing, layout, light/dark palettes), validated by `design.py`.
-- `build.py` and the renderer modules (`gallery.py`, `person_cards.py`,
-  `project_portfolio.py`, `news_format.py`, `publication_format.py`) generate the pages.
+- `build.py` and the renderer modules (`person_cards.py`, `slideshow.py`,
+  `institutions.py`, `project_portfolio.py`, `news_format.py`, `publication_format.py`) generate the pages.
 - `assets/` — `css/`, `js/`, `fonts/` (self-hosted, see its README), `images/`
   (`logos/`, `people/`, `slides/`), `cv/` and `papers/` (`<id>.pdf`).
 
