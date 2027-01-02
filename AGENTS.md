@@ -32,7 +32,7 @@ which lists them all by year and is not a tab. assets/js/site.js redirects the o
 Both introductions are justified with hyphenation, except on phones. Never use stock or generated people.
 
 Preserve the single reading column. The homepage opens with
-the portrait, with the name (the h1, at 30px), headline, then Email, Phone and Office lines as plain text (Scholar is hidden by "show_scholar" in profile.json)
+the portrait, with the name (the h1, at 27px), headline, then Email, Phone and Office lines as plain text (Scholar is hidden by "show_scholar" in profile.json)
 beside it (no CV link), then the biography at full width, then Experience, Education, Grants and Service
 from content/profile.json, taken from the owner's CV (no dollar amounts, talks or student committees); it has no News and no list of research areas. The Team page
 (h1 visually hidden) opens with Principal Investigator, in the same format
@@ -51,13 +51,13 @@ The palette in content/design.json is black and white, with greys and a neutral 
 mode; do not reintroduce a green or gold theme. Links are marked by a thin underline. Besides
 photos and sponsor logos, the only colors are the brick-red "key" and the green "school" links. Keep all text at least at body size. All text,
 headings and navigation use locally hosted Roboto, so every visitor sees the same face:
-18px regular (400) body text and navigation, Light (300) page and section headings, and
+16px regular (400) body text and navigation, Light (300) page and section headings, and
 bold (700) entry names. The Chinese
 name 王金震 uses 行楷 with its local subset; preserve font licenses.
 The header logo is black in light mode and white in dark.
 The footer reads "© <year> Jinzhen Wang"; the year comes from "updated" in profile.json.
 Every page uses assets/images/logos/hpdi-favicon.svg, black in light mode and near-white in dark.
-Sponsor logos retain proportions, with equal 240×96px boxes in three columns.
+Sponsor logos retain proportions, with equal 216×86px boxes in three columns.
 Preserve mobile layouts, theme controls, keyboard access, and plain portraits on the Team page (no profile pop-ups).
 
 ## Workflow and Git

@@ -5,9 +5,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px;
-  width: 40px;
-  height: 40px;
+  padding: 8px;
+  width: 36px;
+  height: 36px;
   background: var(--paper);
   color: var(--accent);
   font: inherit;
@@ -29,5 +29,5 @@
 }
 
 /* Sun offers light mode; moon offers dark mode. Labels stay accessible. */
-.theme-icon{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme-icon{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 html:not([data-theme="dark"]) .theme-sun,html[data-theme="dark"] .theme-moon{display:none}
