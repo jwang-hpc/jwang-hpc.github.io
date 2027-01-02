@@ -21,9 +21,9 @@ content/site.json are Publications, Teaching, Team (people.html) and Jinzhen Wan
 (index.html). The lab home has no visible
 heading (its h1 is visually hidden); it opens with the mission, then the prospective-student note.
 The Publications page lists every paper, including workshops and arXiv preprints without a published
-version. News and Selected Publications carry only peer-reviewed conference and journal papers,
+version. News carries only peer-reviewed conference and journal papers,
 not short papers. The owner chose not to list the Ph.D. thesis in Publications.
-Selected papers are those marked "selected" in publications.json. Projects
+Selected papers are the owner's picks, marked "selected" in publications.json, and may include a workshop paper. Projects
 are hidden for now: set "show_projects" to true in content/site.json to bring back the
 tab and its pages. Tabs always open pages, never sections of a page. The lab home
 shows the latest five news items ("home_news" in content/site.json) and links to news.html,

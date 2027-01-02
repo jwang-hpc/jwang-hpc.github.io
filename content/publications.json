@@ -84,7 +84,7 @@
     "authors": "Adelina Zheng, Dong Dai, Sheng Di, Franck Cappello, Jinzhen Wang",
     "venue": "International Parallel Data Systems Workshop",
     "short": "PDSW",
-    "selected": false,
+    "selected": true,
     "links": [
       {
         "label": "Program",
@@ -188,7 +188,7 @@
     "authors": "Zhenbo Qiao, Qirui Tian, Zhenlu Qin, Jinzhen Wang, Qing Liu, Norbert Podhorszki, Scott Klasky, Hongjian Zhu",
     "venue": "International Conference for High Performance Computing, Networking, Storage and Analysis",
     "short": "SC",
-    "selected": false,
+    "selected": true,
     "links": [
       {
         "label": "DOI",
@@ -308,7 +308,7 @@
     "authors": "Jinzhen Wang, Qi Chen, Tong Liu, Qing Liu, Xubin He",
     "venue": "IEEE Transactions on Computers",
     "short": "IEEE TC",
-    "selected": true,
+    "selected": false,
     "links": [
       {
         "label": "DOI",
