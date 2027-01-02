@@ -222,7 +222,7 @@ html{scroll-behavior:auto}
    Italic: a title inside a sentence. Underline: links only; the green links show it on hover. */
 body .key,body .paper-venue,body #people .person-line a[title]{color:var(--key);font-weight:700}
 body .authors .key,body .author-legend .key{font-weight:400}
-body .news-item time{font-weight:700}
+body .news-item time{color:var(--ink);font-weight:700}
 body .venue-full{font-style:normal}
 body .bio-lab-link{font-weight:400}
 body .course h2{font-size:var(--d-body-size)!important;font-weight:700;margin:0 0 4px}
