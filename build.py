@@ -66,7 +66,7 @@ def page(filename,title,body,design='classic',description=None,lab_page=False):
     s=head(document_title,description or 'Academic website of Jinzhen Wang at UNC Charlotte. Research, publications, news, and teaching.',design,asset)
     if filename == 'gallery.html': s=s.replace('</head>', '<link rel="stylesheet" href="assets/gallery.css"><script src="assets/gallery.js" defer></script></head>')
     if filename=='fonts.html': s=s.replace(f'<link rel="stylesheet" href="{asset}design.css">','')
-    if filename!='fonts.html': body=link_institutions(body,load('institutions'))
+    if filename not in ('fonts.html','teaching.html'): body=link_institutions(body,load('institutions'))
     shell='page-shell lab-shell' if lab_page else 'page-shell single-column'
     side=''
     if lab_page:
