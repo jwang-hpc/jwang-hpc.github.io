@@ -19,7 +19,7 @@ body .news-item,body .news li{grid-template-columns:calc(var(--d-body-size)*5.6)
 body main span,body main small,body main label,body main input,body main select,body main button,body main figcaption{font-size:var(--d-body-size)!important}
 body main h1,body .lab-hero h1{font-family:var(--d-heading-font)!important;font-size:var(--d-heading-size)!important}
 body main h2,body .section-heading h2{font-family:var(--d-heading-font)!important;font-size:var(--d-section-size)!important}
-body main h3,body main h4{font-family:var(--d-heading-font)!important;font-size:max(var(--d-body-size),18px)!important}
+body main h3,body main h4{font-family:var(--d-heading-font)!important;font-size:calc(var(--d-body-size)*1.1)!important}
 body .paper h3{font-size:var(--d-body-size)!important}
 body .chinese-name{font-size:var(--d-chinese-size)!important}
 body nav,body nav a,body .identity,body .brand,body .profile-button,body .resource-buttons{font-family:var(--d-nav-font)!important}
@@ -95,19 +95,30 @@ body .page-intro h1,body .lab-hero h1,body .home-intro h1{margin-top:0}
 body .page-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
 body .page-note .author-legend{margin:0}
 body .course{padding:0;border:0;margin-bottom:28px}
-body .course h2,body .portfolio-card h2{font-size:20px!important;margin:0 0 4px}
+body .course h2,body .portfolio-card h2{font-size:calc(var(--d-body-size)*1.2)!important;margin:0 0 4px}
 body .course p{margin:0 0 4px}
 
+/* Both introductions are justified; hyphenation keeps the word gaps even. Phone columns are too narrow for it. */
+@media(min-width:601px){body .bio p,body .lab-mission{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
+body .lab-hero{max-width:none}
+body .lab-mission{margin:0}
+body .lab-hero.has-photo .lab-intro{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+body .lab-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin-top:6px}
+@media(max-width:800px){body .lab-hero.has-photo .lab-intro{grid-template-columns:1fr;gap:20px}}
+
 /* Homepage introduction: text beside the portrait, with the links under it. */
-body .home-columns{display:grid;grid-template-columns:minmax(0,1fr) var(--d-portrait-size);gap:40px;align-items:start}
+body .home-columns{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:40px;align-items:start}
 body .home-side{grid-column:2;grid-row:1}
 body .home-text{grid-column:1;grid-row:1;min-width:0}
-html[data-portrait="left"] .home-columns{grid-template-columns:var(--d-portrait-size) minmax(0,1fr)}
+html[data-portrait="left"] .home-columns{grid-template-columns:250px minmax(0,1fr)}
 html[data-portrait="left"] .home-side{grid-column:1}
 html[data-portrait="left"] .home-text{grid-column:2}
 body .home-side .portrait{margin:0 0 12px}
-body .home-side .profile-controls{flex-direction:column;align-items:flex-start;margin:0}
-@media(max-width:700px){body .home-columns,html[data-portrait] .home-columns{grid-template-columns:1fr;gap:20px}html[data-portrait] .home-side,html[data-portrait] .home-text,body .home-side,body .home-text{grid-column:1;grid-row:auto}body .home-side{display:flex;gap:18px;align-items:center}body .home-side .portrait{margin:0}}
+body .profile-card{font-style:normal;min-width:0}
+body .profile-card p{text-wrap:balance;margin:0 0 4px;line-height:1.4;color:var(--muted);text-align:start;hyphens:manual;overflow-wrap:anywhere}
+body .profile-card .profile-title{color:var(--ink);font-weight:700}
+body .profile-card .profile-contact{margin-top:14px}
+@media(max-width:700px){body .home-columns,html[data-portrait] .home-columns{grid-template-columns:1fr;gap:20px}html[data-portrait] .home-side,html[data-portrait] .home-text,body .home-side,body .home-text{grid-column:1;grid-row:auto}body .home-side{display:flex;gap:18px;align-items:flex-start}body .home-side .portrait{flex:none}body .home-side .portrait{margin:0}}
 
 body .profile-controls>a,body .profile-controls>span{font-weight:400}
 
@@ -144,7 +155,9 @@ body .project-paper>a{font-size:var(--d-body-size)}
 body .project-detail-section{margin-top:28px;margin-bottom:28px}
 body .project-detail-section+ .project-detail-section{margin-top:36px}
 body .project-detail-section>h2{margin-bottom:12px}
-body .site-footer{margin-block:0;padding-block:10px}
+/* The footer lines up with the page text, which has 30px side padding (22px on phones). */
+body .site-footer{width:calc(100% - 60px);max-width:calc(var(--d-page-width) - 60px)!important;margin:0 auto;padding-block:10px}
+@media(max-width:700px){body .site-footer{width:calc(100% - 44px)}}
 body .site-footer .footer-row{padding-block:0}
 body .site-footer p,body .site-footer address{margin-block:0}
 
@@ -157,6 +170,9 @@ html[data-theme="dark"] body .hpdi-header-logo .hpdi-logo-dark{display:block}
 @media(max-width:700px){body .hpdi-header-logo img{width:170px}}
 
 body .site-header nav a{padding-block:4px 3px;line-height:1.5}
+/* The line under a tab marks only the current page; hover darkens the text instead. */
+body .site-header nav a{transition:color .15s}
+body .site-header nav a:hover{color:var(--accent);text-decoration:none}
 
 body .cv-dialog{position:fixed;inset:0;margin:auto;width:min(960px,calc(100% - 24px));height:90vh;max-height:90vh;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
 body .cv-dialog[open]{display:flex;flex-direction:column}

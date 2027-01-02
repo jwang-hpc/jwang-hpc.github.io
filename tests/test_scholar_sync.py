@@ -119,12 +119,12 @@ class ScholarSyncTests(unittest.TestCase):
             self.assertIn('not a paper', S.crossref_match(row)[1])
 
 class DesignTokenTests(unittest.TestCase):
-    def test_current_design_is_valid_and_uses_google_sans_headings(self):
+    def test_current_design_is_valid_and_uses_palatino(self):
         design = json.loads((ROOT / 'content/design.json').read_text())
         self.assertEqual(validate_design(design), [])
         css = token_css(design)
-        self.assertIn('--d-heading-font:\'Google Sans\'', css)
-        self.assertIn('--d-body-font:-apple-system', css)
+        self.assertIn('--d-heading-font:\'TeX Gyre Pagella\'', css)
+        self.assertIn('--d-body-font:\'TeX Gyre Pagella\'', css)
 
 
 if __name__ == '__main__':

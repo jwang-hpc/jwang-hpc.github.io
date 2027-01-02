@@ -1,13 +1,13 @@
 document.documentElement.classList.add('js');
 // Sections that became pages: keep old in-page links working.
-const movedSections={index:{papers:'publications.html',teaching:'teaching.html'},lab:{projects:'projects.html',people:'people.html'}};
+const movedSections={index:{papers:'publications.html',teaching:'teaching.html'},lab:{people:'people.html'}};
 const movedTo=movedSections[location.pathname.split('/').pop().replace('.html','')||'index']?.[location.hash.slice(1)];
 if(movedTo)location.replace(movedTo);
 const menu=document.querySelector('.menu-toggle'), nav=document.querySelector('#site-nav');
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open);});
 nav?.addEventListener('click',event=>{if(event.target.closest('a')&&window.matchMedia('(max-width:700px)').matches){menu.setAttribute('aria-expanded','false');nav.classList.remove('is-open');}});
 const fontDescriptions={
- 'google-sans':'Google Sans headings with system sans-serif body text: current design, matching the funding tracker.',
+ 'google-sans':'Google Sans headings with system sans-serif body text: previous design.',
  optima:'Optima: previous design for body and headings. Uses installed Optima, with Candara and Source Sans 3 as fallbacks.',
  'source-sans':'Source Sans 3: warm, readable, understated sans-serif alternative.',
  inter:'Inter: crisp and modern, with a clean sans-serif hierarchy.',

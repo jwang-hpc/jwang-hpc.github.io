@@ -4,8 +4,10 @@ from news_format import render_news_text
 from gallery import render_gallery
 from person_cards import render_people
 from project_portfolio import project_cards, project_detail
+import hashlib
 import json
 import html
+import re
 import shutil
 from pathlib import Path
 from datetime import datetime
@@ -22,27 +24,32 @@ def e(value): return html.escape(str(value), quote=True)
 profile=load('profile'); news=sorted(load('news'),key=lambda x:x['date'],reverse=True)
 settings=load('site')
 brand=load('brand')
+show_projects=settings.get('show_projects',True)
 design_settings=load('design')
 design_errors=validate_design(design_settings)
 if design_errors: raise ValueError('\n'.join(design_errors))
 (OUT/'assets'/'design-tokens.css').write_text('/* Generated from content/design.json. */\n'+token_css(design_settings))
-# One palette feeds both layouts, browser chrome, and the temporary favicon.
+# One palette feeds both layouts, and browser chrome.
 palette=design_settings['light']
 dark_palette=design_settings['dark']
 tokens=lambda colors: ''.join(f'--{key}:{value};' for key,value in colors.items())
 (OUT/'assets'/'colors.css').write_text('/* Generated from content/design.json; original palette provenance is in brand.json. */\n:root{color-scheme:light;'+tokens(palette)+'}\n@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;'+tokens(dark_palette)+'}}\nhtml[data-theme="dark"]{color-scheme:dark;'+tokens(dark_palette)+'}\n')
-(OUT/'assets'/'favicon.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="{palette["accent"]}"/><text x="32" y="43" text-anchor="middle" font-family="Georgia,serif" font-size="32" fill="{palette["paper"]}">W</text></svg>')
 papers=sorted(load('publications'),key=lambda x:x['year'],reverse=True)
 projects=load('projects'); teaching=load('teaching'); lab=load('lab')
 people=[person for person in load('people') if person.get('approved') is True]
 name_heading=e(profile['name'])+(f' <span class="chinese-name" lang="zh-Hans">{e(profile["name_chinese"])}</span>' if profile.get('name_chinese') else '')
-FONTS=[('google-sans','Google Sans + system sans-serif','Current design, matching the funding tracker. Locally hosted Google Sans for headings with the system UI sans-serif for body text and navigation.'),('optima','Optima','Previous design. Uses installed Optima, with Candara and locally hosted Source Sans 3 as fallbacks.'),('source-sans','Source Sans 3','Warm, readable, understated sans-serif alternative.'),('inter','Inter','Crisp and modern, with a clean sans-serif hierarchy.'),('plex','IBM Plex Sans','A distinctive technical character, well suited to systems research.'),('serif','Source Serif 4 + Source Sans 3','Contemporary serif headings with readable sans-serif body text.'),('palatino','TeX Gyre Pagella / Palatino','Academic serif alternative. Locally hosted TeX Gyre Pagella for body and headings, with Palatino as fallback. Navigation uses Source Sans 3.')]
+FONTS=[('google-sans','Google Sans + system sans-serif','Previous design. Locally hosted Google Sans for headings with the system UI sans-serif for body text and navigation.'),('optima','Optima','Previous design. Uses installed Optima, with Candara and locally hosted Source Sans 3 as fallbacks.'),('source-sans','Source Sans 3','Warm, readable, understated sans-serif alternative.'),('inter','Inter','Crisp and modern, with a clean sans-serif hierarchy.'),('plex','IBM Plex Sans','A distinctive technical character, well suited to systems research.'),('serif','Source Serif 4 + Source Sans 3','Contemporary serif headings with readable sans-serif body text.'),('palatino','TeX Gyre Pagella / Palatino','Academic serif alternative. Locally hosted TeX Gyre Pagella for body and headings, with Palatino as fallback. Navigation uses Source Sans 3.')]
 
 def link(label,url,cls=''):
     return f'<a class="{e(cls)}" href="{e(url)}">{e(label)}</a>'
 
 def head(title,desc,design,asset):
-    return f'''<!doctype html><html lang="en" data-portrait="{e(design_settings['layout']['portrait_position'])}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{e(desc)}"><meta name="theme-color" content="{e(palette['paper'])}"><title>{e(title)}</title><link rel="icon" href="{asset}favicon.svg" type="image/svg+xml"><script src="{asset}theme.js"></script><script src="{asset}name-fonts.js" defer></script><script src="{asset}people.js" defer></script><script src="{asset}cv-preview.js" defer></script><link rel="stylesheet" href="{asset}colors.css"><link rel="stylesheet" href="{asset}style.css"><link rel="stylesheet" href="{asset}typography.css"><link rel="stylesheet" href="{asset}theme.css"><link rel="stylesheet" href="{asset}sponsors.css"><link rel="stylesheet" href="{asset}design-tokens.css"><link rel="stylesheet" href="{asset}design.css"><script src="{asset}site.js" defer></script></head><body data-design="{design}" data-font="{e(settings['font'])}"><a class="skip-link" href="#main">Skip to content</a>'''
+    return f'''<!doctype html><html lang="en" data-portrait="{e(design_settings['layout']['portrait_position'])}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{e(desc)}"><meta name="theme-color" content="{e(palette['paper'])}"><title>{e(title)}</title><link rel="icon" href="{asset}hpdi-favicon.svg" type="image/svg+xml"><script src="{asset}theme.js"></script><script src="{asset}name-fonts.js" defer></script><script src="{asset}people.js" defer></script><script src="{asset}cv-preview.js" defer></script><link rel="stylesheet" href="{asset}colors.css"><link rel="stylesheet" href="{asset}style.css"><link rel="stylesheet" href="{asset}typography.css"><link rel="stylesheet" href="{asset}theme.css"><link rel="stylesheet" href="{asset}sponsors.css"><link rel="stylesheet" href="{asset}design-tokens.css"><link rel="stylesheet" href="{asset}design.css"><script src="{asset}site.js" defer></script></head><body data-design="{design}" data-font="{e(settings['font'])}"><a class="skip-link" href="#main">Skip to content</a>'''
+
+def versioned(match):
+    # A content hash makes browsers fetch a changed stylesheet or script at once instead of a cached copy.
+    digest=hashlib.sha256((OUT/'assets'/match[2]).read_bytes()).hexdigest()[:8]
+    return f'{match[1]}="assets/{match[2]}?v={digest}"'
 
 def page(filename,title,body,design='classic',description=None,lab_page=False):
     d=OUT
@@ -50,19 +57,20 @@ def page(filename,title,body,design='classic',description=None,lab_page=False):
     nav=''
     for item in settings['navigation']:
         target=item['target']
+        if target=='projects.html' and not show_projects: continue
         current=' aria-current="page"' if filename==target else ' aria-current="true"' if target=='projects.html' and filename.startswith('project-') else ''
         nav+=f'<a href="{e(target)}"{current}>{e(item["label"])}</a>'
     font_controls='<aside class="font-preview" hidden aria-label="Typography preview"><div class="font-preview-title"><strong>Compare typefaces</strong><a href="fonts.html">View samples →</a></div><div class="font-buttons">'+''.join(f'<button type="button" data-font-choice="{key}" aria-pressed="false">{e(name)}</button>' for key,name,_ in FONTS)+'</div><p id="font-description" role="status" aria-live="polite"></p></aside>'
     document_title = profile['lab'] if filename == 'lab.html' else (f"{profile['name']} | {profile['role'].capitalize()}, {profile['university']}" if filename == 'index.html' else f"{title} · {profile['lab'] if lab_page else profile['name']}")
     s=head(document_title,description or 'Academic website of Jinzhen Wang at UNC Charlotte. Research, publications, news, and teaching.',design,asset)
     if filename == 'gallery.html': s=s.replace('</head>', '<link rel="stylesheet" href="assets/gallery.css"><script src="assets/gallery.js" defer></script></head>')
-    if lab_page: s=s.replace(f'{asset}favicon.svg', f'{asset}lab-favicon.svg')
     if filename=='fonts.html': s=s.replace(f'<link rel="stylesheet" href="{asset}design.css">','')
     shell='page-shell lab-shell' if lab_page else 'page-shell single-column'
     side=''
     if lab_page:
         body=body.replace('src="__SPONSOR_ASSET__', 'src="'+asset).replace('src="__PERSON_ASSET__', 'src="'+asset)
-    s+=f'''<header class="site-header"><div class="header-inner"><div class="institution-logos"><a class="hpdi-header-logo" href="lab.html" aria-label="HPDi Lab home"><img class="hpdi-logo-light" src="{asset}logos/hpdi-header-black.png" alt="HPDi Lab"><img class="hpdi-logo-dark" src="{asset}logos/hpdi-header-white.png" alt="HPDi Lab"></a></div><button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button><nav id="site-nav" aria-label="Main navigation">{nav}</nav><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" hidden><svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg><svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><div class="{shell}">{side}<main id="main">{font_controls}{body}</main></div><footer class="site-footer"><span>@Jinzhen Wang</span><span class="last-update">Last update: {e(profile["updated"])}</span><a href="#main">Back to top ↑</a></footer></body></html>'''
+    s+=f'''<header class="site-header"><div class="header-inner"><div class="institution-logos"><a class="hpdi-header-logo" href="lab.html" aria-label="HPDi Lab home"><img class="hpdi-logo-light" src="{asset}logos/hpdi-header-black.png" alt="HPDi Lab"><img class="hpdi-logo-dark" src="{asset}logos/hpdi-header-white.png" alt="HPDi Lab"></a></div><button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button><nav id="site-nav" aria-label="Main navigation">{nav}</nav><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" hidden><svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg><svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><div class="{shell}">{side}<main id="main">{font_controls}{body}</main></div><footer class="site-footer"><span>© {e(profile["updated"].split()[-1])} {e(profile["name"])}</span><span class="last-update">Last update: {e(profile["updated"])}</span><a href="#main">Back to top ↑</a></footer></body></html>'''
+    s=re.sub(r'(href|src)="assets/([\w-]+\.(?:css|js|svg))"',versioned,s)
     (d/filename).write_text(s)
 
 def section(title,content,url=None,label=None,cls='',anchor=None):
@@ -101,8 +109,8 @@ def intro(title,desc=''): return f'<div class="page-intro"><h1>{e(title)}</h1>'+
 bio=''.join('<p>'+e(p)+'</p>' for p in profile['bio'])
 bio=bio.replace('High-Performance Data Intensive (HPDi) Lab','<a class="bio-lab-link" href="lab.html">High-Performance Data Intensive (HPDi) Lab</a>')
 research='<ul class="research-list">'+''.join('<li>'+e(x)+'</li>' for x in profile['interests'])+'</ul>'
-profile_controls=f'''<div class="profile-controls" role="region" aria-label="Profile links and contact details">{link('Google Scholar',profile['scholar'],'profile-button')}{link('CV',profile['cv'],'profile-button')}{link(profile['email'],'mailto:'+profile['email'],'contact-chip')}<span class="contact-chip">{e(profile['office'])}</span></div>'''
-main_intro=f'''<section class="home-intro" id="about"><h1>{name_heading}</h1><p class="home-subtitle">{e(profile['role'])}</p><div class="home-columns"><div class="home-side"><img class="portrait" src="assets/jinzhen-wang.jpg" alt="Jinzhen Wang" width="520" height="440">{profile_controls}</div><div class="home-text"><div class="bio">{bio}</div>{research}<p class="recruiting-inline"><strong>Prospective students</strong> · Explore {link('HPDi Lab','lab.html')} for research opportunities.</p></div></div></section>'''
+profile_card=f'''<address class="profile-card"><p class="profile-title">{e(profile['role'])}</p><p>{e(profile['department'])}</p><p>{e(profile['university'])}</p><p class="profile-contact">{link(profile['email'],'mailto:'+profile['email'])}</p><p>{e(profile['office'])}</p><p>{link('Google Scholar',profile['scholar'])}</p></address>'''
+main_intro=f'''<section class="home-intro" id="about"><h1>{name_heading}</h1><div class="home-columns"><div class="home-side"><img class="portrait" src="assets/jinzhen-wang.jpg" alt="Jinzhen Wang" width="520" height="440">{profile_card}</div><div class="home-text"><div class="bio">{bio}</div>{research}<p class="recruiting-inline"><strong>Prospective students</strong> · Explore {link('HPDi Lab','lab.html')} for research opportunities.</p></div></div></section>'''
 
 author_legend=f'<p class="author-legend"><span class="student-author">Underlined</span> names are HPDi Lab students.</p>'
 pubbody=intro('Publications')+f'<div class="page-note">{author_legend}{link("Google Scholar →",profile["scholar"])}</div>'
@@ -114,7 +122,8 @@ for t in teaching:
 teachbody=intro('Teaching')+course_content
 newsbody=intro('News')
 for y in sorted({n['date'][:4] for n in news},reverse=True): newsbody+=section(y,newslist([n for n in news if n['date'].startswith(y)]))
-home_sections=section('News','<div class="news-scroll" role="region" aria-label="News updates" tabindex="0">'+newslist(news)+'</div>',anchor='news')
+news_section=section('News','<div class="news-scroll" role="region" aria-label="News updates" tabindex="0">'+newslist(news)+'</div>',anchor='news')
+home_sections=news_section
 fontbody=intro('Typography options','Compare the same academic content in six typeface options. Open a full-page preview to see each font in context.')
 fontbody+='<section id="chinese-fonts"><h2>Chinese name styles</h2><p>Compare 王金震 in 楷体、行楷、草书. These previews do not change the saved design.</p><div class="name-font-grid">'
 for key,label,description in [('kai','楷体','Regular script · LXGW WenKai'),('xingkai','行楷','Running script · Zhi Mang Xing'),('cursive','草书','Grass script · Liu Jian Mao Cao')]:
@@ -123,9 +132,10 @@ fontbody+='</div></section>'
 for key,name,desc in FONTS:
     fontbody+=f'''<section class="font-sample" data-font="{key}"><div class="font-sample-label"><span>{e(name)}</span>{link('Preview full website →','index.html?font='+key+'&preview=fonts')}</div><h2>Jinzhen Wang</h2><h3>High-performance computing & scientific data</h3><p>I lead the High-Performance Data Intensive Lab at UNC Charlotte. My research focuses on data reduction, compression, and parallel and distributed systems.</p><p class="sample-paper">DeepCQ: A Two-Stage Deep-Surrogate Framework for Lossy Compression Quality Prediction</p><p class="font-sample-description">{e(desc)}</p></section>'''
 lab_about=e(lab['mission']).replace(e(profile['name']),link(profile['name'],'index.html'),1)
-labbody=f'''<section class="lab-hero" id="lab-overview"><h1>{e(profile['lab'])}</h1><p class="lab-mission">{lab_about}</p></section>'''
-themes='<div class="research-themes">'+''.join(f'<article><h3>{e(x["title"])}</h3><p>{e(x["description"])}</p></article>' for x in lab['research'])+'</div>'
-labbody+=section('Research',themes,anchor='research')
+lab_photo=f'<img class="lab-photo" src="assets/{e(lab["photo"])}" alt="{e(lab["photo_alt"])}" width="640" height="480">' if lab.get('photo') else ''
+labbody=f'''<section class="lab-hero{' has-photo' if lab_photo else ''}" id="lab-overview"><h1>{e(profile['lab'])}</h1><div class="lab-intro"><p class="lab-mission">{lab_about}</p>{lab_photo}</div></section>'''
+selected=[p for p in papers if p.get('selected')]
+labbody+=news_section+section('Selected Publications',author_legend+paperlist(selected),'publications.html','All publications →',anchor='selected-publications')
 gallery=load('gallery')
 peoplebody=intro('Team')+render_people(profile,people,'__PERSON_ASSET__')+(f'<p class="end-note">{link("Lab photos →","gallery.html")}</p>' if gallery else '')
 def sponsor_logo(sponsor,asset=None):
@@ -137,9 +147,10 @@ labbody+=section('Sponsors','<p class="sponsor-thanks">'+e(lab['sponsor_thanks']
 page('index.html','Home',main_intro+home_sections)
 page('news.html','News',newsbody)
 page('publications.html','Publications',pubbody)
-page('projects.html','Projects',projbody,lab_page=True)
-for project in projects:
-    page('project-'+project['id']+'.html',project['name'],project_detail(project, papers),lab_page=True)
+if show_projects:
+    page('projects.html','Projects',projbody,lab_page=True)
+    for project in projects:
+        page('project-'+project['id']+'.html',project['name'],project_detail(project, papers),lab_page=True)
 page('gallery.html','Gallery',intro('Life at HPDi','Research, shared experiences, and the people behind our work.')+render_gallery(gallery),lab_page=True)
 page('lab.html',profile['lab'],labbody,lab_page=True)
 page('people.html','Team',peoplebody,lab_page=True)

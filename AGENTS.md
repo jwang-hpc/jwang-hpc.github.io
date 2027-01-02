@@ -16,26 +16,34 @@ alternatives, Editorial, Simple or Compact demos, snapshot exports, or legacy pa
 ## Design
 
 The site is a set of separate pages sharing one header, modelled on a lab site: the
-logo opens lab.html (mission, research, sponsors) and the tabs in content/site.json are
-Projects, Publications, Teaching, Team (people.html) and Jinzhen Wang (index.html).
-Tabs always open pages, never sections of a page. Each kind of content lives on one
-page. assets/site.js redirects the old in-page links (such as index.html#papers).
+logo opens lab.html (mission, News, Selected Publications, Sponsors) and the tabs in
+content/site.json are Publications, Teaching, Team (people.html) and Jinzhen Wang
+(index.html). Selected papers are those marked "selected" in publications.json. Projects
+are hidden for now: set "show_projects" to true in content/site.json to bring back the
+tab and its pages. Tabs always open pages, never sections of a page. News appears on both
+the lab and the personal page. assets/site.js redirects the old in-page links (such as index.html#papers).
 
-Preserve the single reading column. The homepage opens with name and position, then
-the biography beside the portrait, with Scholar, CV, email and office as plain text
-under the portrait, then News, which scrolls and is not folded. Team members are
+Both introductions are justified with hyphenation, except on phones. A group photo beside the lab mission
+is set by "photo" in content/lab.json (a landscape file under assets/); leave it empty
+for full-width text, and never use stock or generated people.
+
+Preserve the single reading column. The homepage opens with the name, then
+the biography beside the portrait, with title, department, university, email, office
+and Scholar as plain text under the portrait (no CV link; the PDF stays in assets/cv/), then News, which scrolls and is not folded. Team members are
 listed two per row, photo beside text. Do not put text in tinted or bordered boxes
 (chips, callouts, cards); use type, spacing and thin rules. Do not restore Education,
 Professional Service, redundant PI links or the removed tagline.
 
 The palette in content/design.json is black and white, with greys and a neutral dark
 mode; do not reintroduce green or gold. Links are marked by a thin underline. Only
-photos and sponsor logos carry color. Keep text at least as large as News (16px). Typography
-matches the funding tracker: locally hosted Google Sans (weight 400) for h1–h4,
-and the system UI sans-serif stack for body and navigation. The Chinese
+photos and sponsor logos carry color. Keep all text at least at body size. All text,
+headings and navigation use Palatino, served as the locally hosted TeX Gyre Pagella
+so every visitor sees the same face, with 18px body text. The Chinese
 name 王金震 uses 行楷 with its local subset; preserve font licenses. Other local
 fonts remain in use by the design settings and typography preview page.
 The header logo is black in light mode and white in dark.
+The footer reads "© <year> Jinzhen Wang"; the year comes from "updated" in profile.json.
+Every page uses assets/hpdi-favicon.svg, black in light mode and near-white in dark.
 Sponsor logos retain proportions, with equal 240×96px boxes in three columns.
 Preserve mobile layouts, theme controls, keyboard access, and team/CV dialogs.
 
