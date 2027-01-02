@@ -44,20 +44,16 @@
   ],
   "service": [
     {
-      "title": "Workshop organization",
-      "detail": "International Workshop on Near Real-time Data Processing for Interconnected Scientific Instruments (NRDPISI), 2024–2025"
+      "title": "Organizer",
+      "detail": "NRDPISI workshop, 2024–2025"
     },
     {
-      "title": "Panels",
-      "detail": "NSF, 2024; DOE, 2024"
+      "title": "Panelist",
+      "detail": "NSF, DOE, 2024"
     },
     {
-      "title": "Conference reviewing",
-      "detail": "MLSys 2026, SCA/HPCAsia 2026, ICC 2026 (workshop), ICDE 2022–2025, SDM 2024, CCGrid 2024, ICPP 2024 (posters)"
-    },
-    {
-      "title": "Journal reviewing",
-      "detail": "Nature Machine Intelligence, IEEE Transactions on Mobile Computing, IEEE Transactions on Smart Grid, IEEE Internet of Things Journal, Journal of Parallel and Distributed Computing, The Journal of Supercomputing"
+      "title": "Reviewer",
+      "detail": "MLSys, ICDE, SDM, CCGrid, SCA/HPCAsia, ICPP (posters), ICC (workshop), Nature Machine Intelligence, IEEE TMC, IEEE TSG, IEEE IoT-J, JPDC, The Journal of Supercomputing"
     }
   ],
   "grants": [

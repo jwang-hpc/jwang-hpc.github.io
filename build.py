@@ -116,7 +116,7 @@ def cv_rows(items):
     for x in items:
         label,main,detail=(x['year'],e(x['title']),e(x['detail'])) if x.get('year') else (x['title'],e(x['detail']),'')
         rows+=f'<li><span class="cv-label">{e(label)}</span><div><p>{main}</p>{f"<p>{detail}</p>" if detail else ""}</div></li>'
-    return f'<ul class="cv-list{"" if items[0].get("year") else " cv-wide"}">{rows}</ul>'
+    return f'<ul class="cv-list">{rows}</ul>'
 cv_sections=''.join(section(title,cv_rows(profile[key]),anchor=key) for title,key in [('Experience','experience'),('Education','education'),('Grants','grants'),('Service','service')] if profile.get(key))
 
 author_legend=f'<p class="author-legend"><span class="student-author">Underlined</span> names are HPDi Lab students.</p>'
