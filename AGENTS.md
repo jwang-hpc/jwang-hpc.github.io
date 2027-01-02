@@ -27,10 +27,10 @@ Selected papers are the owner's picks, marked "selected" in publications.json, a
 are hidden for now: set "show_projects" to true in content/site.json to bring back the
 tab and its pages. Tabs always open pages, never sections of a page. The lab home
 shows the latest five news items ("home_news" in content/site.json) and links to news.html,
-which lists them all by year and is not a tab. assets/site.js redirects the old in-page links (such as index.html#papers).
+which lists them all by year and is not a tab. assets/js/site.js redirects the old in-page links (such as index.html#papers).
 
 Both introductions are justified with hyphenation, except on phones. A group photo beside the lab mission
-is set by "photo" in content/lab.json (a landscape file under assets/); leave it empty
+is set by "photo" in content/lab.json (a landscape file under assets/images/); leave it empty
 for full-width text, and never use stock or generated people.
 
 Preserve the single reading column. The homepage opens with
@@ -59,7 +59,7 @@ name 王金震 uses 行楷 with its local subset; preserve font licenses. Other 
 fonts remain in use by the design settings and typography preview page.
 The header logo is black in light mode and white in dark.
 The footer reads "© <year> Jinzhen Wang"; the year comes from "updated" in profile.json.
-Every page uses assets/hpdi-favicon.svg, black in light mode and near-white in dark.
+Every page uses assets/images/logos/hpdi-favicon.svg, black in light mode and near-white in dark.
 Sponsor logos retain proportions, with equal 240×96px boxes in three columns.
 Preserve mobile layouts, theme controls, keyboard access, and plain portraits on the Team page (no profile pop-ups).
 
@@ -74,16 +74,17 @@ Git exit status. stamp-updated.yml stamps the update date on local-design pushes
 (a bot commit follows yours); it must never write main.
 
 Design settings live in content/design.json (validated by design.py, which also
-generates the design tokens). Styling changes go in assets/*.css.
+generates the design tokens). Styling changes go in assets/css/.
 
-The owner does not want original photos or the CV on GitHub. .gitignore covers assets/cv/, assets/gallery/
-and assets/people/team/ (the originals); never force-add them. The cropped slideshow pictures in
-assets/slides/ and the team portraits in assets/people/ are published. Paper PDFs go in assets/papers/<id>.pdf.
+assets/ has one folder per kind: css/, js/, fonts/, images/ (logos/, people/, slides/), cv/ and papers/.
+Keep the PDF addresses in cv/ and papers/ stable, because other sites may link to them. Original photos stay in
+assets/images/originals/ on the owner's computer: .gitignore covers it and the build skips it; never force-add them.
+The cropped slideshow pictures and the team portraits are published. The CV is in the repository but no page links to it. Paper PDFs go in assets/papers/<id>.pdf.
 The rotating pictures at the top of the lab home are listed in content/slides.json, in order, as
-{"image": "file.jpg", "alt": "What the picture shows"}; the files go in assets/slides/ (2000 x 1000 px,
+{"image": "file.jpg", "alt": "What the picture shows"}; the files go in assets/images/slides/ (2000 x 1000 px,
 metadata-stripped JPEG). Other shapes are cropped to 2:1 around the center. An empty or missing list hides the slideshow.
 At the owner's request, photos (slideshow, portraits, Team) cannot be dragged, selected or saved from the
-right-click or long-press menu; assets/site.js and assets/design.css hold the rule. It only discourages saving.
+right-click or long-press menu; assets/js/site.js and assets/css/design.css hold the rule. It only discourages saving.
 
 ## Citations and Google Scholar
 

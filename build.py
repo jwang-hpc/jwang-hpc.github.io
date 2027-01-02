@@ -20,7 +20,8 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'dist'
 if OUT.exists(): shutil.rmtree(OUT)
 OUT.mkdir(parents=True, exist_ok=True)
-shutil.copytree(ROOT / 'assets', OUT / 'assets', dirs_exist_ok=True)
+# The owner's full-size photos in assets/images/originals/ are never published.
+shutil.copytree(ROOT / 'assets', OUT / 'assets', dirs_exist_ok=True, ignore=shutil.ignore_patterns('originals', '.DS_Store', 'README.md'))
 def load(name): return json.loads((ROOT / 'content' / (name+'.json')).read_text())
 def e(value): return html.escape(str(value), quote=True)
 profile=load('profile'); news=sorted(load('news'),key=lambda x:x['date'],reverse=True)
@@ -30,12 +31,12 @@ show_projects=settings.get('show_projects',True)
 design_settings=load('design')
 design_errors=validate_design(design_settings)
 if design_errors: raise ValueError('\n'.join(design_errors))
-(OUT/'assets'/'design-tokens.css').write_text('/* Generated from content/design.json. */\n'+token_css(design_settings))
+(OUT/'assets'/'css'/'design-tokens.css').write_text('/* Generated from content/design.json. */\n'+token_css(design_settings))
 # One palette feeds both layouts, and browser chrome.
 palette=design_settings['light']
 dark_palette=design_settings['dark']
 tokens=lambda colors: ''.join(f'--{key}:{value};' for key,value in colors.items())
-(OUT/'assets'/'colors.css').write_text('/* Generated from content/design.json; original palette provenance is in brand.json. */\n:root{color-scheme:light;'+tokens(palette)+'}\n@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;'+tokens(dark_palette)+'}}\nhtml[data-theme="dark"]{color-scheme:dark;'+tokens(dark_palette)+'}\n')
+(OUT/'assets'/'css'/'colors.css').write_text('/* Generated from content/design.json; original palette provenance is in brand.json. */\n:root{color-scheme:light;'+tokens(palette)+'}\n@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;'+tokens(dark_palette)+'}}\nhtml[data-theme="dark"]{color-scheme:dark;'+tokens(dark_palette)+'}\n')
 papers=sorted(load('publications'),key=lambda x:x['year'],reverse=True)
 projects=load('projects'); teaching=load('teaching'); lab=load('lab')
 people=[person for person in load('people') if person.get('approved') is True]
@@ -46,7 +47,7 @@ def link(label,url,cls=''):
     return f'<a class="{e(cls)}" href="{e(url)}">{e(label)}</a>'
 
 def head(title,desc,design,asset):
-    return f'''<!doctype html><html lang="en" data-portrait="{e(design_settings['layout']['portrait_position'])}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{e(desc)}"><meta name="theme-color" content="{e(palette['paper'])}"><title>{e(title)}</title><link rel="icon" href="{asset}hpdi-favicon.svg" type="image/svg+xml"><script src="{asset}theme.js"></script><script src="{asset}name-fonts.js" defer></script><script src="{asset}cv-preview.js" defer></script><link rel="stylesheet" href="{asset}colors.css"><link rel="stylesheet" href="{asset}style.css"><link rel="stylesheet" href="{asset}typography.css"><link rel="stylesheet" href="{asset}theme.css"><link rel="stylesheet" href="{asset}sponsors.css"><link rel="stylesheet" href="{asset}design-tokens.css"><link rel="stylesheet" href="{asset}design.css"><script src="{asset}site.js" defer></script></head><body data-design="{design}" data-font="{e(settings['font'])}"><a class="skip-link" href="#main">Skip to content</a>'''
+    return f'''<!doctype html><html lang="en" data-portrait="{e(design_settings['layout']['portrait_position'])}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="{e(desc)}"><meta name="theme-color" content="{e(palette['paper'])}"><title>{e(title)}</title><link rel="icon" href="{asset}images/logos/hpdi-favicon.svg" type="image/svg+xml"><script src="{asset}js/theme.js"></script><script src="{asset}js/name-fonts.js" defer></script><script src="{asset}js/cv-preview.js" defer></script><link rel="stylesheet" href="{asset}css/colors.css"><link rel="stylesheet" href="{asset}css/style.css"><link rel="stylesheet" href="{asset}css/typography.css"><link rel="stylesheet" href="{asset}css/theme.css"><link rel="stylesheet" href="{asset}css/sponsors.css"><link rel="stylesheet" href="{asset}css/design-tokens.css"><link rel="stylesheet" href="{asset}css/design.css"><script src="{asset}js/site.js" defer></script></head><body data-design="{design}" data-font="{e(settings['font'])}"><a class="skip-link" href="#main">Skip to content</a>'''
 
 def versioned(match):
     # A content hash makes browsers fetch a changed stylesheet or script at once instead of a cached copy.
@@ -65,17 +66,17 @@ def page(filename,title,body,design='classic',description=None,lab_page=False,un
     font_controls='<aside class="font-preview" hidden aria-label="Typography preview"><div class="font-preview-title"><strong>Compare typefaces</strong><a href="fonts.html">View samples →</a></div><div class="font-buttons">'+''.join(f'<button type="button" data-font-choice="{key}" aria-pressed="false">{e(name)}</button>' for key,name,_ in FONTS)+'</div><p id="font-description" role="status" aria-live="polite"></p></aside>'
     document_title = profile['lab'] if filename == 'lab.html' else (f"{profile['name']} | {profile['role'].capitalize()}, {profile['university']}" if filename == 'index.html' else f"{title} · {profile['lab'] if lab_page else profile['name']}")
     s=head(document_title,description or 'Academic website of Jinzhen Wang at UNC Charlotte. Research, publications, news, and teaching.',design,asset)
-    if filename == 'gallery.html': s=s.replace('</head>', '<link rel="stylesheet" href="assets/gallery.css"><script src="assets/gallery.js" defer></script></head>')
-    if 'class="slide-controls"' in body: s=s.replace('</head>', '<script src="assets/slideshow.js" defer></script></head>')
-    if filename=='fonts.html': s=s.replace(f'<link rel="stylesheet" href="{asset}design.css">','')
+    if filename == 'gallery.html': s=s.replace('</head>', '<link rel="stylesheet" href="assets/css/gallery.css"><script src="assets/js/gallery.js" defer></script></head>')
+    if 'class="slide-controls"' in body: s=s.replace('</head>', '<script src="assets/js/slideshow.js" defer></script></head>')
+    if filename=='fonts.html': s=s.replace(f'<link rel="stylesheet" href="{asset}css/design.css">','')
     if filename not in ('fonts.html','teaching.html'): body=link_institutions(body,load('institutions'))
     body+=unlinked
     shell='page-shell lab-shell' if lab_page else 'page-shell single-column'
     side=''
     if lab_page:
-        body=body.replace('src="__SPONSOR_ASSET__', 'src="'+asset).replace('src="__PERSON_ASSET__', 'src="'+asset)
-    s+=f'''<header class="site-header"><div class="header-inner"><div class="institution-logos"><a class="hpdi-header-logo" href="lab.html" aria-label="HPDi Lab home"><img class="hpdi-logo-light" src="{asset}logos/hpdi-header-black.png" alt="HPDi Lab"><img class="hpdi-logo-dark" src="{asset}logos/hpdi-header-white.png" alt="HPDi Lab"></a></div><button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button><nav id="site-nav" aria-label="Main navigation">{nav}</nav><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" hidden><svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg><svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><div class="{shell}">{side}<main id="main">{font_controls}{body}</main></div><footer class="site-footer"><span>© {e(profile["updated"].split()[-1])} {e(profile["name"])}</span><span class="last-update">Last update: {e(profile["updated"])}</span><a href="#main">Back to top ↑</a></footer></body></html>'''
-    s=re.sub(r'(href|src)="assets/([\w-]+\.(?:css|js|svg))"',versioned,s)
+        body=body.replace('src="__SPONSOR_ASSET__', 'src="'+asset+'images/').replace('src="__PERSON_ASSET__', 'src="'+asset+'images/')
+    s+=f'''<header class="site-header"><div class="header-inner"><div class="institution-logos"><a class="hpdi-header-logo" href="lab.html" aria-label="HPDi Lab home"><img class="hpdi-logo-light" src="{asset}images/logos/hpdi-header-black.png" alt="HPDi Lab"><img class="hpdi-logo-dark" src="{asset}images/logos/hpdi-header-white.png" alt="HPDi Lab"></a></div><button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button><nav id="site-nav" aria-label="Main navigation">{nav}</nav><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" hidden><svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg><svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg></button></div></header><div class="{shell}">{side}<main id="main">{font_controls}{body}</main></div><footer class="site-footer"><span>© {e(profile["updated"].split()[-1])} {e(profile["name"])}</span><span class="last-update">Last update: {e(profile["updated"])}</span><a href="#main">Back to top ↑</a></footer></body></html>'''
+    s=re.sub(r'(href|src)="assets/([\w/-]+\.(?:css|js|svg))"',versioned,s)
     (d/filename).write_text(s)
 
 def section(title,content,url=None,label=None,cls='',anchor=None):
@@ -118,7 +119,7 @@ def intro(title,desc=''): return f'<div class="page-intro"><h1>{e(title)}</h1>'+
 
 bio=''.join('<p>'+e(p)+'</p>' for p in profile['bio'])
 bio=bio.replace('High-Performance Data-Intensive (HPDi) Lab','<a class="bio-lab-link" href="lab.html">High-Performance Data-Intensive (HPDi) Lab</a>')
-main_intro=f'''<section class="home-intro" id="about">{render_profile(profile,name_heading,'assets/')}<div class="home-text"><div class="bio">{bio}</div></div></section>'''
+main_intro=f'''<section class="home-intro" id="about">{render_profile(profile,name_heading,'assets/images/')}<div class="home-text"><div class="bio">{bio}</div></div></section>'''
 
 def cv_rows(items):
     # Same row pattern as News: years (or the kind of service) on the left, text on the right.
@@ -152,7 +153,7 @@ for key,name,desc in FONTS:
 lab_about=e(lab['mission'])
 for words,target in lab.get('mission_links',{}).items():
     lab_about=re.sub(r'\b'+re.escape(e(words))+r'\b',lambda m:link(m[0],target),lab_about,count=1)
-lab_photo=f'<img class="lab-photo" src="assets/{e(lab["photo"])}" alt="{e(lab["photo_alt"])}" width="640" height="480">' if lab.get('photo') else ''
+lab_photo=f'<img class="lab-photo" src="assets/images/{e(lab["photo"])}" alt="{e(lab["photo_alt"])}" width="640" height="480">' if lab.get('photo') else ''
 recruiting=f'''<p class="recruiting-inline"><strong>Prospective students</strong> · {e(lab['recruiting'].strip())} Contact {link(profile['name'],'mailto:'+profile['email'])}.</p>''' if lab.get('recruiting') else ''
 labbody=render_slideshow(load('slides') if (ROOT/'content'/'slides.json').exists() else [])+f'''<section class="lab-hero{' has-photo' if lab_photo else ''}" id="lab-overview"><h1 class="visually-hidden">{e(profile['lab'])}</h1><div class="lab-intro"><p class="lab-mission">{lab_about}</p>{lab_photo}</div>{recruiting}</section>'''
 selected=[p for p in papers if p.get('selected')]

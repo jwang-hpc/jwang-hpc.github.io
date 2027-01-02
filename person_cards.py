@@ -26,7 +26,7 @@ def render_profile(profile, name_html, asset):
     lines = profile_lines(profile)
     if profile.get('show_scholar', True):
         lines.append(f'<a href="{esc(profile["scholar"])}">Google Scholar</a>')
-    return (f'<div class="home-side"><img class="portrait" src="{esc(asset)}jinzhen-wang.jpg" alt="{esc(profile["name"])}" width="520" height="440">'
+    return (f'<div class="home-side"><img class="portrait" src="{esc(asset)}people/jinzhen-wang.jpg" alt="{esc(profile["name"])}" width="520" height="440">'
             f'<div class="profile-card"><h1 class="profile-name">{name_html}</h1><address>' + ''.join(f'<p>{line}</p>' for line in lines) + '</address></div></div>')
 
 
@@ -36,7 +36,7 @@ def render_pi(profile, asset):
     name = esc(profile['name'])
     lines = ''.join(f'<p class="person-line">{line}</p>' for line in profile_lines(profile))
     return (f'<div class="people-grid"><article class="person person-card person-wide"><div class="person-portrait">'
-            f'<img class="person-photo" src="{esc(asset)}jinzhen-wang.jpg" alt="{name}" width="180" height="180"></div>'
+            f'<img class="person-photo" src="{esc(asset)}people/jinzhen-wang.jpg" alt="{name}" width="180" height="180"></div>'
             f'<div class="person-text"><h3>{name}</h3>{lines}</div></article></div>')
 
 
@@ -44,14 +44,14 @@ def render_people(profile, people, papers, asset, show_topics=True):
     esc = lambda value: html.escape(str(value), quote=True)
     papers = {paper['id']: paper for paper in papers}
     # The favicon artwork without its own color rule, so the mark follows the site theme.
-    mark = re.sub(r'<style>.*?</style>', '', (ROOT / 'assets/hpdi-favicon.svg').read_text())
+    mark = re.sub(r'<style>.*?</style>', '', (ROOT / 'assets/images/logos/hpdi-favicon.svg').read_text())
     current = [person for person in people if person.get('group') != 'Alumni']
     alumni = [person for person in people if person.get('group') == 'Alumni']
 
     def card(person):
         name = person['name']
         photo = person.get('photo', '')
-        if photo and re.fullmatch(r'(?:people/)?[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)', photo) and (ROOT / 'assets' / photo).is_file():
+        if photo and re.fullmatch(r'(?:people/)?[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp)', photo) and (ROOT / 'assets/images' / photo).is_file():
             portrait = f'<img class="person-photo" src="{esc(asset + photo)}" alt="{esc(name)}" width="180" height="180" loading="lazy">'
         else:
             portrait = f'<div class="person-photo-placeholder" role="img" aria-label="Photo not yet available for {esc(name)}"><span class="lab-mark" aria-hidden="true">{mark}</span></div>'

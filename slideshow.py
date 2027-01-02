@@ -2,7 +2,7 @@
 from html import escape as e
 
 
-def render_slideshow(slides, prefix='assets/slides/'):
+def render_slideshow(slides, prefix='assets/images/slides/'):
     """Return the slideshow, or nothing when content/slides.json is empty. The first picture shows without JavaScript."""
     if not slides:
         return ''

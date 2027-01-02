@@ -59,7 +59,7 @@ for path,parser in pages.items():
         if u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:
             fail(f'{path.relative_to(ROOT)}: missing anchor {ref}')
 if not pages: fail('No built pages. Run python3 build.py first.')
-for css in (ROOT/'dist'/'assets').glob('*.css'):
+for css in (ROOT/'dist'/'assets'/'css').glob('*.css'):
     for ref in re.findall(r'url\([\'\"]?([^\)\'\"]+)',css.read_text()):
         if not urlparse(ref).scheme and not (css.parent/ref).exists(): fail(f'Missing CSS asset: {ref}')
 if errors:

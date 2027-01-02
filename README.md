@@ -31,8 +31,8 @@ Never edit generated `dist/` files; the build deletes and regenerates them.
   settings (fonts, sizes, spacing, layout, light/dark palettes), validated by `design.py`.
 - `build.py` and the renderer modules (`gallery.py`, `person_cards.py`,
   `project_portfolio.py`, `news_format.py`, `publication_format.py`) generate the pages.
-- `assets/` — styles, scripts, self-hosted fonts (see `assets/fonts/README.md`),
-  images and paper PDFs (`assets/papers/<id>.pdf`).
+- `assets/` — `css/`, `js/`, `fonts/` (self-hosted, see its README), `images/`
+  (`logos/`, `people/`, `slides/`), `cv/` and `papers/` (`<id>.pdf`).
 
 ## Papers and citations
 
@@ -72,6 +72,6 @@ workflow. It only runs on a schedule once it is on `main`.
 
 ## Photos and PDFs
 
-Original photos and the CV are never committed: `.gitignore` keeps them on the
-owner's computer. Only cropped, metadata-stripped copies in `assets/slides/` are published. Paper PDFs are
-plain files in `assets/papers/`; keep each under 10 MB.
+Original photos go in `assets/images/originals/`, which is never committed or published.
+Only cropped, metadata-stripped copies in `assets/images/slides/` are. The CV and paper
+PDFs are plain files in `assets/cv/` and `assets/papers/`; keep each under 10 MB.

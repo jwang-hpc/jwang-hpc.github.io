@@ -9,7 +9,7 @@ class SlideshowTest(unittest.TestCase):
 
     def test_one_picture_has_no_controls(self):
         page = render_slideshow([{'image': 'a.jpg', 'alt': 'The lab'}])
-        self.assertIn('src="assets/slides/a.jpg" alt="The lab"', page)
+        self.assertIn('src="assets/images/slides/a.jpg" alt="The lab"', page)
         self.assertNotIn('slide-controls', page)
 
     def test_several_pictures(self):
