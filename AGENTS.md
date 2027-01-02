@@ -18,7 +18,12 @@ alternatives, Editorial, Simple or Compact demos, snapshot exports, or legacy pa
 The site is a set of separate pages sharing one header, modelled on a lab site: the
 logo opens lab.html (mission, News, Selected Publications, Sponsors) and the tabs in
 content/site.json are Publications, Teaching, Team (people.html) and Jinzhen Wang
-(index.html). Selected papers are those marked "selected" in publications.json. Projects
+(index.html). The lab home has no visible
+heading (its h1 is visually hidden); it opens with the mission, then the prospective-student note.
+The Publications page lists every paper, including workshops and arXiv preprints without a published
+version. News and Selected Publications carry only peer-reviewed conference and journal papers,
+not short papers. The owner chose not to list the Ph.D. thesis in Publications.
+Selected papers are those marked "selected" in publications.json. Projects
 are hidden for now: set "show_projects" to true in content/site.json to bring back the
 tab and its pages. Tabs always open pages, never sections of a page. News appears on
 the lab home only, where it scrolls and is not folded. assets/site.js redirects the old in-page links (such as index.html#papers).
@@ -29,16 +34,22 @@ for full-width text, and never use stock or generated people.
 
 Preserve the single reading column. The homepage opens with
 the portrait, with the name (the h1, at 30px), title, department, university, email, office and Scholar as plain text
-beside it (no CV link; the PDF stays in assets/cv/), then the biography at full width; it has no News. Team members are
-listed two per row, photo beside text. Do not put text in tinted or bordered boxes
+beside it (no CV link; the PDF stays in assets/cv/), then the biography at full width; it has no News. The Team page
+(h1 visually hidden) opens with Principal Investigator, in the same format
+as the students and with the homepage's contact lines (profile_lines) but no Google Scholar or Chinese name, then PhD Students and Alumni, two per row, photo beside text. Each student
+lists, in order: name, term joined, representative work (publication ids in "representative",
+shown as tags such as [Cluster'26]), topic, then schools only, as
+"M.S. School" and "B.S. School"; empty fields are left out. Alumni use the same lines after
+their role in the lab. Topics are hidden for now by "show_student_topics" in content/site.json. The lab mark stands in for a missing photo. Personal details on both pages use the body line height (line_height in content/design.json). Do not put text in tinted or bordered boxes
 (chips, callouts, cards); use type, spacing and thin rules. Do not restore Education,
 Professional Service, redundant PI links or the removed tagline.
 
 The palette in content/design.json is black and white, with greys and a neutral dark
 mode; do not reintroduce green or gold. Links are marked by a thin underline. Only
 photos and sponsor logos carry color. Keep all text at least at body size. All text,
-headings and navigation use Palatino, served as the locally hosted TeX Gyre Pagella
-so every visitor sees the same face, with 18px body text. The Chinese
+headings and navigation use locally hosted Roboto, so every visitor sees the same face:
+18px regular (400) body text and navigation, Light (300) page and section headings, and
+bold (700) paper titles and member names. The Chinese
 name 王金震 uses 行楷 with its local subset; preserve font licenses. Other local
 fonts remain in use by the design settings and typography preview page.
 The header logo is black in light mode and white in dark.

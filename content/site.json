@@ -1,9 +1,10 @@
 {
-  "font": "palatino",
+  "font": "roboto",
   "student_authors": [
     "Khondoker Mirazul Mumenin"
   ],
   "show_projects": false,
+  "show_student_topics": false,
   "navigation": [
     {
       "label": "Projects",

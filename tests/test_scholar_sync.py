@@ -37,7 +37,7 @@ class ScholarSyncTests(unittest.TestCase):
         self.assertEqual(S.parse_profile(PAGE.format(rows='')), [])  # empty profile, not a block
 
     def test_existing_papers_are_skipped_and_new_ones_verified(self):
-        existing = self.publications[4]
+        existing = next(p for p in self.publications if p.get('doi'))
         rows = [dict(title=existing['title'].upper() + '.', authors='', venue='', year=str(existing['year'])),
                 dict(title='Fast Lossy Compression for Exascale Data', authors='', venue='ICDE', year='2026'),
                 dict(title='A Workshop Poster', authors='', venue='', year='2026'),
@@ -86,7 +86,7 @@ class ScholarSyncTests(unittest.TestCase):
 
 
     def test_openalex_fallback_uses_author_ids_on_site_dois(self):
-        doi_a = self.publications[4]['doi']
+        doi_a = next(p['doi'] for p in self.publications if p.get('doi'))
         me = lambda i: {'author': {'id': f'https://openalex.org/A{i}', 'display_name': 'Jinzhen Wang'}}
         other = {'author': {'id': 'https://openalex.org/A9', 'display_name': 'Qing Liu'}}
         def work(title, doi, kind='article'):
@@ -119,12 +119,12 @@ class ScholarSyncTests(unittest.TestCase):
             self.assertIn('not a paper', S.crossref_match(row)[1])
 
 class DesignTokenTests(unittest.TestCase):
-    def test_current_design_is_valid_and_uses_palatino(self):
+    def test_current_design_is_valid_and_uses_roboto(self):
         design = json.loads((ROOT / 'content/design.json').read_text())
         self.assertEqual(validate_design(design), [])
         css = token_css(design)
-        self.assertIn('--d-heading-font:\'TeX Gyre Pagella\'', css)
-        self.assertIn('--d-body-font:\'TeX Gyre Pagella\'', css)
+        self.assertIn('--d-heading-font:Roboto', css)
+        self.assertIn('--d-body-font:Roboto', css)
 
 
 if __name__ == '__main__':

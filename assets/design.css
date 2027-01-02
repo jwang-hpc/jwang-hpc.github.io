@@ -67,14 +67,15 @@ body .site-footer .last-update{display:inline}
 body #people .people-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px;align-items:start}
 body #people .person-card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:start;padding:0;border:0;min-width:0}
 /* Personal details are single-spaced here and beside the homepage portrait. */
-body #people .person-text h3{margin:0 0 2px;line-height:1.2!important}
-body #people .person p{margin:0;line-height:1.2!important;overflow-wrap:anywhere}
-body #people .person-line{color:var(--muted)}
+body #people .person-text h3{margin:0 0 2px;line-height:var(--d-line-height)!important}
+body #people .person p{margin:0;line-height:var(--d-line-height)!important;overflow-wrap:anywhere}
+body #people .person-line{color:var(--ink)}
+body #people .section:first-child{margin-top:0}
 body #people .person-portrait{position:relative;width:132px;height:132px}
 body #people .person-photo,body #people .person-photo-placeholder{display:block;width:132px;height:132px;object-fit:cover;border-radius:4px;background:var(--accent-soft)}
 body #people .person-photo-placeholder{display:flex;justify-content:center;align-items:center;color:var(--muted)}
-body #people .person-photo-placeholder>span:first-child{font-size:36px!important}
-body #people .photo-pending{display:none}
+body .person-photo-placeholder .lab-mark{display:block;width:58%;color:var(--ink)}
+body .person-photo-placeholder svg{display:block;width:100%;height:auto}
 body #people .person-keywords{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;padding:0;margin:4px 0;color:var(--accent)}
 body #people .person-keywords li{font-size:var(--d-body-size)!important}
 body #people .person-portrait:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
@@ -101,25 +102,27 @@ body .course p{margin:0 0 4px}
 
 /* Both introductions are justified; hyphenation keeps the word gaps even. Phone columns are too narrow for it. */
 @media(min-width:601px){body .bio p,body .lab-mission{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
-body .lab-hero{max-width:none}
+body .lab-hero{max-width:none;padding-top:28px}
+body main .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body .lab-hero .recruiting-inline{margin:20px 0 0}
 body .lab-mission{margin:0}
 body .lab-hero.has-photo .lab-intro{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
 body .lab-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin-top:6px}
 @media(max-width:800px){body .lab-hero.has-photo .lab-intro{grid-template-columns:1fr;gap:20px}}
 
 /* Homepage introduction: portrait with the contact details beside it, then the biography at full width. */
-body .home-side{display:flex;gap:32px;align-items:center;margin-bottom:24px}
+body .home-side{display:flex;gap:32px;align-items:flex-start;margin-bottom:24px}
 html[data-portrait="right"] .home-side{flex-direction:row-reverse;justify-content:space-between}
 body .home-side .portrait{flex:none;margin:0}
 body .profile-card{min-width:0}
 body .profile-card address{font-style:normal}
-body .home-intro .profile-card h1{font-size:30px!important;line-height:1.2;margin:0 0 8px}
-body .home-intro .profile-card .chinese-name{font-size:24px!important;margin-left:10px;white-space:nowrap}
-body .profile-card p{margin:0;line-height:1.2!important;text-align:start;text-wrap:balance;hyphens:manual;overflow-wrap:anywhere}
+body .profile-card .profile-name{font-family:var(--d-heading-font);font-size:30px!important;font-weight:300;line-height:1.2;margin:0 0 8px}
+body .profile-card .chinese-name{font-size:24px!important;margin-left:10px;white-space:nowrap}
+body .profile-card p{margin:0;line-height:var(--d-line-height)!important;text-align:start;text-wrap:balance;hyphens:manual;overflow-wrap:anywhere}
 /* Every detail line shares one size, weight and color; only the name is larger. */
 body .profile-card p,body .profile-card p a{color:var(--ink);font-weight:400}
-@media(max-width:700px){body .home-side{gap:18px;align-items:flex-start}body .home-intro .profile-card h1{font-size:26px!important}}
-@media(max-width:460px){body .home-intro .profile-card .chinese-name{display:block;margin-left:0}}
+@media(max-width:700px){body .home-side{gap:18px;align-items:flex-start}body .profile-card .profile-name{font-size:26px!important}}
+@media(max-width:460px){body .profile-card .chinese-name{display:block;margin-left:0}}
 
 body .profile-controls>a,body .profile-controls>span{font-weight:400}
 

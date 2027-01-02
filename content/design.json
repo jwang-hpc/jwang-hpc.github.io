@@ -1,8 +1,8 @@
 {
   "typography": {
-    "body_font": "palatino",
-    "heading_font": "palatino",
-    "nav_font": "palatino",
+    "body_font": "roboto",
+    "heading_font": "roboto",
+    "nav_font": "roboto",
     "body_size": 18,
     "heading_size": 48,
     "section_size": 28,

@@ -6,6 +6,7 @@ import re
 LIGHT = dict(accent='#111111', gold='#111111', paper='#FFFFFF', ink='#1A1A1A', muted='#5F5F5F', line='#E2E2E2', **{'accent-soft': '#F5F5F5'})
 DARK = dict(accent='#F2F2F2', gold='#F2F2F2', paper='#161616', ink='#E6E6E6', muted='#A8A8A8', line='#363636', **{'accent-soft': '#242424'})
 FONTS = {
+    'roboto': "Roboto,Arial,sans-serif",
     'optima': "Optima,Candara,'Source Sans 3',Arial,sans-serif",
     'palatino': "'TeX Gyre Pagella',Palatino,'Palatino Linotype',serif",
     'source-sans': "'Source Sans 3',Arial,sans-serif",
@@ -25,12 +26,12 @@ def control(key, label, default, minimum=None, maximum=None, step=1, choices=Non
     return result
 
 FONT_CHOICES = list(FONTS)
-FONT_LABELS = ['Optima (system font)', 'TeX Gyre Pagella / Palatino', 'Source Sans 3', 'Inter', 'IBM Plex Sans', 'Source Serif 4', 'Google Sans (display)', 'System UI sans-serif']
+FONT_LABELS = ['Roboto', 'Optima (system font)', 'TeX Gyre Pagella / Palatino', 'Source Sans 3', 'Inter', 'IBM Plex Sans', 'Source Serif 4', 'Google Sans (display)', 'System UI sans-serif']
 GROUPS = [
     dict(key='typography', label='Typography', fields=[
-        control('body_font', 'Body typeface', 'palatino', choices=FONT_CHOICES, labels=FONT_LABELS),
-        control('heading_font', 'Heading typeface', 'palatino', choices=FONT_CHOICES, labels=FONT_LABELS),
-        control('nav_font', 'Navigation typeface', 'source-sans', choices=FONT_CHOICES, labels=FONT_LABELS),
+        control('body_font', 'Body typeface', 'roboto', choices=FONT_CHOICES, labels=FONT_LABELS),
+        control('heading_font', 'Heading typeface', 'roboto', choices=FONT_CHOICES, labels=FONT_LABELS),
+        control('nav_font', 'Navigation typeface', 'roboto', choices=FONT_CHOICES, labels=FONT_LABELS),
         control('body_size', 'Body and minimum text size', 16, 16, 22),
         control('heading_size', 'Main heading size', 44, 32, 60),
         control('section_size', 'Section heading size', 26, 22, 36),

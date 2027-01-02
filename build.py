@@ -2,7 +2,7 @@
 """Build the current academic website with Python's standard library."""
 from news_format import render_news_text
 from gallery import render_gallery
-from person_cards import render_people
+from person_cards import render_people, render_profile
 from project_portfolio import project_cards, project_detail
 import hashlib
 import json
@@ -38,7 +38,7 @@ papers=sorted(load('publications'),key=lambda x:x['year'],reverse=True)
 projects=load('projects'); teaching=load('teaching'); lab=load('lab')
 people=[person for person in load('people') if person.get('approved') is True]
 name_heading=e(profile['name'])+(f' <span class="chinese-name" lang="zh-Hans">{e(profile["name_chinese"])}</span>' if profile.get('name_chinese') else '')
-FONTS=[('google-sans','Google Sans + system sans-serif','Previous design. Locally hosted Google Sans for headings with the system UI sans-serif for body text and navigation.'),('optima','Optima','Previous design. Uses installed Optima, with Candara and locally hosted Source Sans 3 as fallbacks.'),('source-sans','Source Sans 3','Warm, readable, understated sans-serif alternative.'),('inter','Inter','Crisp and modern, with a clean sans-serif hierarchy.'),('plex','IBM Plex Sans','A distinctive technical character, well suited to systems research.'),('serif','Source Serif 4 + Source Sans 3','Contemporary serif headings with readable sans-serif body text.'),('palatino','TeX Gyre Pagella / Palatino','Academic serif alternative. Locally hosted TeX Gyre Pagella for body and headings, with Palatino as fallback. Navigation uses Source Sans 3.')]
+FONTS=[('roboto','Roboto','Current design. Locally hosted Roboto, regular for body text and Light for headings.'),('google-sans','Google Sans + system sans-serif','Previous design. Locally hosted Google Sans for headings with the system UI sans-serif for body text and navigation.'),('optima','Optima','Previous design. Uses installed Optima, with Candara and locally hosted Source Sans 3 as fallbacks.'),('source-sans','Source Sans 3','Warm, readable, understated sans-serif alternative.'),('inter','Inter','Crisp and modern, with a clean sans-serif hierarchy.'),('plex','IBM Plex Sans','A distinctive technical character, well suited to systems research.'),('serif','Source Serif 4 + Source Sans 3','Contemporary serif headings with readable sans-serif body text.'),('palatino','TeX Gyre Pagella / Palatino','Previous design. Locally hosted TeX Gyre Pagella for body and headings, with Palatino as fallback. Navigation uses Source Sans 3.')]
 
 def link(label,url,cls=''):
     return f'<a class="{e(cls)}" href="{e(url)}">{e(label)}</a>'
@@ -107,10 +107,9 @@ def paperlist(items):
 def intro(title,desc=''): return f'<div class="page-intro"><h1>{e(title)}</h1>'+(f'<p class="intro-description">{e(desc)}</p>' if desc else '')+'</div>'
 
 bio=''.join('<p>'+e(p)+'</p>' for p in profile['bio'])
-bio=bio.replace('High-Performance Data Intensive (HPDi) Lab','<a class="bio-lab-link" href="lab.html">High-Performance Data Intensive (HPDi) Lab</a>')
+bio=bio.replace('High-Performance Data-Intensive (HPDi) Lab','<a class="bio-lab-link" href="lab.html">High-Performance Data-Intensive (HPDi) Lab</a>')
 research='<ul class="research-list">'+''.join('<li>'+e(x)+'</li>' for x in profile['interests'])+'</ul>'
-profile_card=f'''<div class="profile-card"><h1>{name_heading}</h1><address><p>{e(profile['role'])}</p><p>{e(profile['department'])}</p><p>{e(profile['university'])}</p><p>{link(profile['email'],'mailto:'+profile['email'])}</p><p>{e(profile['office'])}</p><p>{link('Google Scholar',profile['scholar'])}</p></address></div>'''
-main_intro=f'''<section class="home-intro" id="about"><div class="home-side"><img class="portrait" src="assets/jinzhen-wang.jpg" alt="Jinzhen Wang" width="520" height="440">{profile_card}</div><div class="home-text"><div class="bio">{bio}</div>{research}<p class="recruiting-inline"><strong>Prospective students</strong> · Explore {link('HPDi Lab','lab.html')} for research opportunities.</p></div></section>'''
+main_intro=f'''<section class="home-intro" id="about">{render_profile(profile,name_heading,'assets/')}<div class="home-text"><div class="bio">{bio}</div>{research}</div></section>'''
 
 author_legend=f'<p class="author-legend"><span class="student-author">Underlined</span> names are HPDi Lab students.</p>'
 pubbody=intro('Publications')+f'<div class="page-note">{author_legend}{link("Google Scholar →",profile["scholar"])}</div>'
@@ -129,14 +128,15 @@ for key,label,description in [('kai','楷体','Regular script · LXGW WenKai'),(
     fontbody+=f'<article class="name-font-sample"><h3>{e(label)}</h3><p class="chinese-name" data-name-font="{key}" lang="zh-Hans">{e(profile["name_chinese"])}</p><p>{e(description)}</p>'+link('Preview on homepage →','index.html?chinese-font='+key)+'</article>'
 fontbody+='</div></section>'
 for key,name,desc in FONTS:
-    fontbody+=f'''<section class="font-sample" data-font="{key}"><div class="font-sample-label"><span>{e(name)}</span>{link('Preview full website →','index.html?font='+key+'&preview=fonts')}</div><h2>Jinzhen Wang</h2><h3>High-performance computing & scientific data</h3><p>I lead the High-Performance Data Intensive Lab at UNC Charlotte. My research focuses on data reduction, compression, and parallel and distributed systems.</p><p class="sample-paper">DeepCQ: A Two-Stage Deep-Surrogate Framework for Lossy Compression Quality Prediction</p><p class="font-sample-description">{e(desc)}</p></section>'''
+    fontbody+=f'''<section class="font-sample" data-font="{key}"><div class="font-sample-label"><span>{e(name)}</span>{link('Preview full website →','index.html?font='+key+'&preview=fonts')}</div><h2>Jinzhen Wang</h2><h3>High-performance computing & scientific data</h3><p>I lead the High-Performance Data-Intensive Lab at UNC Charlotte. My research focuses on data reduction, compression, and parallel and distributed systems.</p><p class="sample-paper">DeepCQ: A Two-Stage Deep-Surrogate Framework for Lossy Compression Quality Prediction</p><p class="font-sample-description">{e(desc)}</p></section>'''
 lab_about=e(lab['mission']).replace(e(profile['name']),link(profile['name'],'index.html'),1)
 lab_photo=f'<img class="lab-photo" src="assets/{e(lab["photo"])}" alt="{e(lab["photo_alt"])}" width="640" height="480">' if lab.get('photo') else ''
-labbody=f'''<section class="lab-hero{' has-photo' if lab_photo else ''}" id="lab-overview"><h1>{e(profile['lab'])}</h1><div class="lab-intro"><p class="lab-mission">{lab_about}</p>{lab_photo}</div></section>'''
+recruiting=f'''<p class="recruiting-inline"><strong>Prospective students</strong> · {e(lab['recruiting'].strip())} Contact {link(profile['name'],'mailto:'+profile['email'])}.</p>''' if lab.get('recruiting') else ''
+labbody=f'''<section class="lab-hero{' has-photo' if lab_photo else ''}" id="lab-overview"><h1 class="visually-hidden">{e(profile['lab'])}</h1><div class="lab-intro"><p class="lab-mission">{lab_about}</p>{lab_photo}</div>{recruiting}</section>'''
 selected=[p for p in papers if p.get('selected')]
 labbody+=news_section+section('Selected Publications',author_legend+paperlist(selected),'publications.html','All publications →',anchor='selected-publications')
 gallery=load('gallery')
-peoplebody=intro('Team')+render_people(profile,people,'__PERSON_ASSET__')+(f'<p class="end-note">{link("Lab photos →","gallery.html")}</p>' if gallery else '')
+peoplebody='<h1 class="visually-hidden">Team</h1>'+render_people(profile,people,papers,'__PERSON_ASSET__',settings.get('show_student_topics',True))+(f'<p class="end-note">{link("Lab photos →","gallery.html")}</p>' if gallery else '')
 def sponsor_logo(sponsor,asset=None):
     if not sponsor.get('logo'):return ''
     prefix=asset or '__SPONSOR_ASSET__'

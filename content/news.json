@@ -2,12 +2,6 @@
   {
     "date": "2026-09",
     "kind": "Paper",
-    "text": "<em>PRISM: Lightweight Surrogation for Lossy Compression Quality Prediction</em> is accepted and to appear at PDSW'26. Congratulations to Adelina and team!",
-    "url": ""
-  },
-  {
-    "date": "2026-09",
-    "kind": "Paper",
     "text": "<em>Compressor-Aware Feature Analysis and Learning-Based Performance Prediction for Scientific Data Compression</em> is now published in the Journal of Artificial Intelligence for Automation. Congratulations to Zhenlu Qin and our co-authors!",
     "url": "https://doi.org/10.53941/jaia.2026.100013"
   },
@@ -47,11 +41,6 @@
     "url": "https://submit-nairr.xras.org/"
   },
   {
-    "date": "2025-08",
-    "kind": "Paper",
-    "text": "<em>Rethinking the Potential of Layer Freezing for Efficient DNN Training</em> is available on arXiv."
-  },
-  {
     "date": "2025-06",
     "kind": "Paper",
     "text": "NeurLZ has been accepted at ICS 2025.",
@@ -79,18 +68,6 @@
     "text": "QualityNet has been accepted at IEEE BigData 2024. Congratulations to Khondoker Mirazul Mumenin and our collaborators!"
   },
   {
-    "date": "2024-09",
-    "kind": "Paper",
-    "text": "How should we compare compressors fairly? Our short paper, <em>A Generic Performance Metric for Scientific Data Compression</em>, appears at IEEE e-Science 2024.",
-    "url": "https://doi.org/10.1109/e-science62913.2024.10678705"
-  },
-  {
-    "date": "2024-06",
-    "kind": "Paper",
-    "text": "<em>GWLZ: A Group-wise Learning-based Lossy Compression Framework for Scientific Data</em> appears at the FlexScience 2024 workshop. Congratulations to Wenqi Jia and our collaborators!",
-    "url": "https://doi.org/10.1145/3659995.3660041"
-  },
-  {
     "date": "2024-06",
     "kind": "Service",
     "text": "Dr. Wang is organizing NRDPISI-1 in conjunction with eScience 2024."
@@ -114,11 +91,6 @@
     "date": "2023-02",
     "kind": "Paper",
     "text": "Improving Progressive Retrieval for HPC Scientific Data using Deep Neural Network has been accepted at ICDE 2023."
-  },
-  {
-    "date": "2022-09",
-    "kind": "Paper",
-    "text": "Our study of lossy data reduction and cosmology volume rendering has been accepted at DRBSD-8."
   },
   {
     "date": "2022-09",

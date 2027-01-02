@@ -78,6 +78,41 @@
     "citation_source": "https://api.crossref.org/works/10.1145/3787109.3816394"
   },
   {
+    "id": "prism2026",
+    "year": 2026,
+    "title": "PRISM: Lightweight Surrogation for Lossy Compression Quality Prediction",
+    "authors": "Adelina Zheng, Dong Dai, Sheng Di, Franck Cappello, Jinzhen Wang",
+    "venue": "International Parallel Data Systems Workshop",
+    "short": "PDSW",
+    "selected": false,
+    "links": [
+      {
+        "label": "Program",
+        "url": "https://sc26.conference-program.com/?post_type=page&p=16&id=ws_pdsw108&sess=sess129"
+      }
+    ],
+    "note": "",
+    "citation_source": "https://www.pdsw.org/index.shtml"
+  },
+  {
+    "id": "locaa2026",
+    "year": 2026,
+    "title": "LOCAA: An Agentic System for Automated Lossy Compressor Tuning",
+    "authors": "Khondoker Mirazul Mumenin, Dong Dai, Sheng Di, Franck Cappello, Jinzhen Wang",
+    "venue": "arXiv preprint arXiv:2610.10487",
+    "short": "arXiv",
+    "selected": false,
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2610.10487"
+      }
+    ],
+    "note": "",
+    "bibtex": "@misc{locaa2026,\n  title = {{LOCAA: An Agentic System for Automated Lossy Compressor Tuning}},\n  author = {Mumenin, Khondoker Mirazul and Dai, Dong and Di, Sheng and Cappello, Franck and Wang, Jinzhen},\n  year = {2026},\n  eprint = {2610.10487},\n  archivePrefix = {arXiv},\n  primaryClass = {cs.DC},\n  url = {https://arxiv.org/abs/2610.10487}\n}",
+    "citation_source": "https://arxiv.org/abs/2610.10487"
+  },
+  {
     "id": "neurlz2025",
     "year": 2025,
     "title": "NeurLZ: An Online Neural Learning-Based Method to Enhance Scientific Lossy Compression",
@@ -416,7 +451,7 @@
     "id": "autoencoder2021",
     "year": 2021,
     "title": "High-ratio lossy compression: Exploring the autoencoder to compress scientific data",
-    "authors": "Tong Liu, Jinzhen Wang, Qing Liu, Xubin He",
+    "authors": "Tong Liu, Jinzhen Wang, Qing Liu, Shakeel Alibhai, Tao Lu, Xubin He",
     "venue": "IEEE Transactions on Big Data",
     "short": "IEEE TBD",
     "links": [
