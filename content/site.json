@@ -6,6 +6,7 @@
   "show_projects": false,
   "home_news": 5,
   "show_student_topics": false,
+  "show_course_descriptions": false,
   "navigation": [
     {
       "label": "Projects",

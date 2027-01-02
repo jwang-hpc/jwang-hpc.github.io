@@ -125,7 +125,7 @@ for y in sorted({p['year'] for p in papers},reverse=True): pubbody+=section(y,pa
 projbody=intro('Projects')+project_cards(projects)
 course_content=''
 for t in teaching:
-    course_content+=f'''<article class="course"><h2>{link(t['title'],t['url']) if t.get('url') else e(t['title'])}</h2><p class="course-code">{e(t['code'])} · {e(t['institution'])} · {e(t['terms'])}</p>{f'<p>{e(t["description"])}</p>' if t.get('description') else ''}</article>'''
+    course_content+=f'''<article class="course"><h2>{link(t['title'],t['url']) if t.get('url') else e(t['title'])}</h2><p class="course-code">{e(t['code'])} · {e(t['institution'])} · {e(t['terms'])}</p>{f'<p>{e(t["description"])}</p>' if t.get('description') and settings.get('show_course_descriptions',True) else ''}</article>'''
 teachbody=intro('Teaching')+course_content
 newsbody=intro('News')
 for y in sorted({n['date'][:4] for n in news},reverse=True): newsbody+=section(y,newslist([n for n in news if n['date'].startswith(y)]))
