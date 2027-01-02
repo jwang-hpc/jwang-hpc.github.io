@@ -111,7 +111,7 @@ def paperlist(items):
 
 def intro(title,desc=''): return f'<div class="page-intro"><h1>{e(title)}</h1>'+(f'<p class="intro-description">{e(desc)}</p>' if desc else '')+'</div>'
 
-bio=highlight(''.join('<p>'+e(p)+'</p>' for p in profile['bio']),profile.get('keywords',[]))
+bio=''.join('<p>'+e(p)+'</p>' for p in profile['bio'])
 bio=bio.replace('High-Performance Data-Intensive (HPDi) Lab','<a class="bio-lab-link" href="lab.html">High-Performance Data-Intensive (HPDi) Lab</a>')
 main_intro=f'''<section class="home-intro" id="about">{render_profile(profile,name_heading,'assets/')}<div class="home-text"><div class="bio">{bio}</div></div></section>'''
 
@@ -144,7 +144,7 @@ for key,label,description in [('kai','楷体','Regular script · LXGW WenKai'),(
 fontbody+='</div></section>'
 for key,name,desc in FONTS:
     fontbody+=f'''<section class="font-sample" data-font="{key}"><div class="font-sample-label"><span>{e(name)}</span>{link('Preview full website →','index.html?font='+key+'&preview=fonts')}</div><h2>Jinzhen Wang</h2><h3>High-performance computing & scientific data</h3><p>I lead the High-Performance Data-Intensive Lab at UNC Charlotte. My research focuses on data reduction, compression, and parallel and distributed systems.</p><p class="sample-paper">DeepCQ: A Two-Stage Deep-Surrogate Framework for Lossy Compression Quality Prediction</p><p class="font-sample-description">{e(desc)}</p></section>'''
-lab_about=highlight(e(lab['mission']),lab.get('keywords',[]))
+lab_about=e(lab['mission'])
 for words,target in lab.get('mission_links',{}).items():
     lab_about=re.sub(r'\b'+re.escape(e(words))+r'\b',lambda m:link(m[0],target),lab_about,count=1)
 lab_photo=f'<img class="lab-photo" src="assets/{e(lab["photo"])}" alt="{e(lab["photo_alt"])}" width="640" height="480">' if lab.get('photo') else ''

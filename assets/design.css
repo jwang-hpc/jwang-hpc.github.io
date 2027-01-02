@@ -211,7 +211,7 @@ body .cv-list .cv-label,body .cv-list p+p{color:var(--muted)}
 html{scroll-behavior:auto}
 
 /* Text roles: each style has one job. Black is running text and gray is secondary facts.
-   Color: venue tags, venues and funders, lab members' names, research topics.
+   Color: venue tags, venues and funders, lab members' names.
    Bold: the name of an entry (paper, person, course, position, grant), never an author.
    Italic: a title inside a sentence. Underline: links only. */
 body .key,body .paper-venue,body #people .person-line a[title]{color:var(--key)}

@@ -3,8 +3,8 @@ import copy
 import math
 import re
 
-LIGHT = dict(accent='#111111', gold='#111111', paper='#FFFFFF', ink='#1A1A1A', muted='#5F5F5F', line='#E2E2E2', key='#A3262E', **{'accent-soft': '#F5F5F5'})
-DARK = dict(accent='#F2F2F2', gold='#F2F2F2', paper='#161616', ink='#E6E6E6', muted='#A8A8A8', line='#363636', key='#F2938C', **{'accent-soft': '#242424'})
+LIGHT = dict(accent='#111111', gold='#111111', paper='#FFFFFF', ink='#1A1A1A', muted='#5F5F5F', line='#E2E2E2', key='#85161C', **{'accent-soft': '#F5F5F5'})
+DARK = dict(accent='#F2F2F2', gold='#F2F2F2', paper='#161616', ink='#E6E6E6', muted='#A8A8A8', line='#363636', key='#FFB3AB', **{'accent-soft': '#242424'})
 FONTS = {
     'roboto': "Roboto,Arial,sans-serif",
     'optima': "Optima,Candara,'Source Sans 3',Arial,sans-serif",
