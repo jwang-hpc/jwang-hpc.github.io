@@ -35,9 +35,8 @@ Desktop.ini
 # Local logs
 *.log
 
-# Photos and the CV stay on the owner's computer: this repository is public
-/assets/slides/
-/content/slides.json
+# Original photos and the CV stay on the owner's computer: this repository is public.
+# Only the cropped web copies in assets/slides/ are published.
 /assets/gallery/
 /assets/people/team/
 /assets/cv/

@@ -72,6 +72,6 @@ workflow. It only runs on a schedule once it is on `main`.
 
 ## Photos and PDFs
 
-Lab photos and the CV are never committed: `.gitignore` keeps them on the owner's
-computer, so they show in a local build and not on the live site. Paper PDFs are
+Original photos and the CV are never committed: `.gitignore` keeps them on the
+owner's computer. Only cropped, metadata-stripped copies in `assets/slides/` are published. Paper PDFs are
 plain files in `assets/papers/`; keep each under 10 MB.

@@ -76,12 +76,12 @@ Git exit status. stamp-updated.yml stamps the update date on local-design pushes
 Design settings live in content/design.json (validated by design.py, which also
 generates the design tokens). Styling changes go in assets/*.css.
 
-The owner does not want lab photos or the CV on GitHub. .gitignore covers assets/cv/, assets/slides/,
-assets/gallery/, assets/people/team/ and content/slides.json; never force-add them. Team portraits in
-assets/people/ are published. Paper PDFs go in assets/papers/<id>.pdf.
+The owner does not want original photos or the CV on GitHub. .gitignore covers assets/cv/, assets/gallery/
+and assets/people/team/ (the originals); never force-add them. The cropped slideshow pictures in
+assets/slides/ and the team portraits in assets/people/ are published. Paper PDFs go in assets/papers/<id>.pdf.
 The rotating pictures at the top of the lab home are listed in content/slides.json, in order, as
 {"image": "file.jpg", "alt": "What the picture shows"}; the files go in assets/slides/ (2000 x 1000 px,
-metadata-stripped JPEG). Other shapes are cropped to 2:1 around the center. Without that file the slideshow is hidden, as on the live site.
+metadata-stripped JPEG). Other shapes are cropped to 2:1 around the center. An empty or missing list hides the slideshow.
 
 ## Citations and Google Scholar
 
