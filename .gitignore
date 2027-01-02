@@ -34,3 +34,12 @@ Desktop.ini
 
 # Local logs
 *.log
+
+# Photos and the CV stay on the owner's computer: this repository is public
+/assets/slides/
+/content/slides.json
+/assets/gallery/
+/assets/people/team/
+/assets/cv/
+*[Cc][Vv]*.pdf
+*[Rr]esume*.pdf

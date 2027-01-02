@@ -32,8 +32,7 @@ Never edit generated `dist/` files; the build deletes and regenerates them.
 - `build.py` and the renderer modules (`gallery.py`, `person_cards.py`,
   `project_portfolio.py`, `news_format.py`, `publication_format.py`) generate the pages.
 - `assets/` — styles, scripts, self-hosted fonts (see `assets/fonts/README.md`),
-  images, CV (`assets/cv/jinzhen-wang.pdf`), paper PDFs (`assets/papers/<id>.pdf`)
-  and gallery photos (`assets/gallery/`).
+  images and paper PDFs (`assets/papers/<id>.pdf`).
 
 ## Papers and citations
 
@@ -73,6 +72,6 @@ workflow. It only runs on a schedule once it is on `main`.
 
 ## Photos and PDFs
 
-Gallery photos should be JPEG, metadata-stripped and at most 2000 px on the
-longest side before committing. Paper PDFs and the CV are plain files in
-`assets/`; keep each under 10 MB.
+Lab photos and the CV are never committed: `.gitignore` keeps them on the owner's
+computer, so they show in a local build and not on the live site. Paper PDFs are
+plain files in `assets/papers/`; keep each under 10 MB.

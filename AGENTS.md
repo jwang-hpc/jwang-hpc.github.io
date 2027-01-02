@@ -35,7 +35,7 @@ for full-width text, and never use stock or generated people.
 
 Preserve the single reading column. The homepage opens with
 the portrait, with the name (the h1, at 30px), headline, then Email, Phone and Office lines as plain text (Scholar is hidden by "show_scholar" in profile.json)
-beside it (no CV link; the PDF stays in assets/cv/), then the biography at full width, then Experience, Education, Grants and Service
+beside it (no CV link), then the biography at full width, then Experience, Education, Grants and Service
 from content/profile.json, taken from the owner's CV (no dollar amounts, talks or student committees); it has no News and no list of research areas. The Team page
 (h1 visually hidden) opens with Principal Investigator, in the same format
 as the students and with the homepage's contact lines (profile_lines) but no Google Scholar or Chinese name, then PhD Students and Alumni, two per row, photo beside text. Each student
@@ -76,11 +76,12 @@ Git exit status. stamp-updated.yml stamps the update date on local-design pushes
 Design settings live in content/design.json (validated by design.py, which also
 generates the design tokens). Styling changes go in assets/*.css.
 
-The CV lives at assets/cv/jinzhen-wang.pdf, paper PDFs at assets/papers/<id>.pdf.
-Gallery photos go in assets/gallery/ as metadata-stripped JPEGs, at most 2000 px.
+The owner does not want lab photos or the CV on GitHub. .gitignore covers assets/cv/, assets/slides/,
+assets/gallery/, assets/people/team/ and content/slides.json; never force-add them. Team portraits in
+assets/people/ are published. Paper PDFs go in assets/papers/<id>.pdf.
 The rotating pictures at the top of the lab home are listed in content/slides.json, in order, as
 {"image": "file.jpg", "alt": "What the picture shows"}; the files go in assets/slides/ (2000 x 1000 px,
-metadata-stripped JPEG). Other shapes are cropped to 2:1 around the center. An empty list hides the slideshow.
+metadata-stripped JPEG). Other shapes are cropped to 2:1 around the center. Without that file the slideshow is hidden, as on the live site.
 
 ## Citations and Google Scholar
 
