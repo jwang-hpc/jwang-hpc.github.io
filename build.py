@@ -88,7 +88,7 @@ def newslist(items):
     rows=[]
     for n in items:
         date=datetime.strptime(n['date'],'%Y-%m').strftime('%b %Y')
-        text=highlight(render_news_text(n['text']),n.get('keywords',[])+team)
+        text=highlight(render_news_text(n['text']),n.get('keywords',[]))
         if n.get('url'): text=f'<a href="{e(n["url"])}">{text}</a>'
         rows.append(f'<li class="news-item"><time datetime="{n["date"]}">{date}</time><div><span class="news-kind">{e(n["kind"])}</span><p>{text}</p></div></li>')
     return '<ul class="news-list">'+''.join(rows)+'</ul>'
