@@ -3,8 +3,8 @@ import copy
 import math
 import re
 
-LIGHT = dict(accent='#111111', gold='#111111', paper='#FFFFFF', ink='#1A1A1A', muted='#5F5F5F', line='#E2E2E2', key='#85161C', **{'accent-soft': '#F5F5F5'})
-DARK = dict(accent='#F2F2F2', gold='#F2F2F2', paper='#161616', ink='#E6E6E6', muted='#A8A8A8', line='#363636', key='#FFB3AB', **{'accent-soft': '#242424'})
+LIGHT = dict(accent='#111111', gold='#111111', paper='#FFFFFF', ink='#1A1A1A', muted='#5F5F5F', line='#E2E2E2', key='#85161C', school='#2E5E3E', **{'accent-soft': '#F5F5F5'})
+DARK = dict(accent='#F2F2F2', gold='#F2F2F2', paper='#161616', ink='#E6E6E6', muted='#A8A8A8', line='#363636', key='#FFB3AB', school='#9CCBA5', **{'accent-soft': '#242424'})
 FONTS = {
     'roboto': "Roboto,Arial,sans-serif",
     'optima': "Optima,Candara,'Source Sans 3',Arial,sans-serif",
@@ -49,7 +49,7 @@ GROUPS = [
         control('portrait_position', 'Portrait position on desktop', 'original', choices=['original', 'left', 'right'], labels=['Follow the selected layout', 'Left', 'Right']),
     ]),
 ]
-COLOR_LABELS = dict(accent='Links / accent', gold='Section markers', paper='Background', ink='Body text', muted='Secondary text', line='Borders', key='Key information', **{'accent-soft': 'Secondary surface'})
+COLOR_LABELS = dict(accent='Links / accent', gold='Section markers', paper='Background', ink='Body text', muted='Secondary text', line='Borders', key='Key information', school='Department and school links', **{'accent-soft': 'Secondary surface'})
 for key, label, palette in [('light', 'Light mode colors', LIGHT), ('dark', 'Dark mode colors', DARK)]:
     GROUPS.append(dict(key=key, label=label, fields=[dict(key=name, label=COLOR_LABELS[name], type='color', required=True, default=value) for name, value in palette.items()]))
 DEFAULTS = {group['key']: {field['key']: field['default'] for field in group['fields']} for group in GROUPS}
@@ -88,7 +88,7 @@ def validate_design(data):
         errors.append('Chinese name size must be at least the minimum text size.')
     for mode in ('light', 'dark'):
         palette = data[mode]
-        for foreground in ('ink', 'muted', 'accent', 'key'):
+        for foreground in ('ink', 'muted', 'accent', 'key', 'school'):
             for background in ('paper', 'accent-soft'):
                 ratio = contrast(palette[foreground], palette[background])
                 if ratio < 4.5:

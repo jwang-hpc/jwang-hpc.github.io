@@ -27,7 +27,8 @@
     "muted": "#5F5F5F",
     "line": "#E2E2E2",
     "accent-soft": "#F5F5F5",
-    "key": "#85161C"
+    "key": "#85161C",
+    "school": "#2E5E3E"
   },
   "dark": {
     "accent": "#F2F2F2",
@@ -37,6 +38,7 @@
     "muted": "#A8A8A8",
     "line": "#363636",
     "accent-soft": "#242424",
-    "key": "#FFB3AB"
+    "key": "#FFB3AB",
+    "school": "#9CCBA5"
   }
 }
