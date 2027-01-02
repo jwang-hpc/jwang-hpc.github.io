@@ -3,20 +3,20 @@
     "body_font": "roboto",
     "heading_font": "roboto",
     "nav_font": "roboto",
-    "body_size": 18,
-    "heading_size": 48,
-    "section_size": 28,
-    "chinese_size": 30,
+    "body_size": 16,
+    "heading_size": 43,
+    "section_size": 25,
+    "chinese_size": 27,
     "line_height": 1.6
   },
   "spacing": {
-    "paragraph_gap": 12,
-    "section_gap": 32,
-    "publication_gap": 18
+    "paragraph_gap": 11,
+    "section_gap": 29,
+    "publication_gap": 16
   },
   "layout": {
-    "page_width": 1040,
-    "portrait_size": 200,
+    "page_width": 940,
+    "portrait_size": 180,
     "portrait_position": "original"
   },
   "light": {

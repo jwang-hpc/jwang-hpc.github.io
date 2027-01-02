@@ -44,8 +44,8 @@ body .site-header .institution-logos{margin-inline-end:auto}
 body .site-footer .last-update{display:inline}
 
 /* Lab directory: photo beside plain text, two people per row; grouped under section headings. */
-body #people .people-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px;align-items:start}
-body #people .person-card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:start;padding:0;border:0;min-width:0}
+body #people .people-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 32px;align-items:start}
+body #people .person-card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start;padding:0;border:0;min-width:0}
 /* Personal details are single-spaced here and beside the homepage portrait. */
 body #people .person-wide{grid-column:1/-1}
 body #people .person-text h3{margin:0 0 2px;line-height:var(--d-line-height)!important}
@@ -53,8 +53,8 @@ body #people .person p{margin:0;line-height:var(--d-line-height)!important;overf
 body #people .person-line{color:var(--muted)}
 body #people .person-wide .person-line{color:var(--ink)}
 body #people .section:first-child{margin-top:0}
-body #people .person-portrait{position:relative;width:132px;height:132px}
-body #people .person-photo,body #people .person-photo-placeholder{display:block;width:132px;height:132px;object-fit:cover;border-radius:4px;background:var(--accent-soft)}
+body #people .person-portrait{position:relative;width:120px;height:120px}
+body #people .person-photo,body #people .person-photo-placeholder{display:block;width:120px;height:120px;object-fit:cover;border-radius:4px;background:var(--accent-soft)}
 body #people .person-photo-placeholder{display:flex;justify-content:center;align-items:center;color:var(--muted)}
 body .person-photo-placeholder .lab-mark{display:block;width:58%;color:var(--ink)}
 body .person-photo-placeholder svg{display:block;width:100%;height:auto}
@@ -71,15 +71,15 @@ body main a.portfolio-card,body main a.sponsor-logo-panel{text-decoration:none}
 body main .news-item a:not(:hover){text-decoration:none}
 /* The visible gap from the header to the first content is the same on every page: the shell sets it, and
    text pulls up by the blank space above its capitals so it lines up with a photo's top edge. */
-body .page-shell{padding-top:60px}
+body .page-shell{padding-top:54px}
 body .page-intro h1,body #people .section:first-child .section-heading h2{margin-top:-.28em}
 body .lab-hero .lab-mission{margin-top:calc((.35 - var(--d-line-height)*.5)*1em)}
-body .page-intro{margin-bottom:24px}
+body .page-intro{margin-bottom:22px}
 body .lab-hero h1,body .home-intro h1{margin-top:0}
 @media(max-width:700px){body .page-shell{padding-top:40px}body .site-header nav{justify-content:flex-start;gap:2px 20px}}
 body .page-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
 body .page-note .author-legend{margin:0}
-body .course{padding:0;border:0;margin-bottom:28px}
+body .course{padding:0;border:0;margin-bottom:25px}
 body .portfolio-card h2{font-size:calc(var(--d-body-size)*1.2)!important;margin:0 0 4px}
 body .course p{margin:0 0 4px}
 
@@ -87,21 +87,21 @@ body .course p{margin:0 0 4px}
 @media(min-width:601px){body .bio p,body .lab-mission{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
 body .lab-hero{max-width:none}
 body main .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-body .lab-hero .recruiting-inline{margin:20px 0 0}
+body .lab-hero .recruiting-inline{margin:18px 0 0}
 body .lab-mission{margin:0}
 
 /* Homepage introduction: portrait with the contact details beside it, then the biography at full width. */
-body .home-side{display:flex;gap:32px;align-items:flex-start;margin-bottom:24px}
+body .home-side{display:flex;gap:29px;align-items:flex-start;margin-bottom:22px}
 html[data-portrait="right"] .home-side{flex-direction:row-reverse;justify-content:space-between}
 body .home-side .portrait{flex:none;margin:0}
 body .profile-card{min-width:0}
 body .profile-card address{font-style:normal}
-body .profile-card .profile-name{font-family:var(--d-heading-font);font-size:30px!important;font-weight:300;line-height:1.2;margin:0 0 8px}
-body .profile-card .chinese-name{font-size:24px!important;margin-left:10px;white-space:nowrap}
+body .profile-card .profile-name{font-family:var(--d-heading-font);font-size:27px!important;font-weight:300;line-height:1.2;margin:0 0 8px}
+body .profile-card .chinese-name{font-size:22px!important;margin-left:9px;white-space:nowrap}
 body .profile-card p{margin:0;line-height:var(--d-line-height)!important;text-align:start;text-wrap:balance;hyphens:manual;overflow-wrap:anywhere}
 /* Every detail line shares one size, weight and color; only the name is larger. */
 body .profile-card p,body .profile-card p a{color:var(--ink);font-weight:400}
-@media(max-width:700px){body .home-side{gap:18px;align-items:flex-start}body .profile-card .profile-name{font-size:26px!important}}
+@media(max-width:700px){body .home-side{gap:18px;align-items:flex-start}body .profile-card .profile-name{font-size:24px!important}}
 @media(max-width:460px){body .profile-card .chinese-name{display:block;margin-left:0}}
 
 body .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -129,7 +129,7 @@ body .site-footer{width:calc(100% - 60px);max-width:calc(var(--d-page-width) - 6
 body .site-footer p,body .site-footer address{margin-block:0}
 
 body .hpdi-header-logo{display:block;line-height:0}
-body .hpdi-header-logo img{width:240px;max-width:100%;height:auto}
+body .hpdi-header-logo img{width:216px;max-width:100%;height:auto}
 body .hpdi-header-logo .hpdi-logo-dark{display:none}
 html[data-theme="dark"] body .hpdi-header-logo .hpdi-logo-light{display:none}
 html[data-theme="dark"] body .hpdi-header-logo .hpdi-logo-dark{display:block}
@@ -170,7 +170,7 @@ body main a.school:not(:hover){text-decoration:none}
 body .profile-card .school,body #people .person-line .school{white-space:nowrap}
 
 /* Lab home slideshow: one fixed shape, so the page never moves when the picture changes. */
-body .slideshow{margin-bottom:28px}
+body .slideshow{margin-bottom:25px}
 body .slide-frame{position:relative;aspect-ratio:2/1;overflow:hidden;border-radius:4px;touch-action:pan-y pinch-zoom}
 body .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
 body .slide.is-current{opacity:1}
