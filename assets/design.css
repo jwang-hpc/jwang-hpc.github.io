@@ -230,3 +230,4 @@ body .cv-list p:first-child:not(:last-child){font-weight:700}
 body main .news-item a em,body main .news-item a:not(:has(em)) .key{text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1px;text-underline-offset:4px}
 body main a.school{color:var(--school);font-weight:700}
 body main a.school:not(:hover){text-decoration:none}
+body .profile-card .school,body #people .person-line .school{white-space:nowrap}
