@@ -41,11 +41,6 @@
     }
   ],
   "sponsor_thanks": "",
-  "keywords": [
-    "lossy compression",
-    "progressive retrieval",
-    "parallel I/O"
-  ],
   "mission_links": {
     "Jinzhen Wang": "index.html",
     "here": "publications.html"
