@@ -46,7 +46,7 @@ their role in the lab. Topics are hidden for now by "show_student_topics" in con
 everything in color except authors, news dates, venue tags and entry names, italic for a title inside a sentence, underline for links, and the "key" color in
 content/design.json for venues, funders and lab members, not research terms in the introductions. Mark venues and funders in
 news with "keywords" in news.json; Only UNC Charlotte and its departments link to their official sites, in the green "school" color without an underline; the names and
-addresses are in content/institutions.json. Other schools, and every school on the Teaching page, stay plain text. Lab members' names are colored from people.json in author lists only, not in news. Do not put text in tinted or bordered boxes
+addresses are in content/institutions.json. Other schools, and every school on the Teaching page and in the homepage's CV sections, stay plain text. Lab members' names are colored from people.json in author lists only, not in news. Do not put text in tinted or bordered boxes
 (chips, callouts, cards); use type, spacing and thin rules. Do not restore redundant PI links or the removed tagline.
 
 The palette in content/design.json is black and white, with greys and a neutral dark

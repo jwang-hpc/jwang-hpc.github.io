@@ -52,7 +52,7 @@ def versioned(match):
     digest=hashlib.sha256((OUT/'assets'/match[2]).read_bytes()).hexdigest()[:8]
     return f'{match[1]}="assets/{match[2]}?v={digest}"'
 
-def page(filename,title,body,design='classic',description=None,lab_page=False):
+def page(filename,title,body,design='classic',description=None,lab_page=False,unlinked=''):
     d=OUT
     asset='assets/'
     nav=''
@@ -67,6 +67,7 @@ def page(filename,title,body,design='classic',description=None,lab_page=False):
     if filename == 'gallery.html': s=s.replace('</head>', '<link rel="stylesheet" href="assets/gallery.css"><script src="assets/gallery.js" defer></script></head>')
     if filename=='fonts.html': s=s.replace(f'<link rel="stylesheet" href="{asset}design.css">','')
     if filename not in ('fonts.html','teaching.html'): body=link_institutions(body,load('institutions'))
+    body+=unlinked
     shell='page-shell lab-shell' if lab_page else 'page-shell single-column'
     side=''
     if lab_page:
@@ -162,7 +163,7 @@ def sponsor_logo(sponsor,asset=None):
     return f'<a class="sponsor-logo-panel" href="{e(sponsor["url"])}"><img src="{prefix}{e(sponsor["logo"])}" alt="{e(sponsor["name"])} logo" width="240" height="96" loading="lazy"></a>'
 sponsor_cards=''.join(sponsor_logo(sponsor,asset=None) for sponsor in lab.get('sponsors',[]))
 labbody+=section('Sponsors','<p class="sponsor-thanks">'+e(lab['sponsor_thanks'])+'</p><div class="sponsor-grid">'+sponsor_cards+'</div>',anchor='sponsors')
-page('index.html','Home',main_intro+cv_sections)
+page('index.html','Home',main_intro,unlinked=cv_sections)
 page('news.html','News',newsbody)
 page('publications.html','Publications',pubbody)
 if show_projects:
