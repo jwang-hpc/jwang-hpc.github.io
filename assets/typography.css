@@ -13,7 +13,6 @@
 [data-font="palatino"]{--sans:'TeX Gyre Pagella',Palatino,'Palatino Linotype','Book Antiqua',serif;--serif:'TeX Gyre Pagella',Palatino,'Palatino Linotype','Book Antiqua',serif;--heading-weight:400;--heading-spacing:0px}
 [data-font="palatino"] nav,[data-font="palatino"] .eyebrow,[data-font="palatino"] .paper-tools,[data-font="palatino"] .profile-links,[data-font="palatino"] .contact{font-family:'Source Sans 3',Arial,sans-serif}
 [data-font="palatino"] .bio p{line-height:1.65}
-[data-font="palatino"] .authors strong{font-weight:700}
 body{font-size:16px;font-optical-sizing:auto}h1,h2,.identity strong,.profile h2{font-family:var(--serif);font-weight:var(--heading-weight);letter-spacing:var(--heading-spacing)}h1{font-size:44px}h2{font-size:26px}.identity strong{font-size:22px}.profile h2{font-size:24px}.bio p{line-height:1.8}.paper h3{font-size:16px;font-weight:600}.authors,.venue-full{font-size:16px}.news-item p{font-size:16px}.course p{font-size:16px}body[data-design="classic"] .home-intro{margin-bottom:38px}
 .site-header{position:sticky;top:0;z-index:5;background:var(--paper)}.header-inner{min-height:76px}nav a{padding:25px 0 21px}section[id]{scroll-margin-top:105px}.profile{top:115px}.course h3{font-family:var(--serif);font-size:24px;font-weight:var(--heading-weight);margin:5px 0 9px}
 .font-preview{border:1px solid var(--line);background:var(--accent-soft);padding:16px 18px;margin-bottom:30px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:16px}.font-preview-title{display:flex;justify-content:space-between;gap:12px}.font-preview-title strong{font-size:16px}.font-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 9px}.font-buttons button{background:var(--paper);color:var(--accent);border:1px solid var(--line);padding:6px 10px;cursor:pointer;font-size:16px;border-radius:2px}.font-buttons button[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}#font-description{margin:0;color:var(--muted);font-size:16px}
@@ -26,7 +25,7 @@ body{font-size:16px;font-optical-sizing:auto}h1,h2,.identity strong,.profile h2{
 @media(max-width:700px){.lab-shell{padding:30px 22px 45px}.lab-hero h1{font-size:38px}.lab-full-name{font-size:21px}.lab-mission{font-size:16px}.research-themes{grid-template-columns:1fr;gap:14px}.research-themes p{margin-bottom:6px}.recruiting-inline{font-size:16px}.lab-shell .font-preview{margin-bottom:28px}}
 
 /* Author annotations: bold PI, underlined student authors, matching the supplied reference. */
-.student-author{text-decoration-line:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-skip-ink:auto}.author-legend{font-size:16px;color:var(--muted);margin:0 0 8px;line-height:1.6}.author-legend strong,.authors strong{font-weight:700;color:var(--ink)}
+.author-legend{font-size:16px;color:var(--muted);margin:0 0 8px;line-height:1.6}
 
 /* Primary page: single reading column. */
 .page-shell.single-column{display:block;max-width:940px}

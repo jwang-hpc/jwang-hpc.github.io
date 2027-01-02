@@ -3,13 +3,19 @@
     "date": "2026-09",
     "kind": "Paper",
     "text": "<em>Compressor-Aware Feature Analysis and Learning-Based Performance Prediction for Scientific Data Compression</em> is now published in the Journal of Artificial Intelligence for Automation. Congratulations to Zhenlu Qin and our co-authors!",
-    "url": "https://doi.org/10.53941/jaia.2026.100013"
+    "url": "https://doi.org/10.53941/jaia.2026.100013",
+    "keywords": [
+      "Journal of Artificial Intelligence for Automation"
+    ]
   },
   {
     "date": "2026-08",
     "kind": "Funding",
     "text": "Our NAIRR Pilot project has been funded.",
-    "url": "https://submit-nairr.xras.org/"
+    "url": "https://submit-nairr.xras.org/",
+    "keywords": [
+      "NAIRR Pilot"
+    ]
   },
   {
     "date": "2026-08",
@@ -20,31 +26,46 @@
     "date": "2026-07",
     "kind": "Funding",
     "text": "Our project <em>CASCADE: Composable Assurance for AI-enabled Scientific Computing with Agentic Error Governance</em> was selected for the first cohort of the DOE Genesis Mission. We are building tools that verify when compressed scientific data is safe for AI models to use. Read more at Inside UNC Charlotte.",
-    "url": "https://inside.charlotte.edu/2026/07/22/unc-charlotte-projects-named-in-first-cohort-of-u-s-department-of-energy-genesis-mission/"
+    "url": "https://inside.charlotte.edu/2026/07/22/unc-charlotte-projects-named-in-first-cohort-of-u-s-department-of-energy-genesis-mission/",
+    "keywords": [
+      "DOE Genesis Mission"
+    ]
   },
   {
     "date": "2026-07",
     "kind": "Paper",
     "text": "<em>DeepCQ: A Two-Stage Deep-Surrogate Framework for Lossy Compression Quality Prediction</em> has been accepted at IEEE Cluster 2026. Congratulations to Khondoker Mirazul Mumenin and our collaborators!",
-    "url": "https://arxiv.org/abs/2512.21433"
+    "url": "https://arxiv.org/abs/2512.21433",
+    "keywords": [
+      "IEEE Cluster 2026"
+    ]
   },
   {
     "date": "2026-06",
     "kind": "Paper",
     "text": "Our work on making layer freezing practical for DNN training, <em>Rethinking the Potential of Layer Freezing for DNN Training Efficiency</em>, appears at GLSVLSI 2026. Congratulations to Chence Yang and all the collaborators!",
-    "url": "https://doi.org/10.1145/3787109.3816394"
+    "url": "https://doi.org/10.1145/3787109.3816394",
+    "keywords": [
+      "GLSVLSI 2026"
+    ]
   },
   {
     "date": "2026-01",
     "kind": "Funding",
     "text": "Our NAIRR Classroom project has been funded.",
-    "url": "https://submit-nairr.xras.org/"
+    "url": "https://submit-nairr.xras.org/",
+    "keywords": [
+      "NAIRR Classroom"
+    ]
   },
   {
     "date": "2025-06",
     "kind": "Paper",
     "text": "NeurLZ has been accepted at ICS 2025.",
-    "url": "https://arxiv.org/abs/2409.05785"
+    "url": "https://arxiv.org/abs/2409.05785",
+    "keywords": [
+      "ICS 2025"
+    ]
   },
   {
     "date": "2024-12",
@@ -55,17 +76,26 @@
     "date": "2024-11",
     "kind": "Paper",
     "text": "<em>Tango: A Cross-layer Approach to Managing I/O Interference over Local Ephemeral Storage</em> appears at SC24 in Atlanta. Congratulations to Zhenbo Qiao and the team!",
-    "url": "https://doi.org/10.1109/sc41406.2024.00020"
+    "url": "https://doi.org/10.1109/sc41406.2024.00020",
+    "keywords": [
+      "SC24"
+    ]
   },
   {
     "date": "2024-11",
     "kind": "Service",
-    "text": "Dr. Wang is serving on the technical program committee of ICDE 2025."
+    "text": "Dr. Wang is serving on the technical program committee of ICDE 2025.",
+    "keywords": [
+      "ICDE 2025"
+    ]
   },
   {
     "date": "2024-10",
     "kind": "Paper",
-    "text": "QualityNet has been accepted at IEEE BigData 2024. Congratulations to Khondoker Mirazul Mumenin and our collaborators!"
+    "text": "QualityNet has been accepted at IEEE BigData 2024. Congratulations to Khondoker Mirazul Mumenin and our collaborators!",
+    "keywords": [
+      "IEEE BigData 2024"
+    ]
   },
   {
     "date": "2024-06",
@@ -80,23 +110,36 @@
   {
     "date": "2023-09",
     "kind": "Service",
-    "text": "Dr. Wang is serving on the technical program committees of SDM 2024 and CCGrid 2024."
+    "text": "Dr. Wang is serving on the technical program committees of SDM 2024 and CCGrid 2024.",
+    "keywords": [
+      "SDM 2024",
+      "CCGrid 2024"
+    ]
   },
   {
     "date": "2023-03",
     "kind": "Paper",
-    "text": "zPerf has been accepted by IEEE Transactions on Computers."
+    "text": "zPerf has been accepted by IEEE Transactions on Computers.",
+    "keywords": [
+      "IEEE Transactions on Computers"
+    ]
   },
   {
     "date": "2023-02",
     "kind": "Paper",
-    "text": "Improving Progressive Retrieval for HPC Scientific Data using Deep Neural Network has been accepted at ICDE 2023."
+    "text": "<em>Improving Progressive Retrieval for HPC Scientific Data using Deep Neural Network</em> has been accepted at ICDE 2023.",
+    "keywords": [
+      "ICDE 2023"
+    ]
   },
   {
     "date": "2022-09",
     "kind": "Paper",
     "text": "Our study of locality-based transfer learning for compression autoencoders is published in the Journal of Network and Computer Applications.",
-    "url": "https://doi.org/10.1016/j.jnca.2022.103452"
+    "url": "https://doi.org/10.1016/j.jnca.2022.103452",
+    "keywords": [
+      "Journal of Network and Computer Applications"
+    ]
   },
   {
     "date": "2022-05",
@@ -106,11 +149,17 @@
   {
     "date": "2019-08",
     "kind": "Paper",
-    "text": "Compression ratio modeling and estimation across error bounds for lossy compression has been accepted by IEEE TPDS."
+    "text": "<em>Compression ratio modeling and estimation across error bounds for lossy compression</em> has been accepted by IEEE TPDS.",
+    "keywords": [
+      "IEEE TPDS"
+    ]
   },
   {
     "date": "2019-05",
     "kind": "Talk",
-    "text": "We presented our work at IPDPS 2019."
+    "text": "We presented our work at IPDPS 2019.",
+    "keywords": [
+      "IPDPS 2019"
+    ]
   }
 ]

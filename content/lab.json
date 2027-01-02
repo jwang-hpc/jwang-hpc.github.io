@@ -40,5 +40,12 @@
       "programs": []
     }
   ],
-  "sponsor_thanks": ""
+  "sponsor_thanks": "",
+  "keywords": [
+    "lossy compression",
+    "progressive retrieval",
+    "parallel I/O",
+    "performance modeling",
+    "AI agents"
+  ]
 }

@@ -42,15 +42,18 @@ as the students and with the homepage's contact lines (profile_lines) but no Goo
 lists, in order: name, term joined, representative work (publication ids in "representative",
 shown as tags such as [Cluster'26]), topic, then schools only, as
 "M.S. School" and "B.S. School"; empty fields are left out. Alumni use the same lines after
-their role in the lab. Topics are hidden for now by "show_student_topics" in content/site.json. Courses on the Teaching page show a title and one line (code, school, every term); descriptions stay in the data, hidden by "show_course_descriptions". The lab mark stands in for a missing photo. Personal details on both pages use the body line height (line_height in content/design.json). Do not put text in tinted or bordered boxes
+their role in the lab. Topics are hidden for now by "show_student_topics" in content/site.json. Courses on the Teaching page show a title and one line (code, school, every term); descriptions stay in the data, hidden by "show_course_descriptions". The lab mark stands in for a missing photo. Personal details on both pages use the body line height (line_height in content/design.json). Text styles each have one job: gray for secondary facts, bold for
+entry names (never authors), italic for a title inside a sentence, underline for links, and the "key" color in
+content/design.json for venues, funders, lab members and research topics. Mark topics and news venues with "keywords" in
+lab.json, profile.json and news.json; lab members' names are colored from people.json. Do not put text in tinted or bordered boxes
 (chips, callouts, cards); use type, spacing and thin rules. Do not restore redundant PI links or the removed tagline.
 
 The palette in content/design.json is black and white, with greys and a neutral dark
-mode; do not reintroduce green or gold. Links are marked by a thin underline. Only
-photos and sponsor logos carry color. Keep all text at least at body size. All text,
+mode; do not reintroduce green or gold. Links are marked by a thin underline. Besides
+photos and sponsor logos, the only color is the brick-red "key". Keep all text at least at body size. All text,
 headings and navigation use locally hosted Roboto, so every visitor sees the same face:
 18px regular (400) body text and navigation, Light (300) page and section headings, and
-bold (700) paper titles and member names. The Chinese
+bold (700) entry names. The Chinese
 name 王金震 uses 行楷 with its local subset; preserve font licenses. Other local
 fonts remain in use by the design settings and typography preview page.
 The header logo is black in light mode and white in dark.

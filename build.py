@@ -77,11 +77,18 @@ def section(title,content,url=None,label=None,cls='',anchor=None):
     attr=f' id="{e(anchor)}"' if anchor else ''
     return f'<section class="section {cls}"{attr}><div class="section-heading"><h2>{e(title)}</h2>{link(label or "View all →",url) if url else ""}</div>{content}</section>'
 
+def highlight(text,words,cls='key'):
+    # Color the listed words in already escaped text, longest first so one never splits another.
+    words=sorted({e(w) for w in words},key=len,reverse=True)
+    return re.sub('|'.join(map(re.escape,words)),lambda m:f'<span class="{cls}">{m[0]}</span>',text) if words else text
+
+team=[profile['name']]+[person['name'] for person in people]
+
 def newslist(items):
     rows=[]
     for n in items:
         date=datetime.strptime(n['date'],'%Y-%m').strftime('%b %Y')
-        text=render_news_text(n['text'])
+        text=highlight(render_news_text(n['text']),n.get('keywords',[])+team)
         if n.get('url'): text=f'<a href="{e(n["url"])}">{text}</a>'
         rows.append(f'<li class="news-item"><time datetime="{n["date"]}">{date}</time><div><span class="news-kind">{e(n["kind"])}</span><p>{text}</p></div></li>')
     return '<ul class="news-list">'+''.join(rows)+'</ul>'
@@ -90,13 +97,11 @@ from bibliography import citation as bib
 
 def paperlist(items):
     rows=[]
-    student_authors=set(settings.get('student_authors',[]))
     for p in items:
         author_parts=[]
         for name in p['authors'].split(', '):
             text=e(name)
-            if name==profile['name']: text=f'<strong>{text}</strong>'
-            if name in student_authors: text=f'<span class="student-author">{text}</span>'
+            if name in team: text=f'<span class="key">{text}</span>'
             author_parts.append(text)
         authors=', '.join(author_parts)
         links=''.join(link(x['label'],x['url']) for x in p.get('links',[]))
@@ -106,7 +111,7 @@ def paperlist(items):
 
 def intro(title,desc=''): return f'<div class="page-intro"><h1>{e(title)}</h1>'+(f'<p class="intro-description">{e(desc)}</p>' if desc else '')+'</div>'
 
-bio=''.join('<p>'+e(p)+'</p>' for p in profile['bio'])
+bio=highlight(''.join('<p>'+e(p)+'</p>' for p in profile['bio']),profile.get('keywords',[]))
 bio=bio.replace('High-Performance Data-Intensive (HPDi) Lab','<a class="bio-lab-link" href="lab.html">High-Performance Data-Intensive (HPDi) Lab</a>')
 main_intro=f'''<section class="home-intro" id="about">{render_profile(profile,name_heading,'assets/')}<div class="home-text"><div class="bio">{bio}</div></div></section>'''
 
@@ -114,12 +119,14 @@ def cv_rows(items):
     # Same row pattern as News: years (or the kind of service) on the left, text on the right.
     rows=''
     for x in items:
-        label,main,detail=(x['year'],e(x['title']),e(x['detail'])) if x.get('year') else (x['title'],e(x['detail']),'')
+        label,main,detail=(x['year'],e(x['title']),e(x['detail'])) if x.get('year') else (x['title'],re.sub(r' (?=20\d\d)','&nbsp;',e(x['detail'])),'')
+        # A grant's funder is key information; the role after it is not.
+        if items is profile.get('grants'): detail='<span class="key">'+detail.replace(' · ','</span> · ',1) if ' · ' in detail else f'<span class="key">{detail}</span>'
         rows+=f'<li><span class="cv-label">{e(label)}</span><div><p>{main}</p>{f"<p>{detail}</p>" if detail else ""}</div></li>'
     return f'<ul class="cv-list">{rows}</ul>'
 cv_sections=''.join(section(title,cv_rows(profile[key]),anchor=key) for title,key in [('Experience','experience'),('Education','education'),('Grants','grants'),('Service','service')] if profile.get(key))
 
-author_legend=f'<p class="author-legend"><span class="student-author">Underlined</span> names are HPDi Lab students.</p>'
+author_legend=f'<p class="author-legend"><span class="key">Highlighted</span> names are HPDi Lab members.</p>'
 pubbody=intro('Publications')+f'<div class="page-note">{author_legend}{link("Google Scholar →",profile["scholar"])}</div>'
 for y in sorted({p['year'] for p in papers},reverse=True): pubbody+=section(y,paperlist([p for p in papers if p['year']==y]))
 projbody=intro('Projects')+project_cards(projects)
@@ -137,7 +144,7 @@ for key,label,description in [('kai','楷体','Regular script · LXGW WenKai'),(
 fontbody+='</div></section>'
 for key,name,desc in FONTS:
     fontbody+=f'''<section class="font-sample" data-font="{key}"><div class="font-sample-label"><span>{e(name)}</span>{link('Preview full website →','index.html?font='+key+'&preview=fonts')}</div><h2>Jinzhen Wang</h2><h3>High-performance computing & scientific data</h3><p>I lead the High-Performance Data-Intensive Lab at UNC Charlotte. My research focuses on data reduction, compression, and parallel and distributed systems.</p><p class="sample-paper">DeepCQ: A Two-Stage Deep-Surrogate Framework for Lossy Compression Quality Prediction</p><p class="font-sample-description">{e(desc)}</p></section>'''
-lab_about=e(lab['mission']).replace(e(profile['name']),link(profile['name'],'index.html'),1)
+lab_about=highlight(e(lab['mission']),lab.get('keywords',[])).replace(e(profile['name']),link(profile['name'],'index.html'),1)
 lab_photo=f'<img class="lab-photo" src="assets/{e(lab["photo"])}" alt="{e(lab["photo_alt"])}" width="640" height="480">' if lab.get('photo') else ''
 recruiting=f'''<p class="recruiting-inline"><strong>Prospective students</strong> · {e(lab['recruiting'].strip())} Contact {link(profile['name'],'mailto:'+profile['email'])}.</p>''' if lab.get('recruiting') else ''
 labbody=f'''<section class="lab-hero{' has-photo' if lab_photo else ''}" id="lab-overview"><h1 class="visually-hidden">{e(profile['lab'])}</h1><div class="lab-intro"><p class="lab-mission">{lab_about}</p>{lab_photo}</div>{recruiting}</section>'''
