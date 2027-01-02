@@ -61,7 +61,7 @@ The header logo is black in light mode and white in dark.
 The footer reads "© <year> Jinzhen Wang"; the year comes from "updated" in profile.json.
 Every page uses assets/hpdi-favicon.svg, black in light mode and near-white in dark.
 Sponsor logos retain proportions, with equal 240×96px boxes in three columns.
-Preserve mobile layouts, theme controls, keyboard access, and team/CV dialogs.
+Preserve mobile layouts, theme controls, keyboard access, and plain portraits on the Team page (no profile pop-ups).
 
 ## Workflow and Git
 

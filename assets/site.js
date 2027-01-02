@@ -35,5 +35,5 @@ applyFont(params.get('font')||document.body.dataset.font);
 document.querySelectorAll('[data-font-choice]').forEach(button=>button.addEventListener('click',()=>{const font=button.dataset.fontChoice;const url=new URL(location.href);url.searchParams.set('font',font);history.replaceState(null,'',url);applyFont(font);}));
 document.querySelectorAll('.copy-citation').forEach(button=>button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(button.previousElementSibling.textContent);button.textContent='Copied';setTimeout(()=>button.textContent='Copy citation',1800);}catch{button.textContent='Select the citation text to copy';}}));
 // Photos cannot be saved from the right-click or long-press menu, or dragged out. Text and logos are not affected.
-const photoArea='.slide-frame,.portrait,.person-portrait,.person-dialog-photo';
+const photoArea='.slide-frame,.portrait,.person-portrait';
 for(const type of ['contextmenu','dragstart'])document.addEventListener(type,event=>{if(event.target.closest?.(photoArea))event.preventDefault();});

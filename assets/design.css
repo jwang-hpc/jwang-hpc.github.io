@@ -79,11 +79,8 @@ body .person-photo-placeholder .lab-mark{display:block;width:58%;color:var(--ink
 body .person-photo-placeholder svg{display:block;width:100%;height:auto}
 body #people .person-keywords{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;padding:0;margin:4px 0;color:var(--accent)}
 body #people .person-keywords li{font-size:var(--d-body-size)!important}
-body #people .person-portrait:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-body #people .person-touch-details summary{cursor:pointer;color:var(--accent)}
 @media(max-width:800px){body #people .people-grid{grid-template-columns:1fr}}
 @media(max-width:460px){body #people .person-card{grid-template-columns:96px minmax(0,1fr);gap:16px}body #people .person-card>.person-portrait,body #people .person-portrait .person-photo,body #people .person-portrait .person-photo-placeholder{width:96px;height:96px}}
-@media print{body #people .person-touch-details{display:none}}
 
 /* Black-and-white pages: links are marked by a thin underline, sections by one rule under the heading. */
 body main a,body main .citation summary,body main .portfolio-more{text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1px;text-underline-offset:4px}
@@ -131,20 +128,6 @@ body .profile-card p,body .profile-card p a{color:var(--ink);font-weight:400}
 
 body .profile-controls>a,body .profile-controls>span{font-weight:400}
 
-/* Built-in team gallery with native accessible biography dialogs. */
-body #people .person-open{display:block;padding:0;font:inherit;cursor:pointer;color:var(--ink);background:var(--paper);border:0;border-radius:8px;overflow:hidden}
-body #people .person-view{position:absolute;inset:auto 0 0;padding:8px;background:var(--accent);color:var(--paper);opacity:0;transition:opacity .15s;font-size:var(--d-body-size)}
-body #people .person-open:hover .person-view,body #people .person-open:focus-visible .person-view{opacity:1}
-body #people .person-interactive .person-touch-details{display:none}
-body .person-dialog{position:fixed;inset:0;margin:auto;padding:32px;max-width:720px;width:calc(100% - 32px);max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);box-shadow:0 18px 70px #0005}
-body .person-dialog[open]{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px}
-body .person-dialog::backdrop{background:#0009}
-body .person-dialog .person-close{position:absolute;right:10px;top:8px;border:0;background:transparent;color:var(--ink);font-size:28px;cursor:pointer;width:40px;height:40px}
-body .person-dialog-photo img,body .person-dialog-photo .person-photo-placeholder{width:180px;height:180px;object-fit:cover;border-radius:8px}
-body .person-dialog-copy h3{margin-top:0;padding-right:24px}
-body .person-dialog-copy>p:first-of-type{display:none}
-@media(max-width:600px){body .person-dialog[open]{grid-template-columns:1fr;padding:28px 20px;gap:16px}body .person-dialog-photo{margin:auto}}
-@media(prefers-reduced-motion:reduce){body #people .person-view{transition:none}}
 
 body .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 body .portfolio-card{display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none}
@@ -251,5 +234,5 @@ body .slideshow.is-paused .icon-play{display:inline}
 @media print{body .slide-controls:not([hidden]){display:none}}
 
 /* Photos are for viewing: no selecting, dragging or long-press save menu (site.js blocks the right-click menu). */
-body .slide-frame,body .portrait,body .person-portrait,body .person-dialog-photo{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body .slide-frame,body .portrait,body .person-portrait{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 body .slide,body .portrait,body .person-photo{-webkit-user-drag:none}
