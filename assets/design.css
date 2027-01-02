@@ -91,10 +91,14 @@ body main a:hover,body main .citation summary:hover,body main .portfolio-card:ho
 body main a.portfolio-card,body main a.sponsor-logo-panel,body main a.gallery-open{text-decoration:none}
 :root{--link-line:color-mix(in srgb,var(--ink) 35%,transparent)}
 body main .news-item a:not(:hover){text-decoration:none}
-body .page-shell{padding-top:46px}
+/* The visible gap from the header to the first content is the same on every page: the shell sets it, and
+   text pulls up by the blank space above its capitals so it lines up with a photo's top edge. */
+body .page-shell{padding-top:60px}
+body .page-intro h1,body #people .section:first-child .section-heading h2{margin-top:-.28em}
+body .lab-hero .lab-mission{margin-top:calc((.35 - var(--d-line-height)*.5)*1em)}
 body .page-intro{margin-bottom:24px}
-body .page-intro h1,body .lab-hero h1,body .home-intro h1{margin-top:0}
-@media(max-width:700px){body .page-shell{padding-top:30px}body .site-header nav{justify-content:flex-start;gap:2px 20px}}
+body .lab-hero h1,body .home-intro h1{margin-top:0}
+@media(max-width:700px){body .page-shell{padding-top:40px}body .site-header nav{justify-content:flex-start;gap:2px 20px}}
 body .page-note{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}
 body .page-note .author-legend{margin:0}
 body .course{padding:0;border:0;margin-bottom:28px}
@@ -103,7 +107,7 @@ body .course p{margin:0 0 4px}
 
 /* Both introductions are justified; hyphenation keeps the word gaps even. Phone columns are too narrow for it. */
 @media(min-width:601px){body .bio p,body .lab-mission{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
-body .lab-hero{max-width:none;padding-top:28px}
+body .lab-hero{max-width:none}
 body main .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 body .lab-hero .recruiting-inline{margin:20px 0 0}
 body .lab-mission{margin:0}
