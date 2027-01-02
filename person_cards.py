@@ -13,13 +13,19 @@ def profile_lines(profile):
     """Contact lines shared by the homepage and the Team page."""
     esc = lambda value: html.escape(str(value), quote=True)
     email = esc(profile['email'])
-    return [esc(profile['role']), esc(profile['department']), esc(profile['university']), f'<a href="mailto:{email}">{email}</a>', esc(profile['office'])]
+    lines = [esc(profile['headline']), f'Email: <a href="mailto:{email}">{email}</a>']
+    if profile.get('phone'):
+        phone = esc(profile['phone'])
+        lines.append(f'Phone: <a href="tel:+1-{phone}">{phone}</a>')
+    return lines + [f'Office: {esc(profile["office"])}']
 
 
 def render_profile(profile, name_html, asset):
     """Homepage block: portrait beside the name and contact lines."""
     esc = lambda value: html.escape(str(value), quote=True)
-    lines = profile_lines(profile) + [f'<a href="{esc(profile["scholar"])}">Google Scholar</a>']
+    lines = profile_lines(profile)
+    if profile.get('show_scholar', True):
+        lines.append(f'<a href="{esc(profile["scholar"])}">Google Scholar</a>')
     return (f'<div class="home-side"><img class="portrait" src="{esc(asset)}jinzhen-wang.jpg" alt="{esc(profile["name"])}" width="520" height="440">'
             f'<div class="profile-card"><h1 class="profile-name">{name_html}</h1><address>' + ''.join(f'<p>{line}</p>' for line in lines) + '</address></div></div>')
 
@@ -29,7 +35,7 @@ def render_pi(profile, asset):
     esc = lambda value: html.escape(str(value), quote=True)
     name = esc(profile['name'])
     lines = ''.join(f'<p class="person-line">{line}</p>' for line in profile_lines(profile))
-    return (f'<div class="people-grid"><article class="person person-card"><a class="person-portrait person-open" href="index.html" aria-label="Homepage of {name}">'
+    return (f'<div class="people-grid"><article class="person person-card person-wide"><a class="person-portrait person-open" href="index.html" aria-label="Homepage of {name}">'
             f'<img class="person-photo" src="{esc(asset)}jinzhen-wang.jpg" alt="{name}" width="180" height="180"><span class="person-view">View homepage</span></a>'
             f'<div class="person-text"><h3>{name}</h3>{lines}</div></article></div>')
 

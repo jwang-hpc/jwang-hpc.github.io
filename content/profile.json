@@ -4,10 +4,13 @@
   "role": "Assistant Professor",
   "department": "Department of Computer Science",
   "university": "University of North Carolina at Charlotte",
+  "headline": "Assistant Professor of CS, UNC Charlotte",
   "email": "jwang96@charlotte.edu",
+  "phone": "551-580-4404",
   "office": "Woodward Hall 210B",
   "lab": "HPDi Lab",
   "lab_name": "High-Performance Data-Intensive Lab",
+  "show_scholar": false,
   "scholar": "https://scholar.google.com/citations?user=otnPh2IAAAAJ",
   "github": "https://github.com/HPDiL",
   "cv": "assets/cv/jinzhen-wang.pdf",
@@ -61,8 +64,7 @@
     {
       "title": "CASCADE: Composable Assurance for AI-enabled Scientific Computing with Agentic Error Governance",
       "detail": "Department of Energy, Genesis Mission · PI",
-      "year": "2026–2027",
-      "url": "https://inside.charlotte.edu/2026/07/22/unc-charlotte-projects-named-in-first-cohort-of-u-s-department-of-energy-genesis-mission/"
+      "year": "2026–2027"
     },
     {
       "title": "An LLM-Driven Framework for Agentic Lossy Compression of Scientific Data",

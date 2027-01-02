@@ -114,7 +114,7 @@ def cv_rows(items):
     # Same row pattern as News: years (or the kind of service) on the left, text on the right.
     rows=''
     for x in items:
-        label,main,detail=(x['year'],link(x['title'],x['url']) if x.get('url') else e(x['title']),e(x['detail'])) if x.get('year') else (x['title'],e(x['detail']),'')
+        label,main,detail=(x['year'],e(x['title']),e(x['detail'])) if x.get('year') else (x['title'],e(x['detail']),'')
         rows+=f'<li><span class="cv-label">{e(label)}</span><div><p>{main}</p>{f"<p>{detail}</p>" if detail else ""}</div></li>'
     return f'<ul class="cv-list{"" if items[0].get("year") else " cv-wide"}">{rows}</ul>'
 cv_sections=''.join(section(title,cv_rows(profile[key]),anchor=key) for title,key in [('Experience','experience'),('Education','education'),('Grants','grants'),('Service','service')] if profile.get(key))

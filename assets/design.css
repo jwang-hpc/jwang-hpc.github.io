@@ -66,6 +66,7 @@ body .site-footer .last-update{display:inline}
 body #people .people-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px;align-items:start}
 body #people .person-card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:start;padding:0;border:0;min-width:0}
 /* Personal details are single-spaced here and beside the homepage portrait. */
+body #people .person-wide{grid-column:1/-1}
 body #people .person-text h3{margin:0 0 2px;line-height:var(--d-line-height)!important}
 body #people .person p{margin:0;line-height:var(--d-line-height)!important;overflow-wrap:anywhere}
 body #people .person-line{color:var(--ink)}
