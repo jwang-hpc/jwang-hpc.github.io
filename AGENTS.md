@@ -45,7 +45,7 @@ shown as tags such as [Cluster'26]), topic, then schools only, as
 their role in the lab. Topics are hidden for now by "show_student_topics" in content/site.json. Courses on the Teaching page show a title and one line (code, school, every term); descriptions stay in the data, hidden by "show_course_descriptions". The lab mark stands in for a missing photo. Personal details on both pages use the body line height (line_height in content/design.json). Text styles each have one job: gray for secondary facts, bold for
 entry names (never authors), italic for a title inside a sentence, underline for links, and the "key" color in
 content/design.json for venues, funders and lab members, not research terms in the introductions. Mark venues and funders in
-news with "keywords" in news.json; Only UNC Charlotte and its departments link to their official sites, in the green "school" color; the names and
+news with "keywords" in news.json; Only UNC Charlotte and its departments link to their official sites, in the green "school" color without an underline; the names and
 addresses are in content/institutions.json. Other schools stay plain text. Lab members' names are colored from people.json in author lists only, not in news. Do not put text in tinted or bordered boxes
 (chips, callouts, cards); use type, spacing and thin rules. Do not restore redundant PI links or the removed tagline.
 

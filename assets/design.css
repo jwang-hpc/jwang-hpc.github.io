@@ -218,7 +218,7 @@ html{scroll-behavior:auto}
    Color: venue tags, venues and funders, lab members in author lists.
    Green: UNC Charlotte and its departments, always a link to the official site.
    Bold: the name of an entry (paper, person, course, position, grant), never an author.
-   Italic: a title inside a sentence. Underline: links only. */
+   Italic: a title inside a sentence. Underline: links only; the green links show it on hover. */
 body .key,body .paper-venue,body #people .person-line a[title]{color:var(--key)}
 body .paper-venue{font-weight:400}
 body .venue-full{font-style:normal}
@@ -226,5 +226,5 @@ body .bio-lab-link{font-weight:400}
 body .course h2{font-size:var(--d-body-size)!important;font-weight:700;margin:0 0 4px}
 body .cv-list p:first-child:not(:last-child){font-weight:700}
 body main .news-item a em,body main .news-item a:not(:has(em)) .key{text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1px;text-underline-offset:4px}
-body main a.school,body main .news-item a.school:not(:hover){color:var(--school);text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1px;text-underline-offset:4px}
-body main a.school:hover{text-decoration-color:currentColor}
+body main a.school{color:var(--school)}
+body main a.school:not(:hover){text-decoration:none}
