@@ -206,3 +206,5 @@ body .cv-list.cv-wide li{grid-template-columns:calc(var(--d-body-size)*11) minma
 body .cv-list p{margin:0}
 body .cv-list .cv-label,body .cv-list p+p{color:var(--muted)}
 @media(max-width:700px){body .cv-list li,body .cv-list.cv-wide li{grid-template-columns:1fr}}
+/* Smooth scrolling cancelled the jump to an in-page link such as lab.html#news on load. */
+html{scroll-behavior:auto}
